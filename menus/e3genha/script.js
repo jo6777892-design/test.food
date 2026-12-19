@@ -1,349 +1,841 @@
-/* ============ E3GENHA — Menu & Offers Script ============ */
-
-const menuData = [
- {id:"manakeesh",title:{ar:"المناقيش",en:"Manakeesh"},items:[
-  ["منقوشة زعتر", "Zaatar Manakeesh", 95],
-  ["منقوشة زعتر مع جبنة", "Zaatar with Cheese Manakeesh", 145],
-  ["منقوشة ميكس جبنة", "Mixed Cheese Manakeesh", 125],
-  ["منقوشة جبنة حارة", "Spicy Cheese Manakeesh", 130],
-  ["منقوشة جبنة ولبنة", "Cheese & Labneh Manakeesh", 220],
-  ["منقوشة لحم بالعجين", "Lahm Bi Ajeen Manakeesh", 195],
-  ["منقوشة عكاوي وموتزاريلا", "Akkawi & Mozzarella Manakeesh", 120]]},
- {id:"calzone",title:{ar:"الكالزوني",en:"Calzone"},items:[
-  ["كالزوني ميكس لحوم", "Mixed Meats Calzone", 330],
-  ["كالزوني تشكن جريل", "Grilled Chicken Calzone", 260],
-  ["كالزوني لحم مفروم", "Minced Beef Calzone", 275],
-  ["كالزوني سجق", "Egyptian Sausage Calzone", 250],
-  ["كالزوني ميكس جبن", "Mixed Cheese Calzone", 240],
-  ["كالزوني سوسيس", "Hot Dog Calzone", 210]]},
- {id:"pizza-medium",title:{ar:"البيتزا الإيطالي وسط",en:"Italian Pizza — Medium"},items:[
-  ["بيتزا مارجريتا وسط", "Margherita Pizza — Medium", 170],
-  ["بيتزا ميكس جبنة وسط", "Mixed Cheese Pizza — Medium", 240],
-  ["بيتزا خضروات وسط", "Vegetable Pizza — Medium", 195],
-  ["بيتزا بيبروني وسط", "Pepperoni Pizza — Medium", 250],
-  ["بيتزا تشيكن باربيكيو وسط", "BBQ Chicken Pizza — Medium", 260],
-  ["بيتزا سي فود وسط", "Seafood Pizza — Medium", 380],
-  ["بيتزا ميكس لحوم وسط", "Mixed Meats Pizza — Medium", 370],
-  ["بيتزا لحم مفروم وسط", "Minced Beef Pizza — Medium", 295],
-  ["بيتزا سوبر سوبريم وسط", "Super Supreme Pizza — Medium", 345],
-  ["بيتزا سجق وسط", "Egyptian Sausage Pizza — Medium", 270],
-  ["بيتزا تونة وسط", "Tuna Pizza — Medium", 310],
-  ["بيتزا تشيكن رانش وسط", "Chicken Ranch Pizza — Medium", 260],
-  ["بيتزا سوسيس وسط", "Hot Dog Pizza — Medium", 210]]},
- {id:"pizza-large",title:{ar:"البيتزا الإيطالي كبير",en:"Italian Pizza — Large"},items:[
-  ["بيتزا مارجريتا كبير", "Margherita Pizza — Large", 240],
-  ["بيتزا ميكس جبنة كبير", "Mixed Cheese Pizza — Large", 330],
-  ["بيتزا خضروات كبير", "Vegetable Pizza — Large", 270],
-  ["بيتزا بيبروني كبير", "Pepperoni Pizza — Large", 320],
-  ["بيتزا تشيكن باربيكيو كبير", "BBQ Chicken Pizza — Large", 350],
-  ["بيتزا سي فود كبير", "Seafood Pizza — Large", 490],
-  ["بيتزا ميكس لحوم كبير", "Mixed Meats Pizza — Large", 515],
-  ["بيتزا لحم مفروم كبير", "Minced Beef Pizza — Large", 390],
-  ["بيتزا سوبر سوبريم كبير", "Super Supreme Pizza — Large", 410],
-  ["بيتزا سجق كبير", "Egyptian Sausage Pizza — Large", 350],
-  ["بيتزا تونة كبير", "Tuna Pizza — Large", 355],
-  ["بيتزا تشيكن رانش كبير", "Chicken Ranch Pizza — Large", 350],
-  ["بيتزا سوسيس كبير", "Hot Dog Pizza — Large", 280]]},
- {id:"pies-medium",title:{ar:"الفطير الشرقي الحادق - وسط",en:"Savory Oriental Pies — Medium"},items:[
-  ["فطير بسطرمة وسط", "Pastrami Pie — Medium", 275],
-  ["فطير بسطرمة وكيري وسط", "Pastrami & Kiri Pie — Medium", 310],
-  ["فطير سجق وسط", "Oriental Sausage Pie — Medium", 295],
-  ["فطير سجق وكيري وسط", "Oriental Sausage & Kiri Pie — Medium", 275],
-  ["فطير لحم مفروم وسط", "Minced Meat Pie — Medium", 325],
-  ["فطير سوسيس وسط", "Hot Dog Pie — Medium", 220],
-  ["فطير تونة وسط", "Tuna Pie — Medium", 335],
-  ["فطير ميكس لحوم وسط", "Mixed Meats Pie — Medium", 390],
-  ["فطير تشيكن باربيكيو وسط", "BBQ Chicken Pie — Medium", 320],
-  ["فطير تشيكن رانش وسط", "Chicken Ranch Pie — Medium", 320],
-  ["فطير ميكس جبنة وسط", "Mixed Cheese Pie — Medium", 285]]},
- {id:"pies-large",title:{ar:"الفطير الشرقي الحادق - كبير",en:"Savory Oriental Pies — Large"},items:[
-  ["فطير بسطرمة كبير", "Pastrami Pie — Large", 420],
-  ["فطير بسطرمة وكيري كبير", "Pastrami & Kiri Pie — Large", 445],
-  ["فطير سجق كبير", "Oriental Sausage Pie — Large", 390],
-  ["فطير سجق وكيري كبير", "Oriental Sausage & Kiri Pie — Large", 370],
-  ["فطير لحم مفروم كبير", "Minced Meat Pie — Large", 445],
-  ["فطير سوسيس كبير", "Hot Dog Pie — Large", 330],
-  ["فطير تونة كبير", "Tuna Pie — Large", 410],
-  ["فطير ميكس لحوم كبير", "Mixed Meats Pie — Large", 515],
-  ["فطير تشيكن باربيكيو كبير", "BBQ Chicken Pie — Large", 435],
-  ["فطير تشيكن رانش كبير", "Chicken Ranch Pie — Large", 435],
-  ["فطير ميكس جبنة كبير", "Mixed Cheese Pie — Large", 415]]},
- {id:"desserts",title:{ar:"الحلو",en:"Desserts"},items:[
-  ["فطيرة نوتيلا وموز وسط", "Nutella & Banana Pie — Medium", 250],
-  ["فطيرة بستاشيو", "Pistachio", 355],
-  ["فطيرة مثلث", "Muthallath Feteer", 365],
-  ["فطيرة ميكس شيكولاتة", "Mixed Chocolate", 315],
-  ["فطيرة قشطة وعسل ومكسرات", "Cream, Honey & Nuts", 280],
-  ["فطيرة لوتس", "Lotus", 240],
-  ["فطيرة كاستر ولبن", "Custard & Milk", 120],
-  ["فطيرة سكر ولبن", "Sugar & Milk", 90]]},
- {id:"addons",title:{ar:"الإضافات",en:"Extra Add-ons"},items:[
-  ["إضافة حشو أطراف", "Stuffed Crust Add-on", 95],
-  ["إضافة سجق", "Oriental Sausage Add-on", 115],
-  ["إضافة كيري", "Kiri Cheese Add-on", 80],
-  ["إضافة بسطرمة", "Pastrami Add-on", 90],
-  ["إضافة باربيكيو", "BBQ Sauce Add-on", 60],
-  ["إضافة رانش", "Ranch Add-on", 60],
-  ["إضافة فلفل", "Pepper Add-on", 60],
-  ["إضافة مشروم", "Mushroom Add-on", 65],
-  ["إضافة زيتون", "Olives Add-on", 60],
-  ["إضافة ميكس جبنة", "Mixed Cheese Add-on", 90],
-  ["إضافة فراخ", "Chicken Add-on", 95],
-  ["إضافة سلامي", "Salami Add-on", 85]]},
- {id:"drinks",title:{ar:"المشروبات",en:"Drinks"},items:[
-  ["مياه", "Water", 25],
-  ["كولا", "Cola", 35]]}
-];
-
-/* العرض المستقل — لا يغيّر أسعار الأصناف الأصلية */
-const specialOffer = {
-  id: 'offers',
-  name: { ar: 'انتظرو اقوي العروض قريبا', en: '3-Pizza Combo' },
-  description: { ar: ' انتظرونا ', en: 'Wait for the strongest compensation' },
-  price: 460
-};
-
-const translations = {
-  ar: {
-    navMenu:'المنيو', navOffers:'العروض',
-    heroEyebrow:'طازة من الفرن، معمولة بحب', heroTitle:'كل قضمة<br><em>لها حكاية.</em>',
-    heroCopy:'اكتشف عالم من المناقيش، البيتزا الإيطالي والفطير الشرقي — اختيارات ترضي كل مزاج.',
-    exploreMenu:'استكشف المنيو', heroCaption:'صناعة طعم مايتنسيش',
-    ourMenu:'منيو E3GENHA', introTitle:'اختار اللي<br><em>على مزاجك.</em>',
-    introCopy:'من أول المناقيش بالزعتر لحد الفطير الحلو، جمعنالك اختياراتنا في مكان واحد. اتصفح الأقسام واكتشف تفاصيل المنيو.',
-    theSelection:'اختياراتنا', vatNote:'الأسعار لا تشمل ضريبة القيمة المضافة.',
-    closingEyebrow:'من الفرن على طول', closingTitle:'الطعم الحلو<br><em>يستاهل وقتك.</em>',
-    closingCopy:'خد وقتك في الاختيار، والمنيو كله قدامك.', backToMenu:'ارجع للمنيو',
-    footerNote:'الأسعار بالجنيه المصري ما لم يُذكر غير ذلك.', backTop:'العودة للأعلى ↑',
-    price:'جنيه', confirmPrice:'السعر قيد التأكيد',
-    offersEyebrow:'عروض أعجنها', offersTitle:'اللمة تحلى مع البيتزا 🍕',
-    offersDescription:'غير متاح عروض حاليا.', offersButton:'شوف العرض',
-    offerCategory:'العروض', offerBadge:'عرض مميز',
-    offerNote:'غير متاح عروض حاليا.',
-    allCategory:'الكل', languageButton:'EN', pageTitle:'E3GENHA | أعجنها — المنيو والعروض', langAria:'تغيير اللغة'
+window.MENU_DATA = {
+  "storageKey": "e3genha-lang",
+  "brand": {
+    "ar": "أعجنها",
+    "en": "E3GENHA"
   },
-  en: {
-    navMenu:'Menu', navOffers:'Offers',
-    heroEyebrow:'Fresh from the oven, made with love', heroTitle:'Every bite<br><em>has a story.</em>',
-    heroCopy:'Explore manakeesh, Italian pizza and oriental pies — something for every mood.',
-    exploreMenu:'Explore the menu', heroCaption:'A taste worth remembering',
-    ourMenu:'The E3GENHA menu', introTitle:'Find your<br><em>kind of craving.</em>',
-    introCopy:'From zaatar manakeesh to sweet pies, explore our selection in one place. Browse the categories and discover the menu.',
-    theSelection:'Our selection', vatNote:'Prices do not include VAT.',
-    closingEyebrow:'Straight from the oven', closingTitle:'Good taste<br><em>is worth your time.</em>',
-    closingCopy:'Take your time exploring — the full menu is right here.', backToMenu:'Back to menu',
-    footerNote:'Prices are in EGP unless stated otherwise.', backTop:'Back to top ↑',
-    price:'EGP', confirmPrice:'Price to be confirmed',
-    offersEyebrow:'E3GENHA OFFERS', offersTitle:'Pizza tastes better together 🍕',
-    offersDescription:'3 pizzas: Margherita + Vegetable + Sausage at a special price.', offersButton:'View Offer',
-    offerCategory:'Offers', offerBadge:'SPECIAL OFFER',
-    offerNote:'Includes 3 pizzas: Margherita, Vegetable, and Sausage.',
-    allCategory:'All', languageButton:'عربي', pageTitle:'E3GENHA | أعجنها — Menu & Offers', langAria:'Change language'
-  }
+  "tagline": {
+    "ar": "عجينة طازة.. وخبز على الطلب",
+    "en": "Fresh dough, baked to order."
+  },
+  "sections": [
+    {
+      "id": "pizza",
+      "title": {
+        "ar": "البيتزا الإيطالي",
+        "en": "Italian Pizza"
+      },
+      "cols": [
+        {
+          "ar": "وسط",
+          "en": "Medium"
+        },
+        {
+          "ar": "كبير",
+          "en": "Large"
+        }
+      ],
+      "items": [
+        {
+          "name": {
+            "ar": "تشيكن باربكيو",
+            "en": "Chicken BBQ"
+          },
+          "badge": "bestseller",
+          "desc": {
+            "ar": "فراخ، باربكيو، موزاريلا، بارميزان",
+            "en": "BBQ chicken, mozzarella, parmesan"
+          },
+          "prices": [
+            260,
+            350
+          ]
+        },
+        {
+          "name": {
+            "ar": "بيبروني",
+            "en": "Pepperoni"
+          },
+          "badge": "recommend",
+          "desc": {
+            "ar": "بيبروني، موزاريلا، بارميزان",
+            "en": "Pepperoni, mozzarella, parmesan"
+          },
+          "prices": [
+            250,
+            320
+          ]
+        },
+        {
+          "name": {
+            "ar": "سي فود",
+            "en": "Seafood"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "جمبري، كاليماري، كابوريا، موزاريلا",
+            "en": "Shrimp, calamari, crab sticks, mozzarella"
+          },
+          "prices": [
+            380,
+            490
+          ]
+        },
+        {
+          "name": {
+            "ar": "ميكس لحوم",
+            "en": "Mixed Meats"
+          },
+          "badge": "new",
+          "prices": [
+            370,
+            515
+          ]
+        },
+        {
+          "name": {
+            "ar": "لحم مفروم",
+            "en": "Minced Beef"
+          },
+          "badge": "new",
+          "prices": [
+            295,
+            390
+          ]
+        },
+        {
+          "name": {
+            "ar": "سوبر سوبريم",
+            "en": "Super Supreme"
+          },
+          "prices": [
+            345,
+            410
+          ]
+        },
+        {
+          "name": {
+            "ar": "سجق",
+            "en": "Egyptian Sausage"
+          },
+          "prices": [
+            270,
+            350
+          ]
+        },
+        {
+          "name": {
+            "ar": "تونة",
+            "en": "Tuna"
+          },
+          "prices": [
+            310,
+            355
+          ]
+        },
+        {
+          "name": {
+            "ar": "تشيكن رانش",
+            "en": "Chicken Ranch"
+          },
+          "desc": {
+            "ar": "فراخ، صوص رانش، موزاريلا، بارميزان",
+            "en": "Chicken, ranch sauce, mozzarella, parmesan"
+          },
+          "prices": [
+            260,
+            350
+          ]
+        },
+        {
+          "name": {
+            "ar": "ميكس جبنة",
+            "en": "Mixed Cheese"
+          },
+          "desc": {
+            "ar": "موزاريلا، شيدر، ريكفورد، بارميزان",
+            "en": "Mozzarella, cheddar, roquefort, parmesan"
+          },
+          "prices": [
+            240,
+            330
+          ]
+        },
+        {
+          "name": {
+            "ar": "خضروات",
+            "en": "Vegetable"
+          },
+          "desc": {
+            "ar": "فلفل ألوان، فلفل أخضر، زيتون، موزاريلا",
+            "en": "Bell peppers, green pepper, olives, mozzarella"
+          },
+          "prices": [
+            195,
+            270
+          ]
+        },
+        {
+          "name": {
+            "ar": "سوسيس",
+            "en": "Hot Dog"
+          },
+          "prices": [
+            210,
+            280
+          ]
+        },
+        {
+          "name": {
+            "ar": "مارجريتا",
+            "en": "Margherita"
+          },
+          "desc": {
+            "ar": "صوص طماطم، موزاريلا، بارميزان",
+            "en": "Tomato sauce, mozzarella, parmesan"
+          },
+          "prices": [
+            170,
+            240
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manakeesh",
+      "title": {
+        "ar": "المناقيش",
+        "en": "Manakeesh"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "منقوشة عكاوي وموتزاريلا",
+            "en": "Akkawi & Mozzarella"
+          },
+          "badge": "new",
+          "price": 120
+        },
+        {
+          "name": {
+            "ar": "منقوشة جبنة ولبنة",
+            "en": "Cheese & Labneh"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "جبنة عكاوي ولبنة",
+            "en": "Akkawi cheese and labneh"
+          },
+          "price": 220
+        },
+        {
+          "name": {
+            "ar": "لحم بالعجين",
+            "en": "Lahm Bi Ajeen"
+          },
+          "desc": {
+            "ar": "لحم، دبس رمان، ليمون",
+            "en": "Meat, pomegranate molasses, lemon"
+          },
+          "price": 195
+        },
+        {
+          "name": {
+            "ar": "منقوشة زعتر مع جبنة",
+            "en": "Za'atar & Cheese"
+          },
+          "desc": {
+            "ar": "زعتر وجبنة عكاوي",
+            "en": "Za'atar and akkawi cheese"
+          },
+          "price": 145
+        },
+        {
+          "name": {
+            "ar": "منقوشة جبنة حارة",
+            "en": "Spicy Cheese"
+          },
+          "price": 130
+        },
+        {
+          "name": {
+            "ar": "منقوشة ميكس جبنة",
+            "en": "Mixed Cheese"
+          },
+          "price": 125
+        },
+        {
+          "name": {
+            "ar": "منقوشة زعتر",
+            "en": "Za'atar"
+          },
+          "desc": {
+            "ar": "زعتر، طماطم، خيار، زيتون، نعناع",
+            "en": "Za'atar, tomato, cucumber, olives, mint"
+          },
+          "price": 95
+        }
+      ]
+    },
+    {
+      "id": "calzone",
+      "title": {
+        "ar": "كالزوني",
+        "en": "Calzone"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "كالزوني ميكس لحوم",
+            "en": "Mixed Meats Calzone"
+          },
+          "badge": "new",
+          "price": 330
+        },
+        {
+          "name": {
+            "ar": "كالزوني تشكن جريل",
+            "en": "Grilled Chicken Calzone"
+          },
+          "badge": "new",
+          "price": 260
+        },
+        {
+          "name": {
+            "ar": "كالزوني لحم مفروم",
+            "en": "Minced Beef Calzone"
+          },
+          "price": 275
+        },
+        {
+          "name": {
+            "ar": "كالزوني سجق",
+            "en": "Egyptian Sausage Calzone"
+          },
+          "price": 250
+        },
+        {
+          "name": {
+            "ar": "كالزوني ميكس جبن",
+            "en": "Mixed Cheese Calzone"
+          },
+          "price": 240
+        },
+        {
+          "name": {
+            "ar": "كالزوني سوسيس",
+            "en": "Hot Dog Calzone"
+          },
+          "price": 210
+        }
+      ]
+    },
+    {
+      "id": "feteer",
+      "title": {
+        "ar": "الفطير الشرقي",
+        "en": "Egyptian Feteer"
+      },
+      "cols": [
+        {
+          "ar": "وسط",
+          "en": "Medium"
+        },
+        {
+          "ar": "كبير",
+          "en": "Large"
+        }
+      ],
+      "items": [
+        {
+          "name": {
+            "ar": "سجق وكيري",
+            "en": "Sausage & Kiri"
+          },
+          "badge": "bestseller",
+          "prices": [
+            275,
+            370
+          ]
+        },
+        {
+          "name": {
+            "ar": "ميكس لحوم",
+            "en": "Mixed Meats"
+          },
+          "badge": "new",
+          "prices": [
+            390,
+            515
+          ]
+        },
+        {
+          "name": {
+            "ar": "تشيكن باربكيو",
+            "en": "Chicken BBQ"
+          },
+          "badge": "new",
+          "prices": [
+            320,
+            435
+          ]
+        },
+        {
+          "name": {
+            "ar": "لحم مفروم",
+            "en": "Minced Beef"
+          },
+          "badge": "chef",
+          "prices": [
+            325,
+            445
+          ]
+        },
+        {
+          "name": {
+            "ar": "بسطرمة وكيري",
+            "en": "Pastrami & Kiri"
+          },
+          "prices": [
+            310,
+            445
+          ]
+        },
+        {
+          "name": {
+            "ar": "تشيكن رانش",
+            "en": "Chicken Ranch"
+          },
+          "prices": [
+            320,
+            435
+          ]
+        },
+        {
+          "name": {
+            "ar": "تونة",
+            "en": "Tuna"
+          },
+          "prices": [
+            335,
+            410
+          ]
+        },
+        {
+          "name": {
+            "ar": "ميكس جبنة",
+            "en": "Mixed Cheese"
+          },
+          "prices": [
+            285,
+            415
+          ]
+        },
+        {
+          "name": {
+            "ar": "سجق",
+            "en": "Egyptian Sausage"
+          },
+          "prices": [
+            295,
+            390
+          ]
+        },
+        {
+          "name": {
+            "ar": "بسطرمة",
+            "en": "Pastrami"
+          },
+          "prices": [
+            275,
+            420
+          ]
+        },
+        {
+          "name": {
+            "ar": "سوسيس",
+            "en": "Hot Dog"
+          },
+          "prices": [
+            220,
+            330
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sweet-feteer",
+      "title": {
+        "ar": "الحلو",
+        "en": "Sweet Feteer"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "فطيرة نوتيلا وموز - وسط",
+            "en": "Nutella & Banana - Medium"
+          },
+          "badge": "bestseller",
+          "price": 250
+        },
+        {
+          "name": {
+            "ar": "فطيرة مثلث",
+            "en": "Muthallath Feteer"
+          },
+          "badge": "new",
+          "price": 365
+        },
+        {
+          "name": {
+            "ar": "فطيرة بستاشيو",
+            "en": "Pistachio"
+          },
+          "badge": "new",
+          "price": 355
+        },
+        {
+          "name": {
+            "ar": "فطيرة ميكس شيكولاتة",
+            "en": "Mixed Chocolate"
+          },
+          "price": 315
+        },
+        {
+          "name": {
+            "ar": "فطيرة قشطة وعسل ومكسرات",
+            "en": "Cream, Honey & Nuts"
+          },
+          "price": 280
+        },
+        {
+          "name": {
+            "ar": "فطيرة لوتس",
+            "en": "Lotus"
+          },
+          "price": 240
+        },
+        {
+          "name": {
+            "ar": "فطيرة كاستر ولبن",
+            "en": "Custard & Milk"
+          },
+          "price": 120
+        },
+        {
+          "name": {
+            "ar": "فطيرة سكر ولبن",
+            "en": "Sugar & Milk"
+          },
+          "price": 90
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "layout": "compact",
+      "title": {
+        "ar": "مشروبات",
+        "en": "Drinks"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بيبسي",
+            "en": "Pepsi"
+          },
+          "price": 35
+        },
+        {
+          "name": {
+            "ar": "مياه",
+            "en": "Water"
+          },
+          "price": 25
+        }
+      ]
+    },
+    {
+      "id": "addons",
+      "variant": "dark",
+      "layout": "compact",
+      "title": {
+        "ar": "الإضافات",
+        "en": "Add-ons"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "سجق",
+            "en": "Sausage"
+          },
+          "price": 115
+        },
+        {
+          "name": {
+            "ar": "فراخ",
+            "en": "Chicken"
+          },
+          "price": 95
+        },
+        {
+          "name": {
+            "ar": "حشو أطراف",
+            "en": "Stuffed Crust"
+          },
+          "price": 95
+        },
+        {
+          "name": {
+            "ar": "بسطرمة",
+            "en": "Pastrami"
+          },
+          "price": 90
+        },
+        {
+          "name": {
+            "ar": "ميكس جبنة",
+            "en": "Mixed Cheese"
+          },
+          "price": 90
+        },
+        {
+          "name": {
+            "ar": "سلامي",
+            "en": "Salami"
+          },
+          "price": 85
+        },
+        {
+          "name": {
+            "ar": "كيري",
+            "en": "Kiri"
+          },
+          "price": 80
+        },
+        {
+          "name": {
+            "ar": "مشروم",
+            "en": "Mushroom"
+          },
+          "price": 65
+        },
+        {
+          "name": {
+            "ar": "رانش",
+            "en": "Ranch"
+          },
+          "price": 60
+        },
+        {
+          "name": {
+            "ar": "زيتون",
+            "en": "Olives"
+          },
+          "price": 60
+        },
+        {
+          "name": {
+            "ar": "فلفل",
+            "en": "Peppers"
+          },
+          "price": 60
+        },
+        {
+          "name": {
+            "ar": "باربيكيو",
+            "en": "BBQ"
+          },
+          "price": 60
+        }
+      ]
+    }
+  ]
 };
 
-let language = 'ar';
-let currentCategory = 'all';
-let sectionSpy = null;
-const $ = s => document.querySelector(s);
-const t = key => translations[language]?.[key] ?? key;
-const esc = str => String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+(function () {
+  const DATA = window.MENU_DATA;
+  const STORAGE_KEY = DATA.storageKey || "foodcourt-lang";
+  let lang = (function () {
+    try {
+      const v = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("foodcourt-lang");
+      return v === "en" || v === "ar" ? v : "ar";
+    } catch (e) { return "ar"; }
+  })();
 
-/* ---------- category bar (offers + all + sections) ---------- */
-function renderCategories() {
-  const strip = $('#categoryStrip');
-  const tabs = [
-    `<a class="category-link offers-tab" href="#offers" data-category="offers"><span class="cat-num">★</span><b>${t('offerCategory')}</b></a>`,
-    `<a class="category-link all-category" href="#menu" data-category="all"><span class="cat-num">✦</span><b>${t('allCategory')}</b></a>`,
-    ...menuData.map((cat, i) =>
-      `<a class="category-link" href="#${cat.id}" data-category="${cat.id}"><span class="cat-num">${String(i + 1).padStart(2, '0')}</span><b>${esc(cat.title[language])}</b></a>`
-    )
-  ];
-  strip.innerHTML = tabs.join('');
-}
+  const BADGE_MAP = {
+    bestseller: { ar: "الأكثر طلباً", en: "Best seller", cls: "badge--best" },
+    chef: { ar: "ترشيح الشيف", en: "Chef's pick", cls: "badge--chef" },
+    recommend: { ar: "ترشيحنا", en: "We recommend", cls: "badge--rec" },
+    new: { ar: "جديد", en: "New", cls: "badge--new" }
+  };
 
-/* ---------- menu sections (Menu Simple style markup) ---------- */
-function renderMenu() {
-  const content = $('#menuContent');
-  content.innerHTML = menuData.map((cat, i) => {
-    const sub = esc(language === 'ar' ? cat.title.en : cat.title.ar);
-    const subDir = language === 'ar' ? 'ltr' : 'rtl';
-    const items = cat.items.map(item => {
-      const name = esc(language === 'ar' ? item[0] : item[1]);
-      const subText = esc(language === 'ar' ? item[1] : item[0]);
-      const subTextDir = language === 'ar' ? 'ltr' : 'rtl';
-      const price = item[2] === null
-        ? `<span class="item-price unknown">${t('confirmPrice')}</span>`
-        : `<span class="item-price">${item[2]} <small>${t('price')}</small></span>`;
-      return `<div class="menu-item"><span class="item-name">${name}</span><span class="item-dots" aria-hidden="true"></span>${price}<span class="item-sub" dir="${subTextDir}">${subText}</span></div>`;
-    }).join('');
-    return `<article class="menu-category" id="${cat.id}"><header class="category-title"><span class="cat-num">${String(i + 1).padStart(2, '0')}</span><div class="cat-heading"><h3>${esc(cat.title[language])}</h3><small dir="${subDir}">${sub}</small></div></header><div class="items-list">${items}</div></article>`;
-  }).join('');
-}
-
-/* ---------- offer card (independent — original data untouched) ---------- */
-function renderOffer() {
-  const menuContent = $('#menuContent');
-  if (!menuContent) return;
-
-  let offerCard = $('#specialOfferCard');
-  if (!offerCard) {
-    offerCard = document.createElement('article');
-    offerCard.id = 'specialOfferCard';
-    offerCard.className = 'menu-category offer-card';
-    offerCard.hidden = true;
-    offerCard.innerHTML =
-      `<header class="category-title"><span class="cat-num">★</span>` +
-      `<div class="cat-heading"><h3 class="offer-heading"></h3><small class="offer-badge"></small></div></header>` +
-      `<div class="items-list offer-items"><div class="menu-item">` +
-      `<span class="item-name offer-name"></span><span class="item-dots" aria-hidden="true"></span>` +
-      `<span class="item-price offer-price"></span><span class="item-sub offer-description"></span>` +
-      `</div></div><p class="offer-note"></p>`;
-    menuContent.prepend(offerCard);
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
   }
 
-  offerCard.querySelector('.offer-heading').textContent = specialOffer.name[language];
-  offerCard.querySelector('.offer-badge').textContent = t('offerBadge');
-  offerCard.querySelector('.offer-name').textContent = specialOffer.name[language];
-  offerCard.querySelector('.offer-price').innerHTML = `${specialOffer.price} <small>${t('price')}</small>`;
-  offerCard.querySelector('.offer-description').textContent = specialOffer.description[language];
-  offerCard.querySelector('.offer-note').textContent = t('offerNote');
-}
-
-/* ---------- view switching ---------- */
-function centerTabInStrip(link) {
-  const strip = $('#categoryStrip');
-  if (!strip || strip.scrollWidth <= strip.clientWidth) return;
-  let left = link.offsetLeft + link.offsetWidth / 2 - strip.clientWidth / 2;
-  if (document.documentElement.dir === 'rtl') left -= (strip.scrollWidth - strip.clientWidth); // RTL scrollLeft is 0 → negative
-  strip.scrollTo({ left, behavior: 'smooth' });
-}
-
-function updateActiveCategory(categoryId) {
-  let activeLink = null;
-  document.querySelectorAll('.category-link').forEach(link => {
-    const isActive = (link.dataset.category || '') === categoryId;
-    link.classList.toggle('active', isActive);
-    link.setAttribute('aria-current', isActive ? 'true' : 'false');
-    if (isActive) activeLink = link;
-  });
-  if (activeLink) centerTabInStrip(activeLink);
-}
-
-function showOffersOnly() {
-  currentCategory = 'offers';
-  document.querySelectorAll('.menu-category').forEach(cat => { cat.hidden = true; });
-  const offerCard = $('#specialOfferCard');
-  if (offerCard) offerCard.hidden = false;
-  updateActiveCategory('offers');
-}
-
-function showFullMenu() {
-  currentCategory = 'all';
-  document.querySelectorAll('.menu-category').forEach(cat => {
-    cat.hidden = cat.id === 'specialOfferCard';
-  });
-  updateActiveCategory('all');
-}
-
-/* ---------- navigation ---------- */
-function setupCategoryNavigation() {
-  const strip = $('#categoryStrip');
-  if (!strip) return;
-
-  strip.addEventListener('click', event => {
-    const link = event.target.closest('.category-link');
-    if (!link) return;
-    const categoryId = link.dataset.category || '';
-
-    if (categoryId === 'offers') {
-      event.preventDefault();
-      showOffersOnly();
-      $('#specialOfferCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-
-    if (categoryId === 'all') {
-      event.preventDefault();
-      showFullMenu();
-      $('#menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-
-    // normal section tab: make sure full menu is visible, then jump to the section
-    showFullMenu();
-    updateActiveCategory(categoryId);
-  });
-}
-
-function setupOffersBanner() {
-  const button = $('#offersBannerButton');
-  if (!button) return;
-  button.addEventListener('click', event => {
-    event.preventDefault();
-    showOffersOnly();
-    $('#specialOfferCard')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-}
-
-/* ---------- scroll spy ---------- */
-function initSectionSpy() {
-  if (sectionSpy) sectionSpy.disconnect();
-  const sections = [...document.querySelectorAll('.menu-category')].filter(s => s.id !== 'specialOfferCard');
-  if (!sections.length || !('IntersectionObserver' in window)) return;
-
-  sectionSpy = new IntersectionObserver(entries => {
-    if (currentCategory !== 'all') return;
-    const visible = entries.filter(e => e.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-    if (visible.length) updateActiveCategory(visible[0].target.id);
-  }, { rootMargin: '-30% 0px -60% 0px', threshold: [0, 0.1, 0.25, 0.5] });
-
-  sections.forEach(sec => sectionSpy.observe(sec));
-}
-
-/* ---------- language ---------- */
-function updateTranslations() {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    if (translations[language]?.[key]) el.innerHTML = translations[language][key]; // innerHTML: titles contain <br><em>
-  });
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  const btn = $('#languageToggle');
-  if (btn) {
-    btn.innerHTML = `${t('languageButton')} <span>↗</span>`;
-    btn.setAttribute('aria-label', t('langAria'));
+  function renderTabs() {
+    const nav = document.getElementById("catTabs");
+    if (!nav) return;
+    nav.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      const a = el("a", "cat-tab", sec.title[lang]);
+      a.href = "#sec-" + sec.id;
+      nav.appendChild(a);
+    });
   }
-  document.title = t('pageTitle');
-}
 
-function setLanguage(lang) {
-  if (lang !== 'ar' && lang !== 'en') return;
-  language = lang;
-  updateTranslations();
-  renderCategories();
-  renderMenu();
-  renderOffer();          // re-attach offer card after menu re-render
-  initSectionSpy();       // re-observe the new section elements
-  if (currentCategory === 'offers') showOffersOnly(); else showFullMenu();
-}
+  function renderItemRow(item, cols) {
+    const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : ""));
+    const info = el("div", "item-info");
+    const head = el("div", "item-head");
+    const nameEl = el("h3", "item-name", item.name[lang]);
+    head.appendChild(nameEl);
 
-function setupLanguageToggle() {
-  const btn = $('#languageToggle');
-  if (!btn) return;
-  btn.addEventListener('click', () => setLanguage(language === 'ar' ? 'en' : 'ar'));
-}
+    if (item.badge && BADGE_MAP[item.badge]) {
+      const b = BADGE_MAP[item.badge];
+      head.appendChild(el("span", "badge " + b.cls, b[lang]));
+    }
+    info.appendChild(head);
 
-/* ---------- init ---------- */
-document.addEventListener('DOMContentLoaded', () => {
-  updateTranslations();
-  renderCategories();
-  renderMenu();
-  renderOffer();
-  setupCategoryNavigation();
-  setupOffersBanner();
-  setupLanguageToggle();
-  initSectionSpy();
-  showFullMenu();
-});
+    // Subtle secondary language subtitle like in the PDF
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+      info.appendChild(el("p", "item-subname", item.name[otherLang]));
+    }
+
+    if (item.desc && (item.desc[lang] || item.desc.ar || item.desc.en)) {
+      const d = item.desc[lang] || item.desc.ar || item.desc.en;
+      if (d) info.appendChild(el("p", "item-desc", d));
+    }
+
+    row.appendChild(info);
+
+    const pricesWrap = el("div", "item-prices");
+    if (Array.isArray(item.prices)) {
+      item.prices.forEach(function (p) {
+        const cell = el("span", "price-val", String(p));
+        pricesWrap.appendChild(cell);
+      });
+    } else if (item.price != null) {
+      pricesWrap.appendChild(el("span", "price-val", String(item.price)));
+    }
+    row.appendChild(pricesWrap);
+    return row;
+  }
+
+  function renderSection(sec) {
+    const card = el("section", "menu-sec " + (sec.variant ? "menu-sec--" + sec.variant : ""));
+    card.id = "sec-" + sec.id;
+
+    const head = el("div", "sec-head" + (sec.cols && sec.cols.length > 1 ? " sec-head--multi" : ""));
+    const titleWrap = el("div", "sec-title-wrap");
+    titleWrap.appendChild(el("h2", "sec-title", sec.title[lang]));
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (sec.title[otherLang]) {
+      titleWrap.appendChild(el("span", "sec-sub", sec.title[otherLang]));
+    }
+    head.appendChild(titleWrap);
+
+    if (sec.cols && sec.cols.length > 0) {
+      const colsEl = el("div", "col-labels");
+      sec.cols.forEach(function (c) {
+        const box = el("div", "col-lbl");
+        box.appendChild(el("strong", "", c[lang]));
+        box.appendChild(el("small", "", c[otherLang]));
+        colsEl.appendChild(box);
+      });
+      head.appendChild(colsEl);
+    }
+    card.appendChild(head);
+
+    if (sec.layout === "compact") {
+      const grid = el("div", "compact-grid");
+      sec.items.forEach(function (item) {
+        const cell = el("div", "compact-item");
+        cell.appendChild(el("span", "compact-price", String(item.price)));
+        const txt = el("div", "compact-txt");
+        txt.appendChild(el("strong", "compact-name", item.name[lang]));
+        if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+          txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+        }
+        cell.appendChild(txt);
+        grid.appendChild(cell);
+      });
+      card.appendChild(grid);
+    } else if (sec.layout === "extras") {
+      const ex = el("div", "extras-grid");
+      sec.items.forEach(function (item) {
+        const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : ""));
+        const top = el("div", "extra-top");
+        top.appendChild(el("span", "extra-price", String(item.price)));
+        const titles = el("div", "extra-titles");
+        titles.appendChild(el("strong", "extra-name", item.name[lang]));
+        if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));
+        top.appendChild(titles);
+        box.appendChild(top);
+        if (item.desc && item.desc[lang]) {
+          box.appendChild(el("p", "extra-desc", item.desc[lang]));
+        }
+        ex.appendChild(box);
+      });
+      card.appendChild(ex);
+    } else {
+      const list = el("div", "items-list" + (sec.grid ? " items-grid" : ""));
+      sec.items.forEach(function (item) {
+        list.appendChild(renderItemRow(item, sec.cols));
+      });
+      card.appendChild(list);
+    }
+
+    if (sec.note && sec.note[lang]) {
+      card.appendChild(el("p", "sec-note", sec.note[lang]));
+    }
+    return card;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = DATA.brand[lang] + " | FOOD COURT";
+
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.textContent = lang === "ar" ? "English" : "العربية";
+
+    const tag = document.getElementById("heroTag");
+    if (tag && DATA.tagline) tag.textContent = DATA.tagline[lang];
+    const tagSub = document.getElementById("heroTagSub");
+    if (tagSub && DATA.tagline) tagSub.textContent = DATA.tagline[lang === "ar" ? "en" : "ar"];
+
+    const vat = document.getElementById("vatNote");
+    if (vat) {
+      vat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+    const footVat = document.getElementById("footVat");
+    if (footVat) {
+      footVat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+
+    const comboBanner = document.getElementById("comboBanner");
+    if (comboBanner && DATA.noteBanner) {
+      comboBanner.textContent = DATA.noteBanner[lang];
+    }
+
+    renderTabs();
+
+    const root = document.getElementById("menuRoot");
+    root.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      root.appendChild(renderSection(sec));
+    });
+  }
+
+  function toggleLang() {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    render();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.addEventListener("click", toggleLang);
+    render();
+  });
+})();

@@ -1,31 +1,47 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مبهرة | MOBHARA — قائمة الطعام</title>
-<meta name="description" content="قائمة طعام مبهرة: الباستا والنودلز والمقلوبة مع الأسعار. MOBHARA menu: pasta, noodles and maqluba with prices.">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مبهرة | MABHARA | FOOD COURT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="site-header" id="siteHeader">
-  <div class="bar">
-    <div class="brand">
-      <div class="logo-crop"><img src="mobhara-logo.jpg" alt="شعار مبهرة" id="logoImg"></div>
+  <header class="hero">
+    <div class="hero__in">
+      <div class="hero__logo-box">
+        <img class="hero__logo" src="mobhara-logo.jpg" alt="مبهرة | MABHARA">
+      </div>
+      <div class="hero__copy">
+        <h1 id="heroTag" class="hero__tag"></h1>
+        <p id="heroTagSub" class="hero__sub"></p>
+      </div>
     </div>
-    <button type="button" class="lang-btn" id="langBtn">English</button>
-  </div>
-  <nav class="cats" id="catNav" aria-label="Menu categories"><ul id="catList"></ul></nav>
-</header>
-<main>
-  <section class="intro">
-    <h1 id="menuTitle">قائمة الطعام</h1>
-    <p id="menuSub"></p>
-  </section>
-  <div id="menuRoot"></div>
-  <aside class="vat" id="vatNotice" role="note"></aside>
-</main>
-<footer class="site-footer"><p id="footName"></p></footer>
-<script src="script.js"></script>
+  </header>
+  
+
+  <nav class="brand-nav" aria-label="أقسام المنيو">
+    <div class="brand-nav__in">
+      <div id="catTabs" class="cat-tabs"></div>
+      <button id="langBtn" class="lang-btn" type="button">English</button>
+    </div>
+  </nav>
+
+  <div class="vat-bar"><span id="vatNote"></span></div>
+
+  <main class="wrap">
+    <div id="menuRoot"></div>
+    
+  </main>
+
+  <footer class="foot">
+    <strong>مبهرة | MABHARA</strong>
+    <span id="footVat"></span>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

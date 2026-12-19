@@ -1,160 +1,510 @@
-/* ===== بيانات المنيو: عدّل الأسعار والأوصاف والأصناف من هنا فقط ===== */
-const MENU = [
-  { id: "classic", ar: "بطاطس كلاسيك", en: "Classic Potato", items: [
-    { ar: "بطاطساية كلاسيك - عادي", en: "Batatisaya Classic - Regular", price: 110,
-      desc: { ar: "200 جم من البطاطس.", en: "200 g of potatoes." } },
-    { ar: "بطاطساية كلاسيك - كبير", en: "Batatisaya Classic - Large", price: 160,
-      desc: { ar: "300 جم من البطاطس.", en: "300 g of potatoes." } }
-  ]},
-  { id: "mix", ar: "ميكس بطاطساية", en: "Mix Batatisaya", items: [
-    { ar: "ميكس بطاطساية - عادي", en: "Mix Batatisaya - Regular", price: 160,
-      desc: { ar: "200 جم بطاطس مع صوصين من اختيارك.", en: "200 g of potatoes with two sauces of your choice." } },
-    { ar: "ميكس بطاطساية - كبير", en: "Mix Batatisaya - Large", price: 185,
-      desc: { ar: "300 جم بطاطس مع صوصين من اختيارك.", en: "300 g of potatoes with two sauces of your choice." } }
-  ]},
-  { id: "signature", ar: "بطاطساية سيجنتشر", en: "Batatisaya Signature", items: [
-    { ar: "بطاطساية الأصلية", en: "The Original Batatisaya Fries", price: 210,
-      desc: { ar: "صوص جبنة شيدر، صوص بطاطساية، بصل مقرمش، ومخلل.", en: "Cheddar cheese sauce, Batatisaya sauce, crispy onions, and pickles." } },
-    { ar: "بطاطساية فاير", en: "Batatisaya Fire Fries", price: 210,
-      desc: { ar: "صوص جبنة شيدر، سبايسي مايونيز، هالبينو، وبصل مقرمش.", en: "Cheddar cheese sauce, spicy mayonnaise, jalapeños, and crispy onions." } },
-    { ar: "بطاطساية سموكي", en: "Batatisaya Smoky Fries", price: 220,
-      desc: { ar: "صوص جبنة شيدر، صوص باربيكيو، بيف بيكون، وبصل مقرمش.", en: "Cheddar cheese sauce, barbecue sauce, beef bacon, and crispy onions." } },
-    { ar: "بطاطساية كريسبي", en: "Batatisaya Crispy Fries", price: 225,
-      desc: { ar: "كريسبي تشيكن، صوص بافلو، صوص رانش، جبنة شيدر، وهالبينو.", en: "Crispy chicken, Buffalo sauce, ranch sauce, cheddar cheese, and jalapeños." } }
-  ]},
-  { id: "snacks", ar: "سناكس", en: "Snacks", items: [
-    { ar: "كريسبي تشيكن", en: "Crispy Chicken", price: 85 },
-    { ar: "فشار صغير", en: "Popcorn - Small", price: 50 },
-    { ar: "بطاطس كيري", en: "Kiri Potatoes", price: 100 },
-    { ar: "صوص جبنة إضافي", en: "Extra Cheese Sauce", price: 65 }
-  ]},
-  { id: "sides", ar: "الأصناف الجانبية والصوصات", en: "Sides & Sauces", items: [
-    { ar: "صوصات", en: "Sauces", price: 50 },
-    { ar: "هالابينو", en: "Jalapeño", price: 50 },
-    { ar: "خيار مخلل", en: "Pickles", price: 50 },
-    { ar: "هوت دوج", en: "Hot Dog", price: 70 },
-    { ar: "بيف بيكون", en: "Beef Bacon", price: 70 },
-    { ar: "سموك بيف", en: "Smoked Beef", price: 70 },
-    { ar: "بيبروني", en: "Pepperoni", price: 70 },
-    { ar: "سلامي", en: "Salami", price: 70 },
-    { ar: "تركي", en: "Turkey", price: 70 }
-  ]},
-  { id: "crepes", ar: "كريبات", en: "Crepes", items: [
-    { ar: "كريب بطاطس", en: "Potato Crepe", price: 140 },
-    { ar: "كريب زنجر", en: "Zinger Crepe", price: 200 },
-    { ar: "كريب ميكس", en: "Mix Crepe", price: 250 }
-  ]},
-  { id: "waffles", ar: "الوافل", en: "Waffles", items: [
-    { ar: "وافل شوكلت دارك", en: "Dark Chocolate Waffle", price: 195 },
-    { ar: "وافل شوكلت بيضاء", en: "White Chocolate Waffle", price: 195 },
-    { ar: "وافل كراميل", en: "Caramel Waffle", price: 195 },
-    { ar: "وافل مكس توت", en: "Mixed Berry Waffle", price: 195 },
-    { ar: "وافل فراولة", en: "Strawberry Waffle", price: 195 }
-  ]},
-  { id: "drinks", ar: "مشروبات", en: "Drinks", items: [
-    { ar: "كولا", en: "Cola", price: 35 },
-    { ar: "مياه", en: "Water", price: 25 }
-  ]}
-];
-
-/* ===== نصوص الواجهة ===== */
-const UI = {
-  ar: { dir: "rtl", switchTo: "English", currency: "ج.م", tagline: "اختر بطاطسك وصوصك",
-        vat: "الأسعار غير شاملة ضريبة القيمة المضافة", rights: "جميع الحقوق محفوظة",
-        search: "ابحث عن صنف", nav: "أقسام المنيو", top: "الرجوع إلى أعلى الصفحة",
-        noRes: "لا توجد نتائج لبحثك", noResSub: "جرّب اسمًا آخر أو امسح البحث.", clear: "مسح البحث", switchAria: "Switch to English" },
-  en: { dir: "ltr", switchTo: "العربية", currency: "EGP", tagline: "Pick your fries. Pick your sauce.",
-        vat: "Prices do not include VAT", rights: "All rights reserved",
-        search: "Search for an item", nav: "Menu sections", top: "Back to top",
-        noRes: "No results found", noResSub: "Try another name or clear the search.", clear: "Clear search", switchAria: "التبديل إلى العربية" }
+window.MENU_DATA = {
+  "storageKey": "batatsaya-lang",
+  "brand": {
+    "ar": "بطاطساية",
+    "en": "BATATSAYA"
+  },
+  "tagline": {
+    "ar": "البطاطس هي البطل",
+    "en": "Where fries are the hero"
+  },
+  "sections": [
+    {
+      "id": "mix",
+      "title": {
+        "ar": "ميكس بطاطساية",
+        "en": "Batatsaya Mix"
+      },
+      "cols": [
+        {
+          "ar": "عادي",
+          "en": "Regular"
+        },
+        {
+          "ar": "كبير",
+          "en": "Large"
+        }
+      ],
+      "items": [
+        {
+          "name": {
+            "ar": "ميكس بطاطساية",
+            "en": "Batatsaya Mix"
+          },
+          "badge": "bestseller",
+          "desc": {
+            "ar": "بطاطس بصوص تكساس وصوص بافلو",
+            "en": "Fries with Texas and Buffalo sauces"
+          },
+          "prices": [
+            160,
+            185
+          ]
+        },
+        {
+          "name": {
+            "ar": "بطاطساية كلاسيك",
+            "en": "Batatsaya Classic"
+          },
+          "desc": {
+            "ar": "بطاطس فريش مقرمشة",
+            "en": "Fresh-cut crispy fries"
+          },
+          "prices": [
+            110,
+            160
+          ]
+        }
+      ]
+    },
+    {
+      "id": "signature",
+      "variant": "card",
+      "grid": true,
+      "title": {
+        "ar": "بطاطساية سيجنتشر",
+        "en": "Batatsaya Signature"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بطاطساية كريسبي",
+            "en": "Batatsaya Crispy"
+          },
+          "badge": "bestseller",
+          "desc": {
+            "ar": "بطاطس، ستربس فراخ، شيدر، هالبينو، رانش، بافلو",
+            "en": "Fries, chicken strip, cheddar, jalapeño, ranch, Buffalo"
+          },
+          "price": 225
+        },
+        {
+          "name": {
+            "ar": "بطاطساية سموكي",
+            "en": "Batatsaya Smoky"
+          },
+          "desc": {
+            "ar": "بطاطس، بيف بيكون، بصل، شيدر، باربيكيو",
+            "en": "Fries, beef bacon, onion, cheddar, BBQ"
+          },
+          "price": 220
+        },
+        {
+          "name": {
+            "ar": "بطاطساية فاير",
+            "en": "Batatsaya Fire"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "بطاطس، هالبينو، بصل، شيدر، باربيكيو",
+            "en": "Fries, jalapeño, onion, cheddar, BBQ"
+          },
+          "price": 210
+        },
+        {
+          "name": {
+            "ar": "بطاطساية الأصلية",
+            "en": "Batatsaya Original"
+          },
+          "desc": {
+            "ar": "بطاطس، بصل، مخلل، شيدر، صوص تكساس",
+            "en": "Fries, onion, pickles, cheddar, Texas sauce"
+          },
+          "price": 210
+        }
+      ]
+    },
+    {
+      "id": "crepes",
+      "title": {
+        "ar": "كريب",
+        "en": "Crepes"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "كريب مكس",
+            "en": "Mix Crepe"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "فراخ، روز بيف، سلامي، تركي، موزاريلا",
+            "en": "Chicken, roast beef, salami, turkey, mozzarella"
+          },
+          "price": 250
+        },
+        {
+          "name": {
+            "ar": "كريب زنجر",
+            "en": "Zinger Crepe"
+          },
+          "desc": {
+            "ar": "ستربس، موزاريلا، فلفل ألوان",
+            "en": "Chicken strips, mozzarella, peppers"
+          },
+          "price": 200
+        },
+        {
+          "name": {
+            "ar": "كريب بطاطس",
+            "en": "Potato Crepe"
+          },
+          "desc": {
+            "ar": "بطاطس، موزاريلا، فلفل ألوان",
+            "en": "Fries, mozzarella, peppers"
+          },
+          "price": 140
+        }
+      ]
+    },
+    {
+      "id": "waffles",
+      "title": {
+        "ar": "الوافل",
+        "en": "Waffles"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "وافل شوكلت دارك",
+            "en": "Dark Chocolate Waffle"
+          },
+          "badge": "bestseller",
+          "price": 195
+        },
+        {
+          "name": {
+            "ar": "وافل شوكلت بيضاء",
+            "en": "White Chocolate Waffle"
+          },
+          "badge": "chef",
+          "price": 195
+        },
+        {
+          "name": {
+            "ar": "وافل كراميل",
+            "en": "Caramel Waffle"
+          },
+          "price": 195
+        },
+        {
+          "name": {
+            "ar": "وافل مكس توت",
+            "en": "Mixed Berry Waffle"
+          },
+          "price": 195
+        },
+        {
+          "name": {
+            "ar": "وافل فراولة",
+            "en": "Strawberry Waffle"
+          },
+          "price": 195
+        }
+      ]
+    },
+    {
+      "id": "snacks",
+      "layout": "compact",
+      "title": {
+        "ar": "إضافات وسناكس",
+        "en": "Extras & Snacks"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بطاطس كيري",
+            "en": "Kiri Potatoes"
+          },
+          "price": 100
+        },
+        {
+          "name": {
+            "ar": "كريسبي تشيكن",
+            "en": "Crispy Chicken"
+          },
+          "price": 85
+        },
+        {
+          "name": {
+            "ar": "صوص جبنة إضافي",
+            "en": "Extra Cheese Sauce"
+          },
+          "price": 65
+        },
+        {
+          "name": {
+            "ar": "فشار صغير",
+            "en": "Popcorn - Small"
+          },
+          "price": 50
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "layout": "compact",
+      "title": {
+        "ar": "مشروبات",
+        "en": "Drinks"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "مشروب غازي",
+            "en": "Soft Drink"
+          },
+          "price": 35
+        },
+        {
+          "name": {
+            "ar": "مياه معدنية",
+            "en": "Mineral Water"
+          },
+          "price": 25
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "layout": "extras",
+      "title": {
+        "ar": "إضافات وصوصات",
+        "en": "Extras & Sauces"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "إضافات اللحوم",
+            "en": "Toppings"
+          },
+          "price": 70,
+          "desc": {
+            "ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج",
+            "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"
+          }
+        },
+        {
+          "name": {
+            "ar": "مخللات",
+            "en": "Pickles"
+          },
+          "price": 50,
+          "desc": {
+            "ar": "هالبينو، خيار مخلل",
+            "en": "Jalapeño · Pickles"
+          }
+        },
+        {
+          "name": {
+            "ar": "أي صوص إضافي",
+            "en": "Any extra sauce"
+          },
+          "price": 50,
+          "wide": true,
+          "desc": {
+            "ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند",
+            "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"
+          }
+        }
+      ]
+    }
+  ]
 };
 
-const $ = (id) => document.getElementById(id);
-const menuEl = $("menu"), tabsEl = $("tabs"), searchEl = $("search"), emptyEl = $("empty");
-let lang = "ar";
-try { const saved = localStorage.getItem("batatsaya-lang"); if (saved === "en" || saved === "ar") lang = saved; } catch (e) {}
+(function () {
+  const DATA = window.MENU_DATA;
+  const STORAGE_KEY = DATA.storageKey || "foodcourt-lang";
+  let lang = (function () {
+    try {
+      const v = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("foodcourt-lang");
+      return v === "en" || v === "ar" ? v : "ar";
+    } catch (e) { return "ar"; }
+  })();
 
-/* توحيد الحروف العربية/الإنجليزية لتحسين البحث */
-const norm = (s) => s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "")
-  .replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/[^\p{L}\p{N} ]/gu, "").trim();
+  const BADGE_MAP = {
+    bestseller: { ar: "الأكثر طلباً", en: "Best seller", cls: "badge--best" },
+    chef: { ar: "ترشيح الشيف", en: "Chef's pick", cls: "badge--chef" },
+    recommend: { ar: "ترشيحنا", en: "We recommend", cls: "badge--rec" },
+    new: { ar: "جديد", en: "New", cls: "badge--new" }
+  };
 
-const money = (p) => lang === "ar" ? `${p} ${UI.ar.currency}` : `${p} ${UI.en.currency}`;
-
-function buildTabs() {
-  tabsEl.innerHTML = MENU.map((s) => `<a href="#sec-${s.id}" data-id="${s.id}">${s[lang]}</a>`).join("");
-}
-
-function renderMenu() {
-  const q = norm(searchEl.value);
-  let total = 0;
-  menuEl.innerHTML = MENU.map((s) => {
-    const items = s.items.filter((i) => !q || norm(i.ar).includes(q) || norm(i.en).includes(q));
-    total += items.length;
-    const link = tabsEl.querySelector(`[data-id="${s.id}"]`);
-    if (link) link.hidden = !items.length;
-    if (!items.length) return "";
-    const cards = items.map((i) => `
-      <article class="card">
-        <div class="row"><h3 class="name">${i[lang]}</h3><span class="price">${money(i.price)}</span></div>
-        ${i.desc ? `<p class="desc">${i.desc[lang]}</p>` : ""}
-      </article>`).join("");
-    return `<section class="sec" id="sec-${s.id}"><h2>${s[lang]}</h2><div class="grid">${cards}</div></section>`;
-  }).join("");
-  emptyEl.hidden = total > 0;
-  updateActive();
-}
-
-function applyLang() {
-  const t = UI[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = t.dir;
-  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
-  $("langBtn").textContent = t.switchTo;
-  $("langBtn").setAttribute("aria-label", t.switchAria);
-  searchEl.placeholder = t.search; searchEl.setAttribute("aria-label", t.search);
-  tabsEl.setAttribute("aria-label", t.nav);
-  $("toTop").setAttribute("aria-label", t.top);
-  $("emptyT").textContent = t.noRes; $("emptyS").textContent = t.noResSub; $("clearBtn").textContent = t.clear;
-  buildTabs();
-  renderMenu();
-  menuEl.classList.remove("in"); void menuEl.offsetWidth; menuEl.classList.add("in");
-}
-
-/* القسم النشط في شريط التنقل */
-let activeId = null;
-function updateActive() {
-  const topH = $("top").offsetHeight;
-  document.documentElement.style.setProperty("--top-h", topH + "px");
-  let current = null;
-  menuEl.querySelectorAll(".sec").forEach((sec) => { if (sec.getBoundingClientRect().top <= topH + 40) current = sec.id.slice(4); });
-  if (!current) { const first = menuEl.querySelector(".sec"); current = first ? first.id.slice(4) : null; }
-  tabsEl.querySelectorAll("a").forEach((a) => a.classList.toggle("active", a.dataset.id === current));
-  if (current && current !== activeId) {
-    const a = tabsEl.querySelector(`[data-id="${current}"]`);
-    if (a) a.scrollIntoView({ inline: "center", block: "nearest" });
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
   }
-  activeId = current;
-}
 
-let ticking = false;
-window.addEventListener("scroll", () => {
-  if (!ticking) { ticking = true; requestAnimationFrame(() => { updateActive(); $("toTop").classList.toggle("show", window.scrollY > 600); ticking = false; }); }
-}, { passive: true });
-window.addEventListener("resize", updateActive);
+  function renderTabs() {
+    const nav = document.getElementById("catTabs");
+    if (!nav) return;
+    nav.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      const a = el("a", "cat-tab", sec.title[lang]);
+      a.href = "#sec-" + sec.id;
+      nav.appendChild(a);
+    });
+  }
 
-tabsEl.addEventListener("click", (e) => {
-  const a = e.target.closest("a"); if (!a) return;
-  e.preventDefault();
-  const sec = $("sec-" + a.dataset.id); if (sec) sec.scrollIntoView({ block: "start" });
-});
-$("langBtn").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar";
-  try { localStorage.setItem("batatsaya-lang", lang); } catch (e) {}
-  applyLang();
-});
-searchEl.addEventListener("input", renderMenu);
-$("clearBtn").addEventListener("click", () => { searchEl.value = ""; renderMenu(); searchEl.focus(); });
-$("toTop").addEventListener("click", () => window.scrollTo({ top: 0 }));
-$("year").textContent = new Date().getFullYear();
+  function renderItemRow(item, cols) {
+    const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : ""));
+    const info = el("div", "item-info");
+    const head = el("div", "item-head");
+    const nameEl = el("h3", "item-name", item.name[lang]);
+    head.appendChild(nameEl);
 
-applyLang();
+    if (item.badge && BADGE_MAP[item.badge]) {
+      const b = BADGE_MAP[item.badge];
+      head.appendChild(el("span", "badge " + b.cls, b[lang]));
+    }
+    info.appendChild(head);
+
+    // Subtle secondary language subtitle like in the PDF
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+      info.appendChild(el("p", "item-subname", item.name[otherLang]));
+    }
+
+    if (item.desc && (item.desc[lang] || item.desc.ar || item.desc.en)) {
+      const d = item.desc[lang] || item.desc.ar || item.desc.en;
+      if (d) info.appendChild(el("p", "item-desc", d));
+    }
+
+    row.appendChild(info);
+
+    const pricesWrap = el("div", "item-prices");
+    if (Array.isArray(item.prices)) {
+      item.prices.forEach(function (p) {
+        const cell = el("span", "price-val", String(p));
+        pricesWrap.appendChild(cell);
+      });
+    } else if (item.price != null) {
+      pricesWrap.appendChild(el("span", "price-val", String(item.price)));
+    }
+    row.appendChild(pricesWrap);
+    return row;
+  }
+
+  function renderSection(sec) {
+    const card = el("section", "menu-sec " + (sec.variant ? "menu-sec--" + sec.variant : ""));
+    card.id = "sec-" + sec.id;
+
+    const head = el("div", "sec-head" + (sec.cols && sec.cols.length > 1 ? " sec-head--multi" : ""));
+    const titleWrap = el("div", "sec-title-wrap");
+    titleWrap.appendChild(el("h2", "sec-title", sec.title[lang]));
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (sec.title[otherLang]) {
+      titleWrap.appendChild(el("span", "sec-sub", sec.title[otherLang]));
+    }
+    head.appendChild(titleWrap);
+
+    if (sec.cols && sec.cols.length > 0) {
+      const colsEl = el("div", "col-labels");
+      sec.cols.forEach(function (c) {
+        const box = el("div", "col-lbl");
+        box.appendChild(el("strong", "", c[lang]));
+        box.appendChild(el("small", "", c[otherLang]));
+        colsEl.appendChild(box);
+      });
+      head.appendChild(colsEl);
+    }
+    card.appendChild(head);
+
+    if (sec.layout === "compact") {
+      const grid = el("div", "compact-grid");
+      sec.items.forEach(function (item) {
+        const cell = el("div", "compact-item");
+        cell.appendChild(el("span", "compact-price", String(item.price)));
+        const txt = el("div", "compact-txt");
+        txt.appendChild(el("strong", "compact-name", item.name[lang]));
+        if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+          txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+        }
+        cell.appendChild(txt);
+        grid.appendChild(cell);
+      });
+      card.appendChild(grid);
+    } else if (sec.layout === "extras") {
+      const ex = el("div", "extras-grid");
+      sec.items.forEach(function (item) {
+        const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : ""));
+        const top = el("div", "extra-top");
+        top.appendChild(el("span", "extra-price", String(item.price)));
+        const titles = el("div", "extra-titles");
+        titles.appendChild(el("strong", "extra-name", item.name[lang]));
+        if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));
+        top.appendChild(titles);
+        box.appendChild(top);
+        if (item.desc && item.desc[lang]) {
+          box.appendChild(el("p", "extra-desc", item.desc[lang]));
+        }
+        ex.appendChild(box);
+      });
+      card.appendChild(ex);
+    } else {
+      const list = el("div", "items-list" + (sec.grid ? " items-grid" : ""));
+      sec.items.forEach(function (item) {
+        list.appendChild(renderItemRow(item, sec.cols));
+      });
+      card.appendChild(list);
+    }
+
+    if (sec.note && sec.note[lang]) {
+      card.appendChild(el("p", "sec-note", sec.note[lang]));
+    }
+    return card;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = DATA.brand[lang] + " | FOOD COURT";
+
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.textContent = lang === "ar" ? "English" : "العربية";
+
+    const tag = document.getElementById("heroTag");
+    if (tag && DATA.tagline) tag.textContent = DATA.tagline[lang];
+    const tagSub = document.getElementById("heroTagSub");
+    if (tagSub && DATA.tagline) tagSub.textContent = DATA.tagline[lang === "ar" ? "en" : "ar"];
+
+    const vat = document.getElementById("vatNote");
+    if (vat) {
+      vat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+    const footVat = document.getElementById("footVat");
+    if (footVat) {
+      footVat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+
+    const comboBanner = document.getElementById("comboBanner");
+    if (comboBanner && DATA.noteBanner) {
+      comboBanner.textContent = DATA.noteBanner[lang];
+    }
+
+    renderTabs();
+
+    const root = document.getElementById("menuRoot");
+    root.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      root.appendChild(renderSection(sec));
+    });
+  }
+
+  function toggleLang() {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    render();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.addEventListener("click", toggleLang);
+    render();
+  });
+})();

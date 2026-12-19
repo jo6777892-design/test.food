@@ -18,7 +18,8 @@ const CONFIG = {
       image: "e3genha_logo_.jpg",
       bg: "#65350f",
       desc: { ar: "استكشف منيو اعجنها.", en: "Explore the E3GENHA menu." },
-      langBtnSelector: "#languageToggle"
+      storageKey: "e3genha-lang",
+      langBtnSelector: "#langBtn"
     },
     {
       id: "mabhara",
@@ -27,6 +28,7 @@ const CONFIG = {
       image: "mubhara_logo.jpg",
       bg: "#ffffff",
       desc: { ar: "اكتشف منيو مبهرة.", en: "Discover the MABHARA menu." },
+      storageKey: "mabhara-lang",
       langBtnSelector: "#langBtn"
     },
     {

@@ -1,95 +1,464 @@
-"use strict";
-/* ===== CENTRAL MENU DATA — edit prices / items / offers here only ===== */
-const MENU = [
-  { id:"pasta", ar:"الباستا", en:"Pasta", items:[
-    { ar:"بيني ألفريدو", en:"Penne Alfredo", price:220 },
-    { ar:"سباجيتي كرات اللحم", en:"Spaghetti Meatballs", price:250 },
-    { ar:"بيني كاربونارا", en:"Penne Carbonara", price:160 },
-    { ar:"فيتوتشيني لحم مدخن", en:"Fettuccine Smoked Beef", price:250 },
-    { ar:"بيني أرابياتا", en:"Penne Arrabbiata", price:235 },
-    { ar:"بيني بيستو", en:"Penne Pesto", price:275 },
-    { ar:"بيني تونة", en:"Penne Tuna", price:275 },
-    { ar:"بيني سي فود", en:"Penne Seafood", price:305 } ]},
-  { id:"noodles", ar:"النودلز", en:"Noodles", items:[
-    { ar:"نودلز لحم وخضار", en:"Beef & Vegetable Noodles", price:210 },
-    { ar:"نودلز دجاج", en:"Chicken Noodles", price:185 },
-    { ar:"نودلز روبيان", en:"Shrimp Noodles", price:240 },
-    { ar:"نودلز سجق", en:"Oriental Sausage Noodles", price:175 },
-    { ar:"نودلز كبدة", en:"Liver Noodles", price:170 },
-    { ar:"نودلز سي فود", en:"Seafood Noodles", price:265 } ]},
-  { id:"rice", ar:"الأرز", en:"Rice", items:[
-    { ar:"أرز برياني دجاج", en:"Chicken Biryani", price:335 },
-    { ar:"أرز برياني روبيان", en:"Shrimp Biryani", price:410 },
-    { ar:"أرز برياني لحم", en:"Beef Biryani", price:350 },
-    { ar:"أرز خروف", en:"Lamb Rice", price:355 } ]},
-  { id:"drinks", ar:"المشروبات", en:"Drinks", items:[
-    { ar:"مياه", en:"Water", price:25 },
-    { ar:"كولا", en:"Cola", price:35 } ]},
-  /* Offers: add objects like { ar:"...", en:"...", price:123 } to show this section automatically */
-  { id:"offers", ar:"العروض", en:"Offers", items:[] }
-];
-
-const TEXT = {
-  ar:{ title:"قائمة الطعام", sub:"الأسعار بالجنيه المصري", vat:"الأسعار غير شاملة ضريبة القيمة المضافة.",
-       currency:"ج.م", btn:"English", logoAlt:"شعار مبهرة", foot:"مبهرة | MOBHARA", nav:"أقسام القائمة", page:"مبهرة | MOBHARA — قائمة الطعام" },
-  en:{ title:"Our Menu", sub:"Prices in Egyptian pounds", vat:"Prices do not include VAT.",
-       currency:"EGP", btn:"العربية", logoAlt:"MOBHARA logo", foot:"MOBHARA | مبهرة", nav:"Menu categories", page:"MOBHARA | مبهرة — Our Menu" }
+window.MENU_DATA = {
+  "storageKey": "mabhara-lang",
+  "brand": {
+    "ar": "مبهرة",
+    "en": "MABHARA"
+  },
+  "tagline": {
+    "ar": "نودلز وباستا بنكهات شرقية وآسيوية",
+    "en": "Noodles and pasta with Eastern and Asian flavors"
+  },
+  "sections": [
+    {
+      "id": "pasta",
+      "title": {
+        "ar": "الباستا",
+        "en": "Pasta"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بيني ألفريدو",
+            "en": "Penne Alfredo"
+          },
+          "badge": "bestseller",
+          "desc": {
+            "ar": "فراخ، مشروم، صوص أبيض، بارميزان",
+            "en": "Chicken, mushroom, white sauce, parmesan"
+          },
+          "price": 220
+        },
+        {
+          "name": {
+            "ar": "بيني سي فود",
+            "en": "Penne Seafood"
+          },
+          "desc": {
+            "ar": "جمبري، كاليماري، صوص روزيه، بارميزان",
+            "en": "Shrimp, calamari, pink sauce, parmesan"
+          },
+          "price": 305
+        },
+        {
+          "name": {
+            "ar": "فيتوتشيني لحم مدخن",
+            "en": "Smoked Beef Fettuccine"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "روز بيف، مشروم، صوص أبيض",
+            "en": "Roast beef, mushroom, white sauce"
+          },
+          "price": 250
+        },
+        {
+          "name": {
+            "ar": "بيني بيستو",
+            "en": "Penne Pesto"
+          },
+          "desc": {
+            "ar": "فراخ، صوص بيستو، صوص أبيض",
+            "en": "Chicken, pesto, white sauce"
+          },
+          "price": 275
+        },
+        {
+          "name": {
+            "ar": "بيني تونة",
+            "en": "Penne Tuna"
+          },
+          "desc": {
+            "ar": "تونة، فلفل ألوان، صوص روزيه",
+            "en": "Tuna, bell peppers, pink sauce"
+          },
+          "price": 275
+        },
+        {
+          "name": {
+            "ar": "سباجيتي كرات اللحم",
+            "en": "Spaghetti Meatballs"
+          },
+          "desc": {
+            "ar": "كرات لحم، صوص أحمر، بارميزان",
+            "en": "Meatballs, red sauce, parmesan"
+          },
+          "price": 250
+        },
+        {
+          "name": {
+            "ar": "بيني أرابياتا",
+            "en": "Penne Arrabbiata"
+          },
+          "desc": {
+            "ar": "صوص أحمر حار، فلفل ألوان، زيتون",
+            "en": "Spicy red sauce, bell peppers, olives"
+          },
+          "price": 235
+        },
+        {
+          "name": {
+            "ar": "بيني كربونارا",
+            "en": "Penne Carbonara"
+          },
+          "desc": {
+            "ar": "بيض، ثوم، زيت زيتون، بارميزان",
+            "en": "Egg, garlic, olive oil, parmesan"
+          },
+          "price": 160
+        }
+      ]
+    },
+    {
+      "id": "noodles",
+      "title": {
+        "ar": "النودلز",
+        "en": "Noodles"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "نودلز دجاج",
+            "en": "Chicken Noodles"
+          },
+          "badge": "bestseller",
+          "desc": {
+            "ar": "فراخ متبلة وصوص النودلز",
+            "en": "Marinated chicken, noodle sauce"
+          },
+          "price": 185
+        },
+        {
+          "name": {
+            "ar": "نودلز سي فود",
+            "en": "Seafood Noodles"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "جمبري، كاليماري، صوص أبيض",
+            "en": "Shrimp, calamari, white sauce"
+          },
+          "price": 265
+        },
+        {
+          "name": {
+            "ar": "نودلز روبيان",
+            "en": "Rubian Noodles"
+          },
+          "desc": {
+            "ar": "كابوريا، زبدة، صوص النودلز",
+            "en": "Crab sticks, butter, noodle sauce"
+          },
+          "price": 240
+        },
+        {
+          "name": {
+            "ar": "نودلز لحم وخضار",
+            "en": "Beef & Vegetable Noodles"
+          },
+          "desc": {
+            "ar": "لحم مفروم، فلفل ألوان، طماطم، زيتون",
+            "en": "Minced beef, peppers, tomato, olives"
+          },
+          "price": 210
+        },
+        {
+          "name": {
+            "ar": "نودلز سجق",
+            "en": "Sausage Noodles"
+          },
+          "desc": {
+            "ar": "سجق وصوص النودلز",
+            "en": "Egyptian sausage, noodle sauce"
+          },
+          "price": 175
+        },
+        {
+          "name": {
+            "ar": "نودلز كبدة",
+            "en": "Liver Noodles"
+          },
+          "desc": {
+            "ar": "كبدة، فلفل ألوان، صوص أحمر",
+            "en": "Liver, bell peppers, red sauce"
+          },
+          "price": 170
+        }
+      ]
+    },
+    {
+      "id": "biryani",
+      "title": {
+        "ar": "البرياني والأرز",
+        "en": "Biryani & Rice"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "أرز برياني روبيان",
+            "en": "Shrimp Biryani"
+          },
+          "badge": "chef",
+          "desc": {
+            "ar": "جمبري، أرز برياني، صوص برياني",
+            "en": "Shrimp, biryani rice, biryani sauce"
+          },
+          "price": 410
+        },
+        {
+          "name": {
+            "ar": "أرز خروف",
+            "en": "Kharouf Rice"
+          },
+          "desc": {
+            "ar": "أرز بالخلطة وموزة لحم",
+            "en": "Seasoned rice with meat shank"
+          },
+          "price": 355
+        },
+        {
+          "name": {
+            "ar": "أرز برياني لحم",
+            "en": "Meat Biryani"
+          },
+          "desc": {
+            "ar": "موزة لحم، أرز برياني، صوص برياني",
+            "en": "Meat shank, biryani rice, biryani sauce"
+          },
+          "price": 350
+        },
+        {
+          "name": {
+            "ar": "أرز برياني دجاج",
+            "en": "Chicken Biryani"
+          },
+          "desc": {
+            "ar": "صدور فراخ، أرز برياني، صوص برياني",
+            "en": "Chicken breast, biryani rice, biryani sauce"
+          },
+          "price": 335
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "layout": "compact",
+      "title": {
+        "ar": "مشروبات",
+        "en": "Drinks"
+      },
+      "items": [
+        {
+          "name": {
+            "ar": "بيبسي",
+            "en": "Pepsi"
+          },
+          "price": 35
+        },
+        {
+          "name": {
+            "ar": "مياه",
+            "en": "Water"
+          },
+          "price": 25
+        }
+      ]
+    }
+  ]
 };
 
-let lang = "ar";
-const $ = id => document.getElementById(id);
-const visibleSections = () => MENU.filter(s => s.items.length > 0);
-const formatPrice = p => lang === "ar" ? `${p} ${TEXT.ar.currency}` : `${p} ${TEXT.en.currency}`;
+(function () {
+  const DATA = window.MENU_DATA;
+  const STORAGE_KEY = DATA.storageKey || "foodcourt-lang";
+  let lang = (function () {
+    try {
+      const v = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("foodcourt-lang");
+      return v === "en" || v === "ar" ? v : "ar";
+    } catch (e) { return "ar"; }
+  })();
 
-function renderItem(item){
-  const other = lang === "ar" ? "en" : "ar";
-  return `<li class="item"><div class="names"><div class="name-primary">${item[lang]}</div>
-    <div class="name-secondary" lang="${other}" dir="${other==="ar"?"rtl":"ltr"}">${item[other]}</div></div>
-    <span class="price">${formatPrice(item.price)}</span></li>`;
-}
-function renderSection(s){
-  return `<section class="menu-section" id="${s.id}" aria-labelledby="h-${s.id}">
-    <h2 id="h-${s.id}">${s[lang]}</h2><ul class="items">${s.items.map(renderItem).join("")}</ul></section>`;
-}
-function renderNav(){
-  $("catList").innerHTML = visibleSections().map(s => `<li><a href="#${s.id}" data-id="${s.id}">${s[lang]}</a></li>`).join("");
-}
-function setHeaderHeight(){
-  document.documentElement.style.setProperty("--header-h", $("siteHeader").offsetHeight + "px");
-}
-function render(){
-  const t = TEXT[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = t.page;
-  $("menuTitle").textContent = t.title;
-  $("menuSub").textContent = t.sub;
-  $("vatNotice").textContent = t.vat;
-  $("footName").textContent = t.foot;
-  $("langBtn").textContent = t.btn;
-  $("langBtn").setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
-  $("logoImg").alt = t.logoAlt;
-  $("catNav").setAttribute("aria-label", t.nav);
-  $("menuRoot").innerHTML = visibleSections().map(renderSection).join("");
-  renderNav();
-  setHeaderHeight();
-  updateActive();
-}
+  const BADGE_MAP = {
+    bestseller: { ar: "الأكثر طلباً", en: "Best seller", cls: "badge--best" },
+    chef: { ar: "ترشيح الشيف", en: "Chef's pick", cls: "badge--chef" },
+    recommend: { ar: "ترشيحنا", en: "We recommend", cls: "badge--rec" },
+    new: { ar: "جديد", en: "New", cls: "badge--new" }
+  };
 
-function updateActive(){
-  const line = $("siteHeader").offsetHeight + 40;
-  let current = null;
-  visibleSections().forEach(s => { const el = $(s.id); if (el && el.getBoundingClientRect().top <= line) current = s.id; });
-  document.querySelectorAll("#catList a").forEach(a => a.classList.toggle("active", a.dataset.id === current));
-}
+  function el(tag, cls, text) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
 
-$("langBtn").addEventListener("click", () => { lang = lang === "ar" ? "en" : "ar"; render(); });
-$("catList").addEventListener("click", e => {
-  const a = e.target.closest("a"); if (!a) return;
-  e.preventDefault();
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $(a.dataset.id).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" });
-});
-window.addEventListener("scroll", updateActive, { passive:true });
-window.addEventListener("resize", () => { setHeaderHeight(); updateActive(); });
-render();
+  function renderTabs() {
+    const nav = document.getElementById("catTabs");
+    if (!nav) return;
+    nav.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      const a = el("a", "cat-tab", sec.title[lang]);
+      a.href = "#sec-" + sec.id;
+      nav.appendChild(a);
+    });
+  }
+
+  function renderItemRow(item, cols) {
+    const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : ""));
+    const info = el("div", "item-info");
+    const head = el("div", "item-head");
+    const nameEl = el("h3", "item-name", item.name[lang]);
+    head.appendChild(nameEl);
+
+    if (item.badge && BADGE_MAP[item.badge]) {
+      const b = BADGE_MAP[item.badge];
+      head.appendChild(el("span", "badge " + b.cls, b[lang]));
+    }
+    info.appendChild(head);
+
+    // Subtle secondary language subtitle like in the PDF
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+      info.appendChild(el("p", "item-subname", item.name[otherLang]));
+    }
+
+    if (item.desc && (item.desc[lang] || item.desc.ar || item.desc.en)) {
+      const d = item.desc[lang] || item.desc.ar || item.desc.en;
+      if (d) info.appendChild(el("p", "item-desc", d));
+    }
+
+    row.appendChild(info);
+
+    const pricesWrap = el("div", "item-prices");
+    if (Array.isArray(item.prices)) {
+      item.prices.forEach(function (p) {
+        const cell = el("span", "price-val", String(p));
+        pricesWrap.appendChild(cell);
+      });
+    } else if (item.price != null) {
+      pricesWrap.appendChild(el("span", "price-val", String(item.price)));
+    }
+    row.appendChild(pricesWrap);
+    return row;
+  }
+
+  function renderSection(sec) {
+    const card = el("section", "menu-sec " + (sec.variant ? "menu-sec--" + sec.variant : ""));
+    card.id = "sec-" + sec.id;
+
+    const head = el("div", "sec-head" + (sec.cols && sec.cols.length > 1 ? " sec-head--multi" : ""));
+    const titleWrap = el("div", "sec-title-wrap");
+    titleWrap.appendChild(el("h2", "sec-title", sec.title[lang]));
+    const otherLang = lang === "ar" ? "en" : "ar";
+    if (sec.title[otherLang]) {
+      titleWrap.appendChild(el("span", "sec-sub", sec.title[otherLang]));
+    }
+    head.appendChild(titleWrap);
+
+    if (sec.cols && sec.cols.length > 0) {
+      const colsEl = el("div", "col-labels");
+      sec.cols.forEach(function (c) {
+        const box = el("div", "col-lbl");
+        box.appendChild(el("strong", "", c[lang]));
+        box.appendChild(el("small", "", c[otherLang]));
+        colsEl.appendChild(box);
+      });
+      head.appendChild(colsEl);
+    }
+    card.appendChild(head);
+
+    if (sec.layout === "compact") {
+      const grid = el("div", "compact-grid");
+      sec.items.forEach(function (item) {
+        const cell = el("div", "compact-item");
+        cell.appendChild(el("span", "compact-price", String(item.price)));
+        const txt = el("div", "compact-txt");
+        txt.appendChild(el("strong", "compact-name", item.name[lang]));
+        if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+          txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+        }
+        cell.appendChild(txt);
+        grid.appendChild(cell);
+      });
+      card.appendChild(grid);
+    } else if (sec.layout === "extras") {
+      const ex = el("div", "extras-grid");
+      sec.items.forEach(function (item) {
+        const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : ""));
+        const top = el("div", "extra-top");
+        top.appendChild(el("span", "extra-price", String(item.price)));
+        const titles = el("div", "extra-titles");
+        titles.appendChild(el("strong", "extra-name", item.name[lang]));
+        if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));
+        top.appendChild(titles);
+        box.appendChild(top);
+        if (item.desc && item.desc[lang]) {
+          box.appendChild(el("p", "extra-desc", item.desc[lang]));
+        }
+        ex.appendChild(box);
+      });
+      card.appendChild(ex);
+    } else {
+      const list = el("div", "items-list" + (sec.grid ? " items-grid" : ""));
+      sec.items.forEach(function (item) {
+        list.appendChild(renderItemRow(item, sec.cols));
+      });
+      card.appendChild(list);
+    }
+
+    if (sec.note && sec.note[lang]) {
+      card.appendChild(el("p", "sec-note", sec.note[lang]));
+    }
+    return card;
+  }
+
+  function render() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = DATA.brand[lang] + " | FOOD COURT";
+
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.textContent = lang === "ar" ? "English" : "العربية";
+
+    const tag = document.getElementById("heroTag");
+    if (tag && DATA.tagline) tag.textContent = DATA.tagline[lang];
+    const tagSub = document.getElementById("heroTagSub");
+    if (tagSub && DATA.tagline) tagSub.textContent = DATA.tagline[lang === "ar" ? "en" : "ar"];
+
+    const vat = document.getElementById("vatNote");
+    if (vat) {
+      vat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+    const footVat = document.getElementById("footVat");
+    if (footVat) {
+      footVat.textContent = lang === "ar"
+        ? "الأسعار بالجنيه المصري وشاملة ضريبة القيمة المضافة 14%"
+        : "Prices in EGP, 14% VAT included";
+    }
+
+    const comboBanner = document.getElementById("comboBanner");
+    if (comboBanner && DATA.noteBanner) {
+      comboBanner.textContent = DATA.noteBanner[lang];
+    }
+
+    renderTabs();
+
+    const root = document.getElementById("menuRoot");
+    root.innerHTML = "";
+    DATA.sections.forEach(function (sec) {
+      root.appendChild(renderSection(sec));
+    });
+  }
+
+  function toggleLang() {
+    lang = lang === "ar" ? "en" : "ar";
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    render();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const btn = document.getElementById("langBtn");
+    if (btn) btn.addEventListener("click", toggleLang);
+    render();
+  });
+})();
