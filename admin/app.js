@@ -29,7 +29,7 @@
 
   function markDirty() {
     dirty = true;
-    setStatus("لديك تعديلات غير محفوظة — اضغط «حفظ للمعاينة» أو «تحميل menus.json»", "is-dirty");
+    setStatus("لديك تعديلات غير محفوظة — اضغط «حفظ التعديلات»", "is-dirty");
   }
 
   /* ========================================================
@@ -525,7 +525,7 @@
           reader.onload = function () {
             openCropper(reader.result, function (croppedDataUrl) {
               applyImageToItem(croppedDataUrl, false);
-              toast("تم قص الصورة وتجهيزها — اضغط «حفظ للمعاينة»");
+              toast("تم قص الصورة وتجهيزها — اضغط «حفظ التعديلات»");
             });
           };
           reader.readAsDataURL(f);
@@ -537,7 +537,7 @@
           if (!item.image) return;
           openCropper(item.image, function (croppedDataUrl) {
             applyImageToItem(croppedDataUrl, false);
-            toast("تم تحديث قص الصورة — اضغط «حفظ للمعاينة»");
+            toast("تم تحديث قص الصورة — اضغط «حفظ التعديلات»");
           });
         });
 
@@ -591,24 +591,11 @@
     try {
       localStorage.setItem(OVERRIDE_KEY, JSON.stringify(state));
       dirty = false;
-      setStatus("تم الحفظ للمعاينة الفورية — افتح الموقع الرئيسي أو أي منيو لتجربة التعديلات", "is-saved");
-      toast("تم الحفظ للمعاينة الفورية ✓");
+      setStatus("تم الحفظ بنجاح (معاينة مؤقتة لحين ربط الداتا بيز)", "is-saved");
+      toast("تم الحفظ بنجاح ✓");
     } catch (e) {
       toast("حجم الصور كبير على ذاكرة المتصفح — جرّب صورة أصغر أو رابط صورة");
     }
-  }
-
-  function downloadJson() {
-    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "menus.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    toast("تم تحميل menus.json — استبدل به data/menus.json");
   }
 
   function resetToServer() {
@@ -669,8 +656,7 @@
     markDirty();
   });
 
-  document.getElementById("previewBtn").addEventListener("click", savePreview);
-  document.getElementById("downloadBtn").addEventListener("click", downloadJson);
+  document.getElementById("saveBtn").addEventListener("click", savePreview);
   document.getElementById("resetBtn").addEventListener("click", resetToServer);
 
   loadData(false);

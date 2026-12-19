@@ -4,11 +4,21 @@
    All 5 restaurants live inside ./menus/<id>/ in this SAME repo.
    Clicking an icon opens its menu inside the same URL using hash
    routing (#go-crispy, #e3genha, #5-burger, #batatsaya, #mabhara).
-   Includes unified cross-restaurant shopping cart via localStorage.
+   Includes:
+   - Unified cross-restaurant shopping cart (localStorage)
+   - Demo Customer Profile + Google Sign-In + Offers Inbox
+     (ready to wire to Supabase / Firebase later)
    ========================================================== */
 const CONFIG = {
   logo: "food_court_logo.jpg",
   instagramUrl: "https://www.instagram.com/foodcourt.zamalek?exln=MXZrZWxxeTUwZHdmNA==",
+
+  // Future real DB / Google OAuth config (leave enabled: false during demo)
+  auth: {
+    enabled: false,
+    provider: "google",
+    backendUrl: ""
+  },
 
   restaurants: [
     {
@@ -64,6 +74,41 @@ const CONFIG = {
   ]
 };
 
+const DEMO_OFFERS = [
+  {
+    id: "offer-gc-family",
+    brandId: "go-crispy",
+    brand: { ar: "GO CRISPY", en: "GO CRISPY" },
+    time: { ar: "منذ ساعة", en: "1h ago" },
+    title: { ar: "خصم 15% على الوجبات العائلية", en: "15% off family meals" },
+    desc: { ar: "عرض تجريبي — اضغط لفتح منيو جو كريسبي.", en: "Demo offer — tap to open GO CRISPY menu." }
+  },
+  {
+    id: "offer-e3genha-sweet",
+    brandId: "e3genha",
+    brand: { ar: "أعجنها", en: "E3GENHA" },
+    time: { ar: "اليوم", en: "Today" },
+    title: { ar: "فطيرة حلوة مجاناً مع أي 2 بيتزا", en: "Free sweet feteer with 2 pizzas" },
+    desc: { ar: "عرض تجريبي — متاح طوال اليوم داخل الممشى.", en: "Demo offer — available all day at the promenade." }
+  },
+  {
+    id: "offer-5b-combo",
+    brandId: "5-burger",
+    brand: { ar: "5 BURGER", en: "5 BURGER" },
+    time: { ar: "أمس", en: "Yesterday" },
+    title: { ar: "ترقية مجانية للكومبو", en: "Free combo upgrade" },
+    desc: { ar: "عرض تجريبي — اضغط لتصفح ساندوتشات البرجر.", en: "Demo offer — tap to browse burger sandwiches." }
+  },
+  {
+    id: "offer-batatsaya-sauce",
+    brandId: "batatsaya",
+    brand: { ar: "بطاطساية", en: "BATATSAYA" },
+    time: { ar: "أمس", en: "Yesterday" },
+    title: { ar: "صوص إضافي مجاناً على البطاطس اللوديد", en: "Free extra sauce on loaded fries" },
+    desc: { ar: "عرض تجريبي — اختار صوصك المفضل مجاناً.", en: "Demo offer — pick your favorite sauce for free." }
+  }
+];
+
 const I18N = {
   ar: {
     location: "ممشى الزمالك",
@@ -93,7 +138,29 @@ const I18N = {
     itemsWord: "أصناف",
     itemWord: "صنف",
     copiedToast: "تم نسخ ملخص الطلب ✓",
-    clearedToast: "تم تفريغ السلة"
+    clearedToast: "تم تفريغ السلة",
+    profileAria: "حسابي والعروض",
+    profileTitle: "حسابي والعروض",
+    demoTag: "نسخة تجريبية — تُحفظ في المتصفح مؤقتاً",
+    closeProfileAria: "إغلاق الحساب",
+    guestTitle: "خلي العروض توصلك أول بأول",
+    guestDesc: "التسجيل اختياري بالكامل — تقدر تتصفح وتطلب كضيف عادي. سجّل دخول عشان تحط صورتك وتستقبل إشعارات العروض والخصومات من الـ 5 مطاعم.",
+    googleLoginBtn: "المتابعة باستخدام Google (تجريبي)",
+    previewOffersBtn: "مشاهدة العروض التجريبية بدون تسجيل",
+    tabAccount: "حسابي",
+    tabOffers: "العروض والإشعارات",
+    changePhotoBtn: "تغيير الصورة",
+    removePhotoBtn: "حذف",
+    nameLabel: "الاسم",
+    emailLabel: "البريد الإلكتروني (Google)",
+    notifPrefLabel: "استقبال إشعارات العروض الجديدة",
+    saveProfileBtn: "حفظ التغييرات",
+    logoutBtn: "تسجيل الخروج",
+    offersSub: "أحدث العروض التجريبية من المطاعم",
+    markAllRead: "تحديد الكل كمقروء",
+    savedProfileToast: "تم حفظ بيانات البروفايل ✓",
+    loginToast: "تم تسجيل الدخول التجريبي ✓",
+    logoutToast: "تم تسجيل الخروج"
   },
   en: {
     location: "Zamalek Promenade",
@@ -123,12 +190,36 @@ const I18N = {
     itemsWord: "items",
     itemWord: "item",
     copiedToast: "Order summary copied ✓",
-    clearedToast: "Cart cleared"
+    clearedToast: "Cart cleared",
+    profileAria: "My profile & offers",
+    profileTitle: "Profile & Offers",
+    demoTag: "Demo mode — saved locally in browser",
+    closeProfileAria: "Close profile",
+    guestTitle: "Get offers delivered first",
+    guestDesc: "Sign-in is completely optional — browse and order as a guest anytime. Sign in to add your photo and receive promo notifications from all 5 restaurants.",
+    googleLoginBtn: "Continue with Google (Demo)",
+    previewOffersBtn: "Preview demo offers without signing in",
+    tabAccount: "Account",
+    tabOffers: "Offers & Alerts",
+    changePhotoBtn: "Change photo",
+    removePhotoBtn: "Remove",
+    nameLabel: "Name",
+    emailLabel: "Email (Google)",
+    notifPrefLabel: "Receive new offer notifications",
+    saveProfileBtn: "Save changes",
+    logoutBtn: "Sign out",
+    offersSub: "Latest demo offers from our restaurants",
+    markAllRead: "Mark all read",
+    savedProfileToast: "Profile saved ✓",
+    loginToast: "Signed in (demo mode) ✓",
+    logoutToast: "Signed out"
   }
 };
 
 const STORAGE_KEY = "foodcourt-lang";
 const CART_KEY = "foodcourt-cart";
+const CUSTOMER_KEY = "foodcourt-customer";
+const READ_OFFERS_KEY = "foodcourt-read-offers";
 const EXTS = ["jpg", "jpeg", "png", "webp"];
 let lang = "ar";
 let activeRestaurantId = null;
@@ -151,6 +242,204 @@ function saveLang(v) {
   } catch (e) {}
 }
 
+/* ---------- Customer Profile & Demo Offers ---------- */
+function readCustomer() {
+  try {
+    const raw = localStorage.getItem(CUSTOMER_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeCustomer(profile) {
+  try {
+    if (profile) localStorage.setItem(CUSTOMER_KEY, JSON.stringify(profile));
+    else localStorage.removeItem(CUSTOMER_KEY);
+  } catch (e) {}
+  updateProfileUi();
+}
+
+function readReadOffers() {
+  try {
+    const raw = localStorage.getItem(READ_OFFERS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeReadOffers(arr) {
+  try { localStorage.setItem(READ_OFFERS_KEY, JSON.stringify(arr)); } catch (e) {}
+  updateProfileUi();
+}
+
+function getUnreadOffersCount() {
+  const readSet = new Set(readReadOffers());
+  return DEMO_OFFERS.filter(function (o) { return !readSet.has(o.id); }).length;
+}
+
+const DEFAULT_USER_SVG =
+  '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+  '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+const DEFAULT_USER_LG_SVG =
+  '<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+  '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+
+function updateProfileUi() {
+  const user = readCustomer();
+  const btnAvatar = document.getElementById("profile-btn-avatar");
+  const notifDot = document.getElementById("notif-dot");
+  const tabBadge = document.getElementById("offers-tab-badge");
+  const unread = getUnreadOffersCount();
+
+  if (btnAvatar) {
+    if (user && user.photo) {
+      btnAvatar.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = user.photo;
+      img.alt = "";
+      btnAvatar.appendChild(img);
+    } else {
+      btnAvatar.innerHTML = DEFAULT_USER_SVG;
+    }
+  }
+
+  const showDot = unread > 0 && (!user || user.notifications !== false);
+  if (notifDot) notifDot.hidden = !showDot;
+  if (tabBadge) {
+    tabBadge.textContent = String(unread);
+    tabBadge.hidden = unread <= 0;
+  }
+
+  const guestView = document.getElementById("profile-guest");
+  const memberView = document.getElementById("profile-member");
+  if (user) {
+    guestView.hidden = true;
+    memberView.hidden = false;
+    const prev = document.getElementById("profile-avatar-preview");
+    const rmBtn = document.getElementById("profile-remove-photo");
+    if (user.photo) {
+      prev.innerHTML = "";
+      const img = document.createElement("img");
+      img.src = user.photo;
+      img.alt = "";
+      prev.appendChild(img);
+      rmBtn.hidden = false;
+    } else {
+      prev.innerHTML = DEFAULT_USER_LG_SVG;
+      rmBtn.hidden = true;
+    }
+    document.getElementById("profile-name-input").value = user.name || "";
+    document.getElementById("profile-email-input").value = user.email || "";
+    document.getElementById("profile-notif-toggle").checked = user.notifications !== false;
+  } else {
+    guestView.hidden = false;
+    memberView.hidden = true;
+  }
+
+  renderOffersList();
+}
+
+function switchProfileTab(tabName) {
+  document.querySelectorAll(".profile-tab").forEach(function (btn) {
+    btn.classList.toggle("is-active", btn.dataset.ptab === tabName);
+  });
+  document.getElementById("ptab-account").hidden = tabName !== "account";
+  document.getElementById("ptab-offers").hidden = tabName !== "offers";
+}
+
+function renderOffersList() {
+  const list = document.getElementById("offers-list");
+  if (!list) return;
+  const readSet = new Set(readReadOffers());
+  list.innerHTML = "";
+
+  DEMO_OFFERS.forEach(function (offer) {
+    const isUnread = !readSet.has(offer.id);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "offer-card" + (isUnread ? " is-unread" : "");
+
+    const top = document.createElement("div");
+    top.className = "offer-card__top";
+    const br = document.createElement("span");
+    br.className = "offer-card__brand";
+    br.textContent = offer.brand[lang];
+    const tm = document.createElement("span");
+    tm.className = "offer-card__time";
+    tm.textContent = offer.time[lang];
+    top.appendChild(br);
+    top.appendChild(tm);
+
+    const title = document.createElement("div");
+    title.className = "offer-card__title";
+    title.textContent = offer.title[lang];
+
+    const desc = document.createElement("div");
+    desc.className = "offer-card__desc";
+    desc.textContent = offer.desc[lang];
+
+    btn.appendChild(top);
+    btn.appendChild(title);
+    btn.appendChild(desc);
+
+    btn.addEventListener("click", function () {
+      const next = readReadOffers();
+      if (!next.includes(offer.id)) {
+        next.push(offer.id);
+        writeReadOffers(next);
+      }
+      closeProfileDrawer();
+      navigateToRestaurant(offer.brandId);
+    });
+
+    list.appendChild(btn);
+  });
+}
+
+function openProfileDrawer(startTab) {
+  const drawer = document.getElementById("profile-drawer");
+  if (!drawer) return;
+  updateProfileUi();
+  if (startTab && readCustomer()) {
+    switchProfileTab(startTab);
+  }
+  drawer.hidden = false;
+  document.body.classList.add("profile-open");
+}
+
+function closeProfileDrawer() {
+  const drawer = document.getElementById("profile-drawer");
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
+  document.body.classList.remove("profile-open");
+}
+
+function compressAvatarFile(file, cb) {
+  const reader = new FileReader();
+  reader.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      const size = 240;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      const scale = Math.max(size / img.naturalWidth, size / img.naturalHeight);
+      const dw = img.naturalWidth * scale;
+      const dh = img.naturalHeight * scale;
+      ctx.drawImage(img, (size - dw) / 2, (size - dh) / 2, dw, dh);
+      cb(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ---------- Unified Shopping Cart ---------- */
 function readCart() {
   try {
     const raw = localStorage.getItem(CART_KEY);
@@ -168,7 +457,6 @@ function writeCart(cart) {
   updateCartBadges();
   const drawer = document.getElementById("cart-drawer");
   if (drawer && !drawer.hidden) renderCartDrawer();
-  // Notify active iframe so its floating bar stays in sync
   const frame = document.getElementById("viewer-frame");
   if (frame && frame.contentWindow) {
     try {
@@ -251,7 +539,6 @@ function renderCartDrawer() {
   foot.hidden = false;
   totalEl.textContent = formatMoney(grandTotal);
 
-  // Group items by brandId preserving insertion order
   const groups = [];
   const map = {};
   cart.forEach(function (item) {
@@ -366,7 +653,6 @@ function renderCartDrawer() {
 }
 
 function buildOrderSummaryText() {
-  const t = I18N[lang];
   const cart = readCart();
   const note = (document.getElementById("cart-note").value || "").trim();
   const lines = [];
@@ -633,8 +919,9 @@ function applyLang(next) {
     document.title = t.title;
   }
 
-  const drawer = document.getElementById("cart-drawer");
-  if (drawer && !drawer.hidden) renderCartDrawer();
+  const cartDrawer = document.getElementById("cart-drawer");
+  if (cartDrawer && !cartDrawer.hidden) renderCartDrawer();
+  renderOffersList();
 }
 
 function toggleLanguage() {
@@ -651,6 +938,7 @@ document.addEventListener("DOMContentLoaded", function () {
   buildViewerTabs();
   applyLang(readLang());
   updateCartBadges();
+  updateProfileUi();
 
   document.getElementById("lang-toggle").addEventListener("click", toggleLanguage);
   document.getElementById("viewer-lang").addEventListener("click", toggleLanguage);
@@ -669,6 +957,83 @@ document.addEventListener("DOMContentLoaded", function () {
     showHubToast(I18N[lang].clearedToast);
   });
 
+  // Profile & Offers drawer controls
+  document.getElementById("profile-btn").addEventListener("click", function () { openProfileDrawer("account"); });
+  document.getElementById("profile-close-btn").addEventListener("click", closeProfileDrawer);
+  document.getElementById("profile-backdrop").addEventListener("click", closeProfileDrawer);
+
+  document.getElementById("google-login-btn").addEventListener("click", function () {
+    writeCustomer({
+      id: "demo-google-user",
+      provider: "google",
+      name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
+      email: "customer.demo@gmail.com",
+      photo: null,
+      notifications: true
+    });
+    switchProfileTab("account");
+    showHubToast(I18N[lang].loginToast);
+  });
+
+  document.getElementById("guest-offers-btn").addEventListener("click", function () {
+    document.getElementById("profile-guest").hidden = true;
+    document.getElementById("profile-member").hidden = false;
+    switchProfileTab("offers");
+  });
+
+  document.querySelectorAll(".profile-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.ptab === "account" && !readCustomer()) {
+        document.getElementById("profile-guest").hidden = false;
+        document.getElementById("profile-member").hidden = true;
+        return;
+      }
+      switchProfileTab(btn.dataset.ptab);
+    });
+  });
+
+  document.getElementById("profile-photo-input").addEventListener("change", function (ev) {
+    const f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    compressAvatarFile(f, function (dataUrl) {
+      const user = readCustomer() || {
+        id: "demo-google-user",
+        provider: "google",
+        name: lang === "ar" ? "عميل تجريبي" : "Demo Guest",
+        email: "customer.demo@gmail.com",
+        notifications: true
+      };
+      user.photo = dataUrl;
+      writeCustomer(user);
+    });
+    ev.target.value = "";
+  });
+
+  document.getElementById("profile-remove-photo").addEventListener("click", function () {
+    const user = readCustomer();
+    if (!user) return;
+    user.photo = null;
+    writeCustomer(user);
+  });
+
+  document.getElementById("profile-save-btn").addEventListener("click", function () {
+    const user = readCustomer();
+    if (!user) return;
+    user.name = (document.getElementById("profile-name-input").value || "").trim() || (lang === "ar" ? "عميل تجريبي" : "Demo Guest");
+    user.notifications = document.getElementById("profile-notif-toggle").checked;
+    writeCustomer(user);
+    showHubToast(I18N[lang].savedProfileToast);
+  });
+
+  document.getElementById("profile-logout-btn").addEventListener("click", function () {
+    writeCustomer(null);
+    showHubToast(I18N[lang].logoutToast);
+  });
+
+  document.getElementById("offers-read-all").addEventListener("click", function () {
+    writeReadOffers(DEMO_OFFERS.map(function (o) { return o.id; }));
+  });
+
   const frame = document.getElementById("viewer-frame");
   const loading = document.getElementById("viewer-loading");
   frame.addEventListener("load", function () {
@@ -677,7 +1042,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (active) syncIframeLang(active);
   });
 
-  // Cross-frame cart messages from restaurant menus
   window.addEventListener("message", function (ev) {
     if (!ev.data || typeof ev.data !== "object") return;
     if (ev.data.type === "fc-cart-updated") {
@@ -694,6 +1058,8 @@ document.addEventListener("DOMContentLoaded", function () {
       updateCartBadges();
       const drawer = document.getElementById("cart-drawer");
       if (drawer && !drawer.hidden) renderCartDrawer();
+    } else if (ev.key === CUSTOMER_KEY || ev.key === READ_OFFERS_KEY) {
+      updateProfileUi();
     }
   });
 
@@ -701,8 +1067,13 @@ document.addEventListener("DOMContentLoaded", function () {
   window.addEventListener("popstate", syncFromHash);
   document.addEventListener("keydown", function (ev) {
     if (ev.key !== "Escape") return;
-    const drawer = document.getElementById("cart-drawer");
-    if (drawer && !drawer.hidden) {
+    const pDrawer = document.getElementById("profile-drawer");
+    if (pDrawer && !pDrawer.hidden) {
+      closeProfileDrawer();
+      return;
+    }
+    const cDrawer = document.getElementById("cart-drawer");
+    if (cDrawer && !cDrawer.hidden) {
       closeCartDrawer();
       return;
     }
