@@ -32,6 +32,201 @@
     setStatus("لديك تعديلات غير محفوظة — اضغط «حفظ للمعاينة» أو «تحميل menus.json»", "is-dirty");
   }
 
+  /* ========================================================
+     Built-in HTML5 Canvas Image Cropper (Zero External Libs)
+     Drag to pan (mouse + touch), zoom 1x–3x, rotate 90°,
+     aspect ratio 4:3 or 1:1, compressed JPEG max 600px @ 0.82
+     ======================================================== */
+  const cropModal = document.getElementById("cropModal");
+  const cropCanvas = document.getElementById("cropCanvas");
+  const cropStage = document.getElementById("cropStage");
+  const cropZoom = document.getElementById("cropZoom");
+  const cropZoomVal = document.getElementById("cropZoomVal");
+  const cropCtx = cropCanvas.getContext("2d");
+
+  const cropState = {
+    img: null,
+    ratio: "4:3",
+    zoom: 1,
+    rot: 0, // 0, 90, 180, 270
+    ox: 0,
+    oy: 0,
+    dragging: false,
+    lastX: 0,
+    lastY: 0,
+    onApply: null
+  };
+
+  function getCanvasDims() {
+    return cropState.ratio === "1:1" ? { w: 360, h: 360 } : { w: 400, h: 300 };
+  }
+
+  function getBaseScale(img, w, h, rot) {
+    const swapped = rot % 180 !== 0;
+    const iw = swapped ? img.naturalHeight : img.naturalWidth;
+    const ih = swapped ? img.naturalWidth : img.naturalHeight;
+    return Math.max(w / iw, h / ih);
+  }
+
+  function drawCropCanvas() {
+    const img = cropState.img;
+    if (!img) return;
+    const dims = getCanvasDims();
+    if (cropCanvas.width !== dims.w || cropCanvas.height !== dims.h) {
+      cropCanvas.width = dims.w;
+      cropCanvas.height = dims.h;
+    }
+    const w = dims.w;
+    const h = dims.h;
+    cropCtx.clearRect(0, 0, w, h);
+    cropCtx.fillStyle = "#1b1917";
+    cropCtx.fillRect(0, 0, w, h);
+
+    const baseScale = getBaseScale(img, w, h, cropState.rot);
+    const scale = baseScale * cropState.zoom;
+
+    cropCtx.save();
+    cropCtx.translate(w / 2 + cropState.ox, h / 2 + cropState.oy);
+    cropCtx.rotate((cropState.rot * Math.PI) / 180);
+    cropCtx.scale(scale, scale);
+    cropCtx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+    cropCtx.restore();
+  }
+
+  function syncRatioButtons() {
+    document.querySelectorAll(".ratio-btn").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.dataset.ratio === cropState.ratio);
+    });
+  }
+
+  function resetCropTransform() {
+    cropState.zoom = 1;
+    cropState.rot = 0;
+    cropState.ox = 0;
+    cropState.oy = 0;
+    cropZoom.value = "1";
+    cropZoomVal.textContent = "1.0×";
+    drawCropCanvas();
+  }
+
+  function openCropper(src, onApply) {
+    const img = new Image();
+    if (/^https?:/i.test(src)) {
+      img.crossOrigin = "anonymous";
+    }
+    img.onload = function () {
+      cropState.img = img;
+      cropState.ratio = "4:3";
+      cropState.onApply = onApply;
+      syncRatioButtons();
+      resetCropTransform();
+      cropModal.hidden = false;
+      document.body.classList.add("crop-open");
+    };
+    img.onerror = function () {
+      toast("تعذر فتح الصورة للتعديل — جرّب رفع الصورة من الجهاز");
+    };
+    img.src = src;
+  }
+
+  function closeCropper() {
+    cropModal.hidden = true;
+    document.body.classList.remove("crop-open");
+    cropState.img = null;
+    cropState.onApply = null;
+  }
+
+  function applyCrop() {
+    if (!cropState.img || !cropState.onApply) return;
+    const dims = getCanvasDims();
+    const outW = 600;
+    const outH = cropState.ratio === "1:1" ? 600 : 450;
+    const factor = outW / dims.w;
+
+    const out = document.createElement("canvas");
+    out.width = outW;
+    out.height = outH;
+    const octx = out.getContext("2d");
+    octx.fillStyle = "#ffffff";
+    octx.fillRect(0, 0, outW, outH);
+
+    const baseScale = getBaseScale(cropState.img, dims.w, dims.h, cropState.rot);
+    const scale = baseScale * cropState.zoom * factor;
+
+    octx.save();
+    octx.translate(outW / 2 + cropState.ox * factor, outH / 2 + cropState.oy * factor);
+    octx.rotate((cropState.rot * Math.PI) / 180);
+    octx.scale(scale, scale);
+    octx.drawImage(cropState.img, -cropState.img.naturalWidth / 2, -cropState.img.naturalHeight / 2);
+    octx.restore();
+
+    let dataUrl;
+    try {
+      dataUrl = out.toDataURL("image/jpeg", 0.82);
+    } catch (e) {
+      toast("تعذر تصدير هذه الصورة بسبب حماية الرابط — ارفعها من الجهاز");
+      return;
+    }
+
+    const cb = cropState.onApply;
+    closeCropper();
+    cb(dataUrl);
+  }
+
+  // Pointer drag-to-pan (mouse + touch)
+  cropStage.addEventListener("pointerdown", function (ev) {
+    if (!cropState.img) return;
+    cropState.dragging = true;
+    cropState.lastX = ev.clientX;
+    cropState.lastY = ev.clientY;
+    try { cropStage.setPointerCapture(ev.pointerId); } catch (e) {}
+  });
+  cropStage.addEventListener("pointermove", function (ev) {
+    if (!cropState.dragging || !cropState.img) return;
+    const rect = cropCanvas.getBoundingClientRect();
+    const scaleX = rect.width ? cropCanvas.width / rect.width : 1;
+    const scaleY = rect.height ? cropCanvas.height / rect.height : 1;
+    cropState.ox += (ev.clientX - cropState.lastX) * scaleX;
+    cropState.oy += (ev.clientY - cropState.lastY) * scaleY;
+    cropState.lastX = ev.clientX;
+    cropState.lastY = ev.clientY;
+    drawCropCanvas();
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (evName) {
+    cropStage.addEventListener(evName, function () { cropState.dragging = false; });
+  });
+
+  cropZoom.addEventListener("input", function () {
+    cropState.zoom = Number(cropZoom.value) || 1;
+    cropZoomVal.textContent = cropState.zoom.toFixed(1) + "×";
+    drawCropCanvas();
+  });
+
+  document.querySelectorAll(".ratio-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      cropState.ratio = btn.dataset.ratio;
+      syncRatioButtons();
+      cropState.ox = 0;
+      cropState.oy = 0;
+      drawCropCanvas();
+    });
+  });
+
+  document.getElementById("cropRotateBtn").addEventListener("click", function () {
+    cropState.rot = (cropState.rot + 90) % 360;
+    cropState.ox = 0;
+    cropState.oy = 0;
+    drawCropCanvas();
+  });
+  document.getElementById("cropResetBtn").addEventListener("click", resetCropTransform);
+  document.getElementById("cropCloseBtn").addEventListener("click", closeCropper);
+  document.getElementById("cropCancelBtn").addEventListener("click", closeCropper);
+  document.getElementById("cropBackdrop").addEventListener("click", closeCropper);
+  document.getElementById("cropApplyBtn").addEventListener("click", applyCrop);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !cropModal.hidden) closeCropper();
+  });
+
   function renderTabs() {
     brandTabs.innerHTML = "";
     BRAND_ORDER.forEach(function (bid) {
@@ -88,12 +283,13 @@
 
         const names = document.createElement("div");
         names.className = "edit-names";
+        let thumbEl = null;
         if (item.image) {
-          const thumb = document.createElement("img");
-          thumb.src = item.image;
-          thumb.alt = "";
-          thumb.className = "admin-thumb";
-          names.appendChild(thumb);
+          thumbEl = document.createElement("img");
+          thumbEl.src = item.image;
+          thumbEl.alt = "";
+          thumbEl.className = "admin-thumb";
+          names.appendChild(thumbEl);
         }
         const strong = document.createElement("strong");
         strong.textContent = item.name.ar;
@@ -266,21 +462,49 @@
 
         const urlLabel = document.createElement("label");
         urlLabel.className = "drawer-field";
-        urlLabel.innerHTML = "<span>رابط صورة المنتج (أو ارفع صورة للمعاينة)</span>";
+        urlLabel.innerHTML = "<span>رابط صورة المنتج (أو ارفع صورة وقصّها)</span>";
         const urlIn = document.createElement("input");
         urlIn.type = "text";
         urlIn.dir = "ltr";
         urlIn.placeholder = "https://... أو مسار الصورة";
         urlIn.value = item.image && !item.image.startsWith("data:") ? item.image : "";
-        urlIn.addEventListener("input", function () {
-          item.image = urlIn.value.trim() || null;
+
+        const cropEditBtn = document.createElement("button");
+        cropEditBtn.type = "button";
+        cropEditBtn.className = "crop-edit-btn";
+        cropEditBtn.textContent = "قص وتعديل";
+        cropEditBtn.hidden = !item.image;
+
+        function applyImageToItem(newImg, keepUrl) {
+          item.image = newImg || null;
           if (item.image) {
             imgPreview.src = item.image;
             imgPreview.hidden = false;
+            cropEditBtn.hidden = false;
+            detailsBtn.textContent = "المكونات والصورة ✓";
+            if (!keepUrl) urlIn.value = "";
+            if (!thumbEl) {
+              thumbEl = document.createElement("img");
+              thumbEl.alt = "";
+              thumbEl.className = "admin-thumb";
+              names.insertBefore(thumbEl, names.firstChild);
+            }
+            thumbEl.src = item.image;
           } else {
             imgPreview.hidden = true;
+            imgPreview.removeAttribute("src");
+            cropEditBtn.hidden = true;
+            detailsBtn.textContent = "المكونات والصورة";
+            if (thumbEl) {
+              thumbEl.remove();
+              thumbEl = null;
+            }
           }
           markDirty();
+        }
+
+        urlIn.addEventListener("input", function () {
+          applyImageToItem(urlIn.value.trim() || null, true);
         });
         urlLabel.appendChild(urlIn);
 
@@ -299,32 +523,35 @@
           if (!f) return;
           const reader = new FileReader();
           reader.onload = function () {
-            item.image = reader.result;
-            imgPreview.src = item.image;
-            imgPreview.hidden = false;
-            urlIn.value = "";
-            detailsBtn.textContent = "المكونات والصورة ✓";
-            markDirty();
-            toast("تمت إضافة الصورة للمعاينة — اضغط «حفظ للمعاينة»");
+            openCropper(reader.result, function (croppedDataUrl) {
+              applyImageToItem(croppedDataUrl, false);
+              toast("تم قص الصورة وتجهيزها — اضغط «حفظ للمعاينة»");
+            });
           };
           reader.readAsDataURL(f);
+          fileIn.value = "";
         });
         fileLabel.appendChild(fileIn);
+
+        cropEditBtn.addEventListener("click", function () {
+          if (!item.image) return;
+          openCropper(item.image, function (croppedDataUrl) {
+            applyImageToItem(croppedDataUrl, false);
+            toast("تم تحديث قص الصورة — اضغط «حفظ للمعاينة»");
+          });
+        });
 
         const clearImgBtn = document.createElement("button");
         clearImgBtn.type = "button";
         clearImgBtn.className = "clear-img-btn";
         clearImgBtn.textContent = "مسح الصورة";
         clearImgBtn.addEventListener("click", function () {
-          item.image = null;
-          imgPreview.hidden = true;
-          imgPreview.removeAttribute("src");
           urlIn.value = "";
-          detailsBtn.textContent = "المكونات والصورة";
-          markDirty();
+          applyImageToItem(null, false);
         });
 
         fileRow.appendChild(fileLabel);
+        fileRow.appendChild(cropEditBtn);
         fileRow.appendChild(clearImgBtn);
 
         imgControls.appendChild(urlLabel);

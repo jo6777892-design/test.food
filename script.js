@@ -4,6 +4,7 @@
    All 5 restaurants live inside ./menus/<id>/ in this SAME repo.
    Clicking an icon opens its menu inside the same URL using hash
    routing (#go-crispy, #e3genha, #5-burger, #batatsaya, #mabhara).
+   Includes unified cross-restaurant shopping cart via localStorage.
    ========================================================== */
 const CONFIG = {
   logo: "food_court_logo.jpg",
@@ -77,7 +78,22 @@ const I18N = {
     backAria: "الرجوع إلى قائمة المطاعم",
     loadingMenu: "جاري تحميل المنيو...",
     footer: "FOOD COURT – ممشى الزمالك",
-    title: "FOOD COURT | ممشى الزمالك"
+    title: "FOOD COURT | ممشى الزمالك",
+    cartAria: "سلة الطلبات",
+    cartTitle: "سلة الطلبات",
+    clearCart: "تفريغ",
+    closeCartAria: "إغلاق السلة",
+    emptyCart: "السلة فاضية دلوقتي — اختار مطعمك وضيف أصنافك!",
+    noteLabel: "ملاحظات الطلب / رقم الطاولة",
+    notePlaceholder: "مثال: طاولة 5 — بدون بصل",
+    totalLabel: "الإجمالي",
+    vatNote: "شامل ضريبة القيمة المضافة 14%",
+    copyOrderBtn: "نسخ ملخص الطلب",
+    currency: "ج.م",
+    itemsWord: "أصناف",
+    itemWord: "صنف",
+    copiedToast: "تم نسخ ملخص الطلب ✓",
+    clearedToast: "تم تفريغ السلة"
   },
   en: {
     location: "Zamalek Promenade",
@@ -92,11 +108,27 @@ const I18N = {
     backAria: "Back to restaurants list",
     loadingMenu: "Loading menu...",
     footer: "FOOD COURT – Zamalek Promenade",
-    title: "FOOD COURT | Zamalek Promenade"
+    title: "FOOD COURT | Zamalek Promenade",
+    cartAria: "Shopping cart",
+    cartTitle: "Your Order",
+    clearCart: "Clear",
+    closeCartAria: "Close cart",
+    emptyCart: "Your cart is empty — pick a restaurant and add items!",
+    noteLabel: "Order note / Table number",
+    notePlaceholder: "e.g. Table 5 — no onions",
+    totalLabel: "Total",
+    vatNote: "Includes 14% VAT",
+    copyOrderBtn: "Copy order summary",
+    currency: "EGP",
+    itemsWord: "items",
+    itemWord: "item",
+    copiedToast: "Order summary copied ✓",
+    clearedToast: "Cart cleared"
   }
 };
 
 const STORAGE_KEY = "foodcourt-lang";
+const CART_KEY = "foodcourt-cart";
 const EXTS = ["jpg", "jpeg", "png", "webp"];
 let lang = "ar";
 let activeRestaurantId = null;
@@ -117,6 +149,287 @@ function saveLang(v) {
       if (r.storageKey) localStorage.setItem(r.storageKey, v);
     });
   } catch (e) {}
+}
+
+function readCart() {
+  try {
+    const raw = localStorage.getItem(CART_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function writeCart(cart) {
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (e) {}
+  updateCartBadges();
+  const drawer = document.getElementById("cart-drawer");
+  if (drawer && !drawer.hidden) renderCartDrawer();
+  // Notify active iframe so its floating bar stays in sync
+  const frame = document.getElementById("viewer-frame");
+  if (frame && frame.contentWindow) {
+    try {
+      frame.contentWindow.postMessage({ type: "fc-cart-sync" }, "*");
+    } catch (e) {}
+  }
+}
+
+function showHubToast(msg) {
+  const t = document.getElementById("hub-toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(showHubToast._tm);
+  showHubToast._tm = setTimeout(function () { t.hidden = true; }, 2200);
+}
+
+function updateCartBadges() {
+  const count = readCart().reduce(function (s, it) { return s + (Number(it.qty) || 0); }, 0);
+  ["cart-badge", "viewer-cart-badge"].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = String(count);
+    el.hidden = count <= 0;
+  });
+}
+
+function openCartDrawer() {
+  const drawer = document.getElementById("cart-drawer");
+  if (!drawer) return;
+  renderCartDrawer();
+  drawer.hidden = false;
+  document.body.classList.add("cart-open");
+}
+
+function closeCartDrawer() {
+  const drawer = document.getElementById("cart-drawer");
+  if (!drawer || drawer.hidden) return;
+  drawer.hidden = true;
+  document.body.classList.remove("cart-open");
+}
+
+function formatMoney(n) {
+  const rounded = Math.round(Number(n) || 0);
+  return rounded + " " + I18N[lang].currency;
+}
+
+function renderCartDrawer() {
+  const t = I18N[lang];
+  const cart = readCart();
+  const body = document.getElementById("cart-body");
+  const foot = document.getElementById("cart-footer");
+  const sub = document.getElementById("cart-subtitle");
+  const clearBtn = document.getElementById("cart-clear-btn");
+  const totalEl = document.getElementById("cart-grand-total");
+
+  const totalCount = cart.reduce(function (s, it) { return s + (Number(it.qty) || 0); }, 0);
+  const grandTotal = cart.reduce(function (s, it) { return s + (Number(it.price) || 0) * (Number(it.qty) || 0); }, 0);
+
+  if (totalCount === 0) {
+    sub.textContent = "";
+    clearBtn.hidden = true;
+    foot.hidden = true;
+    body.innerHTML = "";
+    const empty = document.createElement("div");
+    empty.className = "cart-empty";
+    empty.innerHTML =
+      '<div class="cart-empty__icon">' +
+      '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>' +
+      "</div>";
+    const p = document.createElement("p");
+    p.textContent = t.emptyCart;
+    empty.appendChild(p);
+    body.appendChild(empty);
+    return;
+  }
+
+  sub.textContent = totalCount + " " + (totalCount === 1 ? t.itemWord : t.itemsWord);
+  clearBtn.hidden = false;
+  foot.hidden = false;
+  totalEl.textContent = formatMoney(grandTotal);
+
+  // Group items by brandId preserving insertion order
+  const groups = [];
+  const map = {};
+  cart.forEach(function (item) {
+    const bid = item.brandId || "other";
+    if (!map[bid]) {
+      const bName = item.brandName && (item.brandName[lang] || item.brandName.ar || item.brandName.en);
+      const cfg = findRestaurant(bid);
+      map[bid] = {
+        brandId: bid,
+        title: bName || (cfg ? cfg.name[lang] : bid),
+        items: [],
+        subtotal: 0
+      };
+      groups.push(map[bid]);
+    }
+    map[bid].items.push(item);
+    map[bid].subtotal += (Number(item.price) || 0) * (Number(item.qty) || 0);
+  });
+
+  body.innerHTML = "";
+  groups.forEach(function (g) {
+    const card = document.createElement("div");
+    card.className = "cart-group";
+
+    const head = document.createElement("div");
+    head.className = "cart-group__head";
+    const gTitle = document.createElement("span");
+    gTitle.textContent = g.title;
+    const gSub = document.createElement("span");
+    gSub.className = "cart-group__sub";
+    gSub.textContent = formatMoney(g.subtotal);
+    head.appendChild(gTitle);
+    head.appendChild(gSub);
+    card.appendChild(head);
+
+    g.items.forEach(function (item) {
+      const row = document.createElement("div");
+      row.className = "cart-row";
+
+      if (item.image) {
+        const img = document.createElement("img");
+        img.className = "cart-row__img";
+        img.src = item.image;
+        img.alt = "";
+        row.appendChild(img);
+      }
+
+      const info = document.createElement("div");
+      info.className = "cart-row__info";
+      const nm = document.createElement("p");
+      nm.className = "cart-row__name";
+      nm.textContent = (item.name && (item.name[lang] || item.name.ar || item.name.en)) || "";
+      info.appendChild(nm);
+
+      const meta = document.createElement("div");
+      meta.className = "cart-row__meta";
+      if (item.variant) {
+        const vSpan = document.createElement("span");
+        vSpan.className = "cart-row__variant";
+        vSpan.textContent = item.variant;
+        meta.appendChild(vSpan);
+      }
+      const pSpan = document.createElement("span");
+      pSpan.className = "cart-row__price";
+      pSpan.textContent = formatMoney(item.price);
+      meta.appendChild(pSpan);
+      info.appendChild(meta);
+      row.appendChild(info);
+
+      const qtyBox = document.createElement("div");
+      qtyBox.className = "cart-qty";
+
+      const minusBtn = document.createElement("button");
+      minusBtn.type = "button";
+      minusBtn.className = "cart-qty__btn" + (item.qty <= 1 ? " cart-qty__btn--del" : "");
+      minusBtn.textContent = item.qty <= 1 ? "×" : "−";
+      minusBtn.addEventListener("click", function () {
+        const next = readCart();
+        const idx = next.findIndex(function (c) { return c.key === item.key; });
+        if (idx === -1) return;
+        if (next[idx].qty <= 1) next.splice(idx, 1);
+        else next[idx].qty -= 1;
+        writeCart(next);
+      });
+
+      const qtyVal = document.createElement("span");
+      qtyVal.className = "cart-qty__val";
+      qtyVal.textContent = String(item.qty);
+
+      const plusBtn = document.createElement("button");
+      plusBtn.type = "button";
+      plusBtn.className = "cart-qty__btn";
+      plusBtn.textContent = "+";
+      plusBtn.addEventListener("click", function () {
+        const next = readCart();
+        const idx = next.findIndex(function (c) { return c.key === item.key; });
+        if (idx === -1) return;
+        next[idx].qty += 1;
+        writeCart(next);
+      });
+
+      qtyBox.appendChild(minusBtn);
+      qtyBox.appendChild(qtyVal);
+      qtyBox.appendChild(plusBtn);
+      row.appendChild(qtyBox);
+
+      card.appendChild(row);
+    });
+
+    body.appendChild(card);
+  });
+}
+
+function buildOrderSummaryText() {
+  const t = I18N[lang];
+  const cart = readCart();
+  const note = (document.getElementById("cart-note").value || "").trim();
+  const lines = [];
+  lines.push(lang === "ar" ? "🍽️ طلب FOOD COURT – ممشى الزمالك" : "🍽️ FOOD COURT – Zamalek Promenade Order");
+  lines.push("");
+
+  const groups = [];
+  const map = {};
+  let grandTotal = 0;
+  cart.forEach(function (item) {
+    const bid = item.brandId || "other";
+    if (!map[bid]) {
+      const bName = item.brandName && (item.brandName[lang] || item.brandName.ar || item.brandName.en);
+      map[bid] = { title: bName || bid, items: [], subtotal: 0 };
+      groups.push(map[bid]);
+    }
+    const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 0);
+    map[bid].items.push(item);
+    map[bid].subtotal += lineTotal;
+    grandTotal += lineTotal;
+  });
+
+  groups.forEach(function (g) {
+    lines.push("• " + g.title + " (" + formatMoney(g.subtotal) + ")");
+    g.items.forEach(function (it) {
+      const name = (it.name && (it.name[lang] || it.name.ar || it.name.en)) || "";
+      const v = it.variant ? " [" + it.variant + "]" : "";
+      lines.push("  - " + it.qty + " × " + name + v + " = " + formatMoney((Number(it.price) || 0) * (Number(it.qty) || 0)));
+    });
+    lines.push("");
+  });
+
+  if (note) {
+    lines.push((lang === "ar" ? "📝 ملاحظات: " : "📝 Note: ") + note);
+  }
+  lines.push((lang === "ar" ? "💰 الإجمالي (شامل 14% ضريبة): " : "💰 Total (incl. 14% VAT): ") + formatMoney(grandTotal));
+  return lines.join("\n");
+}
+
+function copyOrderSummary() {
+  const text = buildOrderSummaryText();
+  const t = I18N[lang];
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showHubToast(t.copiedToast);
+    }).catch(function () {
+      fallbackCopy(text, t.copiedToast);
+    });
+  } else {
+    fallbackCopy(text, t.copiedToast);
+  }
+}
+
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (e) {}
+  ta.remove();
+  showHubToast(msg);
 }
 
 function attachFallback(img, file) {
@@ -295,6 +608,9 @@ function applyLang(next) {
   document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
     el.alt = t[el.dataset.i18nAlt];
   });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+    el.placeholder = t[el.dataset.i18nPlaceholder];
+  });
 
   CONFIG.restaurants.forEach(function (r) {
     const item = document.querySelector('.rest-item[data-id="' + r.id + '"]');
@@ -316,6 +632,9 @@ function applyLang(next) {
   } else {
     document.title = t.title;
   }
+
+  const drawer = document.getElementById("cart-drawer");
+  if (drawer && !drawer.hidden) renderCartDrawer();
 }
 
 function toggleLanguage() {
@@ -331,11 +650,23 @@ document.addEventListener("DOMContentLoaded", function () {
   buildIcons();
   buildViewerTabs();
   applyLang(readLang());
+  updateCartBadges();
 
   document.getElementById("lang-toggle").addEventListener("click", toggleLanguage);
   document.getElementById("viewer-lang").addEventListener("click", toggleLanguage);
   document.getElementById("viewer-back").addEventListener("click", function () {
     closeViewer(true);
+  });
+
+  // Cart drawer controls
+  document.getElementById("cart-btn").addEventListener("click", openCartDrawer);
+  document.getElementById("viewer-cart-btn").addEventListener("click", openCartDrawer);
+  document.getElementById("cart-close-btn").addEventListener("click", closeCartDrawer);
+  document.getElementById("cart-backdrop").addEventListener("click", closeCartDrawer);
+  document.getElementById("cart-copy-btn").addEventListener("click", copyOrderSummary);
+  document.getElementById("cart-clear-btn").addEventListener("click", function () {
+    writeCart([]);
+    showHubToast(I18N[lang].clearedToast);
   });
 
   const frame = document.getElementById("viewer-frame");
@@ -346,10 +677,36 @@ document.addEventListener("DOMContentLoaded", function () {
     if (active) syncIframeLang(active);
   });
 
+  // Cross-frame cart messages from restaurant menus
+  window.addEventListener("message", function (ev) {
+    if (!ev.data || typeof ev.data !== "object") return;
+    if (ev.data.type === "fc-cart-updated") {
+      updateCartBadges();
+      const drawer = document.getElementById("cart-drawer");
+      if (drawer && !drawer.hidden) renderCartDrawer();
+    } else if (ev.data.type === "fc-open-cart") {
+      openCartDrawer();
+    }
+  });
+
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === CART_KEY) {
+      updateCartBadges();
+      const drawer = document.getElementById("cart-drawer");
+      if (drawer && !drawer.hidden) renderCartDrawer();
+    }
+  });
+
   window.addEventListener("hashchange", syncFromHash);
   window.addEventListener("popstate", syncFromHash);
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && activeRestaurantId) closeViewer(true);
+    if (ev.key !== "Escape") return;
+    const drawer = document.getElementById("cart-drawer");
+    if (drawer && !drawer.hidden) {
+      closeCartDrawer();
+      return;
+    }
+    if (activeRestaurantId) closeViewer(true);
   });
 
   syncFromHash();

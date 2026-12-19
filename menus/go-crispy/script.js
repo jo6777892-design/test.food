@@ -5,6 +5,7 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
 (function () {
   const BRAND_ID = window.BRAND_ID;
   const OVERRIDE_KEY = "foodcourt-menus-override";
+  const CART_KEY = "foodcourt-cart";
   let DATA = window.FALLBACK_DATA;
   const STORAGE_KEY = DATA.storageKey || "foodcourt-lang";
 
@@ -29,6 +30,164 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     return n;
   }
 
+  /* ---------- Cart Helpers (Shared across all 5 brands) ---------- */
+  function readCart() {
+    try {
+      const raw = localStorage.getItem(CART_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function writeCart(cart) {
+    try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+    updateFloatingCart();
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "fc-cart-updated", count: cart.reduce(function (s, i) { return s + i.qty; }, 0) }, "*");
+      }
+    } catch (e) {}
+  }
+
+  function addToCart(item, variantLabel, price) {
+    const cart = readCart();
+    const key = BRAND_ID + "::" + (item.id || item.name.en || item.name.ar) + "::" + (variantLabel || "");
+    const existing = cart.find(function (c) { return c.key === key; });
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        key: key,
+        brandId: BRAND_ID,
+        brandName: DATA.brand,
+        itemId: item.id || "",
+        name: item.name,
+        variant: variantLabel || "",
+        price: Number(price),
+        qty: 1,
+        image: item.image || null
+      });
+    }
+    writeCart(cart);
+    showMiniToast(lang === "ar" ? "تمت الإضافة للسلة ✓" : "Added to cart ✓");
+  }
+
+  function showMiniToast(msg) {
+    let t = document.getElementById("miniToast");
+    if (!t) {
+      t = el("div", "mini-toast");
+      t.id = "miniToast";
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-show");
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () { t.classList.remove("is-show"); }, 1600);
+  }
+
+  function openCartParent() {
+    try {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "fc-open-cart" }, "*");
+        return;
+      }
+    } catch (e) {}
+    showMiniToast(lang === "ar" ? "افتح السلة من الصفحة الرئيسية للموقع" : "Open cart from the main page");
+  }
+
+  function updateFloatingCart() {
+    let fab = document.getElementById("fcCartFab");
+    const cart = readCart();
+    const count = cart.reduce(function (s, i) { return s + i.qty; }, 0);
+    const total = cart.reduce(function (s, i) { return s + i.qty * i.price; }, 0);
+    if (!fab) {
+      fab = el("button", "fc-cart-fab");
+      fab.id = "fcCartFab";
+      fab.type = "button";
+      fab.addEventListener("click", openCartParent);
+      document.body.appendChild(fab);
+    }
+    if (count === 0) {
+      fab.hidden = true;
+    } else {
+      fab.hidden = false;
+      fab.innerHTML =
+        '<span class="fc-cart-fab__count">' + count + '</span>' +
+        '<span class="fc-cart-fab__label">' + (lang === "ar" ? "عرض السلة" : "View Cart") + '</span>' +
+        '<strong class="fc-cart-fab__total">' + total + ' ' + (lang === "ar" ? "ج.م" : "EGP") + '</strong>';
+    }
+  }
+
+  /* ---------- Variant Picker Sheet (for multi-price items) ---------- */
+  function openVariantPicker(item, cols) {
+    let modal = document.getElementById("variantModal");
+    if (!modal) {
+      modal = el("div", "v-modal");
+      modal.id = "variantModal";
+      document.body.appendChild(modal);
+    }
+    modal.innerHTML = "";
+    const backdrop = el("div", "v-modal__bg");
+    backdrop.addEventListener("click", function () { modal.hidden = true; });
+    const sheet = el("div", "v-modal__sheet");
+
+    if (item.image) {
+      const heroImg = el("img", "v-modal__img");
+      heroImg.src = item.image;
+      heroImg.alt = item.name[lang] || "";
+      sheet.appendChild(heroImg);
+    }
+
+    sheet.appendChild(el("h3", "v-modal__title", item.name[lang]));
+    if (item.desc && item.desc[lang]) {
+      sheet.appendChild(el("p", "v-modal__desc", item.desc[lang]));
+    }
+    sheet.appendChild(el("p", "v-modal__sub", lang === "ar" ? "اختر الحجم / النوع:" : "Choose option:"));
+
+    const opts = el("div", "v-modal__opts");
+    item.prices.forEach(function (p, i) {
+      const label = (cols && cols[i]) ? cols[i][lang] : (lang === "ar" ? "خيار " + (i + 1) : "Option " + (i + 1));
+      const b = el("button", "v-modal__opt");
+      b.type = "button";
+      b.innerHTML = "<span>" + label + "</span><strong>" + p + " " + (lang === "ar" ? "ج.م" : "EGP") + "</strong>";
+      b.addEventListener("click", function () {
+        addToCart(item, label, p);
+        modal.hidden = true;
+      });
+      opts.appendChild(b);
+    });
+    sheet.appendChild(opts);
+
+    const closeBtn = el("button", "v-modal__close", lang === "ar" ? "إلغاء" : "Cancel");
+    closeBtn.type = "button";
+    closeBtn.addEventListener("click", function () { modal.hidden = true; });
+    sheet.appendChild(closeBtn);
+
+    modal.appendChild(backdrop);
+    modal.appendChild(sheet);
+    modal.hidden = false;
+  }
+
+  function makeAddBtn(item, cols, isCard) {
+    const soldOut = item.available === false;
+    const btn = el("button", "add-btn" + (isCard ? " add-btn--card" : ""), "+");
+    btn.type = "button";
+    btn.disabled = soldOut;
+    btn.setAttribute("aria-label", (lang === "ar" ? "إضافة " : "Add ") + item.name[lang]);
+    btn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      if (soldOut) return;
+      if (Array.isArray(item.prices) && item.prices.length > 1) {
+        openVariantPicker(item, cols);
+      } else {
+        const p = Array.isArray(item.prices) ? item.prices[0] : item.price;
+        addToCart(item, "", p);
+      }
+    });
+    return btn;
+  }
+
+  /* ---------- Renderers ---------- */
   function renderTabs() {
     const nav = document.getElementById("catTabs");
     if (!nav) return;
@@ -40,19 +199,48 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     });
   }
 
+  // Style #3: Photo-Top Card (ONLY used when item actually has an image!)
+  function renderPhotoCard(item, cols) {
+    const soldOut = item.available === false;
+    const card = el("article", "pcard" + (soldOut ? " is-soldout" : ""));
+
+    const media = el("div", "pcard__media");
+    const img = el("img", "pcard__img");
+    img.src = item.image;
+    img.alt = item.name[lang] || "";
+    img.loading = "lazy";
+    media.appendChild(img);
+
+    if (soldOut) {
+      media.appendChild(el("span", "pcard__badge badge badge--soldout", lang === "ar" ? "نفذت الكمية" : "Sold out"));
+    } else if (item.badge && BADGE_MAP[item.badge]) {
+      const b = BADGE_MAP[item.badge];
+      media.appendChild(el("span", "pcard__badge badge " + b.cls, b[lang]));
+    }
+    card.appendChild(media);
+
+    const body = el("div", "pcard__body");
+    body.appendChild(el("h3", "pcard__name", item.name[lang]));
+    if (item.desc && item.desc[lang]) {
+      body.appendChild(el("p", "pcard__desc", item.desc[lang]));
+    }
+
+    const foot = el("div", "pcard__foot");
+    const priceText = Array.isArray(item.prices)
+      ? (Math.min.apply(null, item.prices) + (lang === "ar" ? " ج.م" : " EGP") + (item.prices.length > 1 ? "+" : ""))
+      : (item.price + (lang === "ar" ? " ج.م" : " EGP"));
+    foot.appendChild(el("span", "pcard__price", priceText));
+    foot.appendChild(makeAddBtn(item, cols, true));
+    body.appendChild(foot);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  // Original clean PDF-matching row (used for items WITHOUT images so un-pictured sites stay unchanged!)
   function renderItemRow(item, cols) {
     const soldOut = item.available === false;
     const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : "") + (soldOut ? " is-soldout" : ""));
-
-    // Optional product image thumbnail (ready for DB/storage later)
-    if (item.image) {
-      const img = el("img", "item-thumb");
-      img.src = item.image;
-      img.alt = item.name[lang] || "";
-      img.loading = "lazy";
-      row.appendChild(img);
-    }
-
     const info = el("div", "item-info");
     const head = el("div", "item-head");
     head.appendChild(el("h3", "item-name", item.name[lang]));
@@ -81,6 +269,7 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     } else if (item.price != null) {
       pricesWrap.appendChild(el("span", "price-val", String(item.price)));
     }
+    pricesWrap.appendChild(makeAddBtn(item, cols, false));
     row.appendChild(pricesWrap);
     return row;
   }
@@ -89,15 +278,19 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     const card = el("section", "menu-sec " + (sec.variant ? "menu-sec--" + sec.variant : ""));
     card.id = "sec-" + sec.id;
 
-    const head = el("div", "sec-head" + (sec.cols && sec.cols.length > 1 ? " sec-head--multi" : ""));
+    const picturedItems = sec.items.filter(function (it) { return !!it.image; });
+    const plainItems = sec.items.filter(function (it) { return !it.image; });
+    const hasPlainMulti = sec.cols && sec.cols.length > 1 && plainItems.length > 0;
+
+    const head = el("div", "sec-head" + (hasPlainMulti ? " sec-head--multi" : ""));
     const titleWrap = el("div", "sec-title-wrap");
     titleWrap.appendChild(el("h2", "sec-title", sec.title[lang]));
     const otherLang = lang === "ar" ? "en" : "ar";
     if (sec.title[otherLang]) titleWrap.appendChild(el("span", "sec-sub", sec.title[otherLang]));
     head.appendChild(titleWrap);
 
-    if (sec.cols && sec.cols.length > 0) {
-      const colsEl = el("div", "col-labels");
+    if (hasPlainMulti && sec.cols && sec.cols.length > 0) {
+      const colsEl = el("div", "col-labels col-labels--with-add");
       sec.cols.forEach(function (c) {
         const box = el("div", "col-lbl");
         box.appendChild(el("strong", "", c[lang]));
@@ -108,58 +301,58 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     }
     card.appendChild(head);
 
-    if (sec.layout === "compact") {
-      const grid = el("div", "compact-grid");
-      sec.items.forEach(function (item) {
-        const soldOut = item.available === false;
-        const cell = el("div", "compact-item" + (soldOut ? " is-soldout" : ""));
-        if (item.image) {
-          const img = el("img", "item-thumb item-thumb--sm");
-          img.src = item.image;
-          img.alt = item.name[lang] || "";
-          img.loading = "lazy";
-          cell.appendChild(img);
-        }
-        cell.appendChild(el("span", "compact-price", String(item.price)));
-        const txt = el("div", "compact-txt");
-        txt.appendChild(el("strong", "compact-name", item.name[lang] + (soldOut ? (lang === "ar" ? " (نفذت)" : " (Sold out)") : "")));
-        if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
-          txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
-        }
-        if (item.desc && item.desc[lang]) {
-          txt.appendChild(el("small", "compact-desc", item.desc[lang]));
-        }
-        cell.appendChild(txt);
-        grid.appendChild(cell);
+    // 1. Style #3 Photo-Top Card Grid for items WITH images
+    if (picturedItems.length > 0) {
+      const pgrid = el("div", "pcard-grid");
+      picturedItems.forEach(function (item) {
+        pgrid.appendChild(renderPhotoCard(item, sec.cols));
       });
-      card.appendChild(grid);
-    } else if (sec.layout === "extras") {
-      const ex = el("div", "extras-grid");
-      sec.items.forEach(function (item) {
-        const soldOut = item.available === false;
-        const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : "") + (soldOut ? " is-soldout" : ""));
-        const top = el("div", "extra-top");
-        if (item.image) {
-          const img = el("img", "item-thumb item-thumb--sm");
-          img.src = item.image;
-          img.alt = item.name[lang] || "";
-          img.loading = "lazy";
-          top.appendChild(img);
-        }
-        top.appendChild(el("span", "extra-price", String(item.price)));
-        const titles = el("div", "extra-titles");
-        titles.appendChild(el("strong", "extra-name", item.name[lang]));
-        if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));
-        top.appendChild(titles);
-        box.appendChild(top);
-        if (item.desc && item.desc[lang]) box.appendChild(el("p", "extra-desc", item.desc[lang]));
-        ex.appendChild(box);
-      });
-      card.appendChild(ex);
-    } else {
-      const list = el("div", "items-list" + (sec.grid ? " items-grid" : ""));
-      sec.items.forEach(function (item) { list.appendChild(renderItemRow(item, sec.cols)); });
-      card.appendChild(list);
+      card.appendChild(pgrid);
+    }
+
+    // 2. Original PDF-matching layout for items WITHOUT images
+    if (plainItems.length > 0) {
+      if (sec.layout === "compact") {
+        const grid = el("div", "compact-grid");
+        plainItems.forEach(function (item) {
+          const soldOut = item.available === false;
+          const cell = el("div", "compact-item" + (soldOut ? " is-soldout" : ""));
+          cell.appendChild(el("span", "compact-price", String(item.price)));
+          const txt = el("div", "compact-txt");
+          txt.appendChild(el("strong", "compact-name", item.name[lang] + (soldOut ? (lang === "ar" ? " (نفذت)" : " (Sold out)") : "")));
+          if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
+            txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+          }
+          if (item.desc && item.desc[lang]) {
+            txt.appendChild(el("small", "compact-desc", item.desc[lang]));
+          }
+          cell.appendChild(txt);
+          cell.appendChild(makeAddBtn(item, sec.cols, false));
+          grid.appendChild(cell);
+        });
+        card.appendChild(grid);
+      } else if (sec.layout === "extras") {
+        const ex = el("div", "extras-grid");
+        plainItems.forEach(function (item) {
+          const soldOut = item.available === false;
+          const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : "") + (soldOut ? " is-soldout" : ""));
+          const top = el("div", "extra-top");
+          top.appendChild(el("span", "extra-price", String(item.price)));
+          const titles = el("div", "extra-titles");
+          titles.appendChild(el("strong", "extra-name", item.name[lang]));
+          if (item.name[otherLang]) titles.appendChild(el("small", "extra-sub", item.name[otherLang]));
+          top.appendChild(titles);
+          top.appendChild(makeAddBtn(item, sec.cols, false));
+          box.appendChild(top);
+          if (item.desc && item.desc[lang]) box.appendChild(el("p", "extra-desc", item.desc[lang]));
+          ex.appendChild(box);
+        });
+        card.appendChild(ex);
+      } else {
+        const list = el("div", "items-list" + (sec.grid ? " items-grid" : ""));
+        plainItems.forEach(function (item) { list.appendChild(renderItemRow(item, sec.cols)); });
+        card.appendChild(list);
+      }
     }
 
     if (sec.note && sec.note[lang]) card.appendChild(el("p", "sec-note", sec.note[lang]));
@@ -194,6 +387,7 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     const root = document.getElementById("menuRoot");
     root.innerHTML = "";
     DATA.sections.forEach(function (sec) { root.appendChild(renderSection(sec)); });
+    updateFloatingCart();
   }
 
   function loadLatestData() {
@@ -234,6 +428,10 @@ window.FALLBACK_DATA = {"storageKey": "gc-lang", "brand": {"ar": "جو كريس�
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
     render();
   }
+
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === CART_KEY) updateFloatingCart();
+  });
 
   document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("langBtn");
