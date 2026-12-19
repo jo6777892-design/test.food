@@ -1,6 +1,6 @@
 
 window.BRAND_ID = "batatsaya";
-window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطاطساية", "en": "BATATSAYA"}, "tagline": {"ar": "البطاطس هي البطل", "en": "Where fries are the hero"}, "sections": [{"id": "mix", "title": {"ar": "ميكس بطاطساية", "en": "Batatsaya Mix"}, "cols": [{"ar": "عادي", "en": "Regular"}, {"ar": "كبير", "en": "Large"}], "items": [{"name": {"ar": "ميكس بطاطساية", "en": "Batatsaya Mix"}, "badge": "bestseller", "desc": {"ar": "بطاطس بصوص تكساس وصوص بافلو", "en": "Fries with Texas and Buffalo sauces"}, "prices": [160, 185], "id": "batatsaya_mix_01", "odoo_id": null, "available": true}, {"name": {"ar": "بطاطساية كلاسيك", "en": "Batatsaya Classic"}, "desc": {"ar": "بطاطس فريش مقرمشة", "en": "Fresh-cut crispy fries"}, "prices": [110, 160], "id": "batatsaya_mix_02", "odoo_id": null, "available": true}]}, {"id": "signature", "variant": "card", "grid": true, "title": {"ar": "بطاطساية سيجنتشر", "en": "Batatsaya Signature"}, "items": [{"name": {"ar": "بطاطساية كريسبي", "en": "Batatsaya Crispy"}, "badge": "bestseller", "desc": {"ar": "بطاطس، ستربس فراخ، شيدر، هالبينو، رانش، بافلو", "en": "Fries, chicken strip, cheddar, jalapeño, ranch, Buffalo"}, "price": 225, "id": "batatsaya_signature_01", "odoo_id": null, "available": true}, {"name": {"ar": "بطاطساية سموكي", "en": "Batatsaya Smoky"}, "desc": {"ar": "بطاطس، بيف بيكون، بصل، شيدر، باربيكيو", "en": "Fries, beef bacon, onion, cheddar, BBQ"}, "price": 220, "id": "batatsaya_signature_02", "odoo_id": null, "available": true}, {"name": {"ar": "بطاطساية فاير", "en": "Batatsaya Fire"}, "badge": "chef", "desc": {"ar": "بطاطس، هالبينو، بصل، شيدر، باربيكيو", "en": "Fries, jalapeño, onion, cheddar, BBQ"}, "price": 210, "id": "batatsaya_signature_03", "odoo_id": null, "available": true}, {"name": {"ar": "بطاطساية الأصلية", "en": "Batatsaya Original"}, "desc": {"ar": "بطاطس، بصل، مخلل، شيدر، صوص تكساس", "en": "Fries, onion, pickles, cheddar, Texas sauce"}, "price": 210, "id": "batatsaya_signature_04", "odoo_id": null, "available": true}]}, {"id": "crepes", "title": {"ar": "كريب", "en": "Crepes"}, "items": [{"name": {"ar": "كريب مكس", "en": "Mix Crepe"}, "badge": "chef", "desc": {"ar": "فراخ، روز بيف، سلامي، تركي، موزاريلا", "en": "Chicken, roast beef, salami, turkey, mozzarella"}, "price": 250, "id": "batatsaya_crepes_01", "odoo_id": null, "available": true}, {"name": {"ar": "كريب زنجر", "en": "Zinger Crepe"}, "desc": {"ar": "ستربس، موزاريلا، فلفل ألوان", "en": "Chicken strips, mozzarella, peppers"}, "price": 200, "id": "batatsaya_crepes_02", "odoo_id": null, "available": true}, {"name": {"ar": "كريب بطاطس", "en": "Potato Crepe"}, "desc": {"ar": "بطاطس، موزاريلا، فلفل ألوان", "en": "Fries, mozzarella, peppers"}, "price": 140, "id": "batatsaya_crepes_03", "odoo_id": null, "available": true}]}, {"id": "waffles", "title": {"ar": "الوافل", "en": "Waffles"}, "items": [{"name": {"ar": "وافل شوكلت دارك", "en": "Dark Chocolate Waffle"}, "badge": "bestseller", "price": 195, "id": "batatsaya_waffles_01", "odoo_id": null, "available": true}, {"name": {"ar": "وافل شوكلت بيضاء", "en": "White Chocolate Waffle"}, "badge": "chef", "price": 195, "id": "batatsaya_waffles_02", "odoo_id": null, "available": true}, {"name": {"ar": "وافل كراميل", "en": "Caramel Waffle"}, "price": 195, "id": "batatsaya_waffles_03", "odoo_id": null, "available": true}, {"name": {"ar": "وافل مكس توت", "en": "Mixed Berry Waffle"}, "price": 195, "id": "batatsaya_waffles_04", "odoo_id": null, "available": true}, {"name": {"ar": "وافل فراولة", "en": "Strawberry Waffle"}, "price": 195, "id": "batatsaya_waffles_05", "odoo_id": null, "available": true}]}, {"id": "snacks", "layout": "compact", "title": {"ar": "إضافات وسناكس", "en": "Extras & Snacks"}, "items": [{"name": {"ar": "بطاطس كيري", "en": "Kiri Potatoes"}, "price": 100, "id": "batatsaya_snacks_01", "odoo_id": null, "available": true}, {"name": {"ar": "كريسبي تشيكن", "en": "Crispy Chicken"}, "price": 85, "id": "batatsaya_snacks_02", "odoo_id": null, "available": true}, {"name": {"ar": "صوص جبنة إضافي", "en": "Extra Cheese Sauce"}, "price": 65, "id": "batatsaya_snacks_03", "odoo_id": null, "available": true}, {"name": {"ar": "فشار صغير", "en": "Popcorn - Small"}, "price": 50, "id": "batatsaya_snacks_04", "odoo_id": null, "available": true}]}, {"id": "drinks", "layout": "compact", "title": {"ar": "مشروبات", "en": "Drinks"}, "items": [{"name": {"ar": "مشروب غازي", "en": "Soft Drink"}, "price": 35, "id": "batatsaya_drinks_01", "odoo_id": null, "available": true}, {"name": {"ar": "مياه معدنية", "en": "Mineral Water"}, "price": 25, "id": "batatsaya_drinks_02", "odoo_id": null, "available": true}]}, {"id": "extras", "layout": "extras", "title": {"ar": "إضافات وصوصات", "en": "Extras & Sauces"}, "items": [{"name": {"ar": "إضافات اللحوم", "en": "Toppings"}, "price": 70, "desc": {"ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج", "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"}, "id": "batatsaya_extras_01", "odoo_id": null, "available": true}, {"name": {"ar": "مخللات", "en": "Pickles"}, "price": 50, "desc": {"ar": "هالبينو، خيار مخلل", "en": "Jalapeño · Pickles"}, "id": "batatsaya_extras_02", "odoo_id": null, "available": true}, {"name": {"ar": "أي صوص إضافي", "en": "Any extra sauce"}, "price": 50, "wide": true, "desc": {"ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند", "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"}, "id": "batatsaya_extras_03", "odoo_id": null, "available": true}]}]};
+window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطاطساية", "en": "BATATSAYA"}, "tagline": {"ar": "البطاطس هي البطل", "en": "Where fries are the hero"}, "sections": [{"id": "mix", "title": {"ar": "ميكس بطاطساية", "en": "Batatsaya Mix"}, "cols": [{"ar": "عادي", "en": "Regular"}, {"ar": "كبير", "en": "Large"}], "items": [{"name": {"ar": "ميكس بطاطساية", "en": "Batatsaya Mix"}, "badge": "bestseller", "desc": {"ar": "بطاطس بصوص تكساس وصوص بافلو", "en": "Fries with Texas and Buffalo sauces"}, "prices": [160, 185], "id": "batatsaya_mix_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بطاطساية كلاسيك", "en": "Batatsaya Classic"}, "desc": {"ar": "بطاطس فريش مقرمشة", "en": "Fresh-cut crispy fries"}, "prices": [110, 160], "id": "batatsaya_mix_02", "odoo_id": null, "available": true, "image": null}]}, {"id": "signature", "variant": "card", "grid": true, "title": {"ar": "بطاطساية سيجنتشر", "en": "Batatsaya Signature"}, "items": [{"name": {"ar": "بطاطساية كريسبي", "en": "Batatsaya Crispy"}, "badge": "bestseller", "desc": {"ar": "بطاطس، ستربس فراخ، شيدر، هالبينو، رانش، بافلو", "en": "Fries, chicken strip, cheddar, jalapeño, ranch, Buffalo"}, "price": 225, "id": "batatsaya_signature_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بطاطساية سموكي", "en": "Batatsaya Smoky"}, "desc": {"ar": "بطاطس، بيف بيكون، بصل، شيدر، باربيكيو", "en": "Fries, beef bacon, onion, cheddar, BBQ"}, "price": 220, "id": "batatsaya_signature_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بطاطساية فاير", "en": "Batatsaya Fire"}, "badge": "chef", "desc": {"ar": "بطاطس، هالبينو، بصل، شيدر، باربيكيو", "en": "Fries, jalapeño, onion, cheddar, BBQ"}, "price": 210, "id": "batatsaya_signature_03", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بطاطساية الأصلية", "en": "Batatsaya Original"}, "desc": {"ar": "بطاطس، بصل، مخلل، شيدر، صوص تكساس", "en": "Fries, onion, pickles, cheddar, Texas sauce"}, "price": 210, "id": "batatsaya_signature_04", "odoo_id": null, "available": true, "image": null}]}, {"id": "crepes", "title": {"ar": "كريب", "en": "Crepes"}, "items": [{"name": {"ar": "كريب مكس", "en": "Mix Crepe"}, "badge": "chef", "desc": {"ar": "فراخ، روز بيف، سلامي، تركي، موزاريلا", "en": "Chicken, roast beef, salami, turkey, mozzarella"}, "price": 250, "id": "batatsaya_crepes_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "كريب زنجر", "en": "Zinger Crepe"}, "desc": {"ar": "ستربس، موزاريلا، فلفل ألوان", "en": "Chicken strips, mozzarella, peppers"}, "price": 200, "id": "batatsaya_crepes_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "كريب بطاطس", "en": "Potato Crepe"}, "desc": {"ar": "بطاطس، موزاريلا، فلفل ألوان", "en": "Fries, mozzarella, peppers"}, "price": 140, "id": "batatsaya_crepes_03", "odoo_id": null, "available": true, "image": null}]}, {"id": "waffles", "title": {"ar": "الوافل", "en": "Waffles"}, "items": [{"name": {"ar": "وافل شوكلت دارك", "en": "Dark Chocolate Waffle"}, "badge": "bestseller", "price": 195, "id": "batatsaya_waffles_01", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "وافل شوكلت بيضاء", "en": "White Chocolate Waffle"}, "badge": "chef", "price": 195, "id": "batatsaya_waffles_02", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "وافل كراميل", "en": "Caramel Waffle"}, "price": 195, "id": "batatsaya_waffles_03", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "وافل مكس توت", "en": "Mixed Berry Waffle"}, "price": 195, "id": "batatsaya_waffles_04", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "وافل فراولة", "en": "Strawberry Waffle"}, "price": 195, "id": "batatsaya_waffles_05", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}]}, {"id": "snacks", "layout": "compact", "title": {"ar": "إضافات وسناكس", "en": "Extras & Snacks"}, "items": [{"name": {"ar": "بطاطس كيري", "en": "Kiri Potatoes"}, "price": 100, "id": "batatsaya_snacks_01", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "كريسبي تشيكن", "en": "Crispy Chicken"}, "price": 85, "id": "batatsaya_snacks_02", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "صوص جبنة إضافي", "en": "Extra Cheese Sauce"}, "price": 65, "id": "batatsaya_snacks_03", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "فشار صغير", "en": "Popcorn - Small"}, "price": 50, "id": "batatsaya_snacks_04", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}]}, {"id": "drinks", "layout": "compact", "title": {"ar": "مشروبات", "en": "Drinks"}, "items": [{"name": {"ar": "مشروب غازي", "en": "Soft Drink"}, "price": 35, "id": "batatsaya_drinks_01", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "مياه معدنية", "en": "Mineral Water"}, "price": 25, "id": "batatsaya_drinks_02", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}]}, {"id": "extras", "layout": "extras", "title": {"ar": "إضافات وصوصات", "en": "Extras & Sauces"}, "items": [{"name": {"ar": "إضافات اللحوم", "en": "Toppings"}, "price": 70, "desc": {"ar": "بيبروني، بيف بيكون، تركي، سلامي، سموك بيف، هوت دوج", "en": "Pepperoni · Beef Bacon · Turkey · Salami · Smoked Beef · Hot Dog"}, "id": "batatsaya_extras_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "مخللات", "en": "Pickles"}, "price": 50, "desc": {"ar": "هالبينو، خيار مخلل", "en": "Jalapeño · Pickles"}, "id": "batatsaya_extras_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "أي صوص إضافي", "en": "Any extra sauce"}, "price": 50, "wide": true, "desc": {"ar": "رانش، مايونيز، تكساس، بافلو، سويت شيلي، صوص جبنة، كاتشب، سيزر، باربيكيو، هوت صوص، ثاوزند ايلاند", "en": "Ranch · Mayonnaise · Texas · Buffalo · Sweet Chili · Cheese Sauce · Ketchup · Caesar · BBQ · Hot Sauce · Thousand Island"}, "id": "batatsaya_extras_03", "odoo_id": null, "available": true, "image": null}]}]};
 
 (function () {
   const BRAND_ID = window.BRAND_ID;
@@ -43,6 +43,16 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
   function renderItemRow(item, cols) {
     const soldOut = item.available === false;
     const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : "") + (soldOut ? " is-soldout" : ""));
+
+    // Optional product image thumbnail (ready for DB/storage later)
+    if (item.image) {
+      const img = el("img", "item-thumb");
+      img.src = item.image;
+      img.alt = item.name[lang] || "";
+      img.loading = "lazy";
+      row.appendChild(img);
+    }
+
     const info = el("div", "item-info");
     const head = el("div", "item-head");
     head.appendChild(el("h3", "item-name", item.name[lang]));
@@ -67,9 +77,7 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
 
     const pricesWrap = el("div", "item-prices");
     if (Array.isArray(item.prices)) {
-      item.prices.forEach(function (p) {
-        pricesWrap.appendChild(el("span", "price-val", String(p)));
-      });
+      item.prices.forEach(function (p) { pricesWrap.appendChild(el("span", "price-val", String(p))); });
     } else if (item.price != null) {
       pricesWrap.appendChild(el("span", "price-val", String(item.price)));
     }
@@ -105,11 +113,21 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
       sec.items.forEach(function (item) {
         const soldOut = item.available === false;
         const cell = el("div", "compact-item" + (soldOut ? " is-soldout" : ""));
+        if (item.image) {
+          const img = el("img", "item-thumb item-thumb--sm");
+          img.src = item.image;
+          img.alt = item.name[lang] || "";
+          img.loading = "lazy";
+          cell.appendChild(img);
+        }
         cell.appendChild(el("span", "compact-price", String(item.price)));
         const txt = el("div", "compact-txt");
         txt.appendChild(el("strong", "compact-name", item.name[lang] + (soldOut ? (lang === "ar" ? " (نفذت)" : " (Sold out)") : "")));
         if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
           txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+        }
+        if (item.desc && item.desc[lang]) {
+          txt.appendChild(el("small", "compact-desc", item.desc[lang]));
         }
         cell.appendChild(txt);
         grid.appendChild(cell);
@@ -121,6 +139,13 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
         const soldOut = item.available === false;
         const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : "") + (soldOut ? " is-soldout" : ""));
         const top = el("div", "extra-top");
+        if (item.image) {
+          const img = el("img", "item-thumb item-thumb--sm");
+          img.src = item.image;
+          img.alt = item.name[lang] || "";
+          img.loading = "lazy";
+          top.appendChild(img);
+        }
         top.appendChild(el("span", "extra-price", String(item.price)));
         const titles = el("div", "extra-titles");
         titles.appendChild(el("strong", "extra-name", item.name[lang]));
@@ -172,7 +197,6 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
   }
 
   function loadLatestData() {
-    // 1. Live browser preview override from Admin panel (same browser only)
     try {
       const ov = localStorage.getItem(OVERRIDE_KEY);
       if (ov) {
@@ -185,12 +209,10 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
       }
     } catch (e) {}
 
-    // 2. Single source of truth: ../../data/menus.json (ready for Odoo endpoint later!)
     fetch("../../data/menus.json", { cache: "no-store" })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (json) {
         if (!json) return;
-        // If Odoo live sync endpoint is configured & enabled, fetch from it
         if (json.odoo_sync && json.odoo_sync.enabled && json.odoo_sync.endpoint) {
           return fetch(json.odoo_sync.endpoint, { cache: "no-store" })
             .then(function (r) { return r.ok ? r.json() : json; })
@@ -204,7 +226,7 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
           render();
         }
       })
-      .catch(function () { /* keep fallback embedded data */ });
+      .catch(function () {});
   }
 
   function toggleLang() {

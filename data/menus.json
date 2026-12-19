@@ -57,7 +57,8 @@
               ],
               "id": "go-crispy_sandwiches_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -74,7 +75,8 @@
               ],
               "id": "go-crispy_sandwiches_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -91,7 +93,8 @@
               ],
               "id": "go-crispy_sandwiches_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -108,7 +111,8 @@
               ],
               "id": "go-crispy_sandwiches_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -125,7 +129,8 @@
               ],
               "id": "go-crispy_sandwiches_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -142,7 +147,8 @@
               ],
               "id": "go-crispy_sandwiches_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -159,7 +165,8 @@
               ],
               "id": "go-crispy_sandwiches_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -176,7 +183,8 @@
               ],
               "id": "go-crispy_sandwiches_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -213,7 +221,8 @@
               ],
               "id": "go-crispy_chicken-meals_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -230,7 +239,8 @@
               ],
               "id": "go-crispy_chicken-meals_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -247,7 +257,8 @@
               ],
               "id": "go-crispy_chicken-meals_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -284,7 +295,8 @@
               ],
               "id": "go-crispy_tender-meals_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -301,7 +313,8 @@
               ],
               "id": "go-crispy_tender-meals_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -318,7 +331,8 @@
               ],
               "id": "go-crispy_tender-meals_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -341,7 +355,8 @@
               "price": 165,
               "id": "go-crispy_kids-meals_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -355,7 +370,8 @@
               "price": 160,
               "id": "go-crispy_kids-meals_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -381,7 +397,8 @@
               "price": 1410,
               "id": "go-crispy_family-meals_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -395,7 +412,8 @@
               "price": 1235,
               "id": "go-crispy_family-meals_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -409,7 +427,8 @@
               "price": 990,
               "id": "go-crispy_family-meals_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -423,7 +442,8 @@
               "price": 740,
               "id": "go-crispy_family-meals_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -443,7 +463,12 @@
               "price": 185,
               "id": "go-crispy_sides_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -453,7 +478,12 @@
               "price": 140,
               "id": "go-crispy_sides_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -463,7 +493,12 @@
               "price": 115,
               "id": "go-crispy_sides_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -473,7 +508,12 @@
               "price": 115,
               "id": "go-crispy_sides_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -483,7 +523,12 @@
               "price": 90,
               "id": "go-crispy_sides_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -493,7 +538,12 @@
               "price": 90,
               "id": "go-crispy_sides_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -503,7 +553,12 @@
               "price": 60,
               "id": "go-crispy_sides_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -513,7 +568,12 @@
               "price": 55,
               "id": "go-crispy_sides_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -523,7 +583,12 @@
               "price": 20,
               "id": "go-crispy_sides_09",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -543,7 +608,12 @@
               "price": 110,
               "id": "go-crispy_drinks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -553,7 +623,12 @@
               "price": 35,
               "id": "go-crispy_drinks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -563,7 +638,12 @@
               "price": 25,
               "id": "go-crispy_drinks_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -587,7 +667,8 @@
               },
               "id": "go-crispy_extras_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -601,7 +682,8 @@
               },
               "id": "go-crispy_extras_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -616,7 +698,8 @@
               },
               "id": "go-crispy_extras_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         }
@@ -666,7 +749,8 @@
               ],
               "id": "e3genha_pizza_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -684,7 +768,8 @@
               ],
               "id": "e3genha_pizza_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -702,7 +787,8 @@
               ],
               "id": "e3genha_pizza_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -716,7 +802,12 @@
               ],
               "id": "e3genha_pizza_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -730,7 +821,12 @@
               ],
               "id": "e3genha_pizza_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -743,7 +839,12 @@
               ],
               "id": "e3genha_pizza_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -756,7 +857,12 @@
               ],
               "id": "e3genha_pizza_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -769,7 +875,12 @@
               ],
               "id": "e3genha_pizza_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -786,7 +897,8 @@
               ],
               "id": "e3genha_pizza_09",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -803,7 +915,8 @@
               ],
               "id": "e3genha_pizza_10",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -820,7 +933,8 @@
               ],
               "id": "e3genha_pizza_11",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -833,7 +947,12 @@
               ],
               "id": "e3genha_pizza_12",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -850,7 +969,8 @@
               ],
               "id": "e3genha_pizza_13",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -870,7 +990,12 @@
               "price": 120,
               "id": "e3genha_manakeesh_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -885,7 +1010,8 @@
               "price": 220,
               "id": "e3genha_manakeesh_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -899,7 +1025,8 @@
               "price": 195,
               "id": "e3genha_manakeesh_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -913,7 +1040,8 @@
               "price": 145,
               "id": "e3genha_manakeesh_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -923,7 +1051,12 @@
               "price": 130,
               "id": "e3genha_manakeesh_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -933,7 +1066,12 @@
               "price": 125,
               "id": "e3genha_manakeesh_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -947,7 +1085,8 @@
               "price": 95,
               "id": "e3genha_manakeesh_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -967,7 +1106,12 @@
               "price": 330,
               "id": "e3genha_calzone_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -978,7 +1122,12 @@
               "price": 260,
               "id": "e3genha_calzone_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -988,7 +1137,12 @@
               "price": 275,
               "id": "e3genha_calzone_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -998,7 +1152,12 @@
               "price": 250,
               "id": "e3genha_calzone_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1008,7 +1167,12 @@
               "price": 240,
               "id": "e3genha_calzone_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1018,7 +1182,12 @@
               "price": 210,
               "id": "e3genha_calzone_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1051,7 +1220,12 @@
               ],
               "id": "e3genha_feteer_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1065,7 +1239,12 @@
               ],
               "id": "e3genha_feteer_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1079,7 +1258,12 @@
               ],
               "id": "e3genha_feteer_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1093,7 +1277,12 @@
               ],
               "id": "e3genha_feteer_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1106,7 +1295,12 @@
               ],
               "id": "e3genha_feteer_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1119,7 +1313,12 @@
               ],
               "id": "e3genha_feteer_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1132,7 +1331,12 @@
               ],
               "id": "e3genha_feteer_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1145,7 +1349,12 @@
               ],
               "id": "e3genha_feteer_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1158,7 +1367,12 @@
               ],
               "id": "e3genha_feteer_09",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1171,7 +1385,12 @@
               ],
               "id": "e3genha_feteer_10",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1184,7 +1403,12 @@
               ],
               "id": "e3genha_feteer_11",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1204,7 +1428,12 @@
               "price": 250,
               "id": "e3genha_sweet-feteer_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1215,7 +1444,12 @@
               "price": 365,
               "id": "e3genha_sweet-feteer_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1226,7 +1460,12 @@
               "price": 355,
               "id": "e3genha_sweet-feteer_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1236,7 +1475,12 @@
               "price": 315,
               "id": "e3genha_sweet-feteer_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1246,7 +1490,12 @@
               "price": 280,
               "id": "e3genha_sweet-feteer_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1256,7 +1505,12 @@
               "price": 240,
               "id": "e3genha_sweet-feteer_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1266,7 +1520,12 @@
               "price": 120,
               "id": "e3genha_sweet-feteer_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1276,7 +1535,12 @@
               "price": 90,
               "id": "e3genha_sweet-feteer_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1296,7 +1560,12 @@
               "price": 35,
               "id": "e3genha_drinks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1306,7 +1575,12 @@
               "price": 25,
               "id": "e3genha_drinks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1327,7 +1601,12 @@
               "price": 115,
               "id": "e3genha_addons_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1337,7 +1616,12 @@
               "price": 95,
               "id": "e3genha_addons_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1347,7 +1631,12 @@
               "price": 95,
               "id": "e3genha_addons_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1357,7 +1646,12 @@
               "price": 90,
               "id": "e3genha_addons_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1367,7 +1661,12 @@
               "price": 90,
               "id": "e3genha_addons_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1377,7 +1676,12 @@
               "price": 85,
               "id": "e3genha_addons_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1387,7 +1691,12 @@
               "price": 80,
               "id": "e3genha_addons_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1397,7 +1706,12 @@
               "price": 65,
               "id": "e3genha_addons_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1407,7 +1721,12 @@
               "price": 60,
               "id": "e3genha_addons_09",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1417,7 +1736,12 @@
               "price": 60,
               "id": "e3genha_addons_10",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1427,7 +1751,12 @@
               "price": 60,
               "id": "e3genha_addons_11",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1437,7 +1766,12 @@
               "price": 60,
               "id": "e3genha_addons_12",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         }
@@ -1500,7 +1834,8 @@
               ],
               "id": "5-burger_burgers_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1520,7 +1855,8 @@
               ],
               "id": "5-burger_burgers_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1540,7 +1876,8 @@
               ],
               "id": "5-burger_burgers_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1559,7 +1896,8 @@
               ],
               "id": "5-burger_burgers_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1579,7 +1917,8 @@
               ],
               "id": "5-burger_burgers_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1598,7 +1937,8 @@
               ],
               "id": "5-burger_burgers_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -1621,7 +1961,8 @@
               "price": 145,
               "id": "5-burger_starters_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1636,7 +1977,8 @@
               "price": 100,
               "id": "5-burger_starters_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1651,7 +1993,8 @@
               "price": 90,
               "id": "5-burger_starters_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1665,7 +2008,8 @@
               "price": 90,
               "id": "5-burger_starters_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1675,7 +2019,12 @@
               "price": 55,
               "id": "5-burger_starters_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1699,7 +2048,8 @@
               "price": 150,
               "id": "5-burger_salads_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1714,7 +2064,8 @@
               "price": 130,
               "id": "5-burger_salads_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1728,7 +2079,8 @@
               "price": 105,
               "id": "5-burger_salads_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -1748,7 +2100,12 @@
               "price": 35,
               "id": "5-burger_drinks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1758,7 +2115,12 @@
               "price": 25,
               "id": "5-burger_drinks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1768,7 +2130,12 @@
               "price": 50,
               "id": "5-burger_drinks_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1778,7 +2145,12 @@
               "price": 50,
               "id": "5-burger_drinks_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1788,7 +2160,12 @@
               "price": 80,
               "id": "5-burger_drinks_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -1812,7 +2189,8 @@
               },
               "id": "5-burger_extras_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1826,7 +2204,8 @@
               },
               "id": "5-burger_extras_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1836,7 +2215,12 @@
               "price": 30,
               "id": "5-burger_extras_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -1851,7 +2235,8 @@
               },
               "id": "5-burger_extras_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         }
@@ -1901,7 +2286,8 @@
               ],
               "id": "batatsaya_mix_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1918,7 +2304,8 @@
               ],
               "id": "batatsaya_mix_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -1944,7 +2331,8 @@
               "price": 225,
               "id": "batatsaya_signature_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1958,7 +2346,8 @@
               "price": 220,
               "id": "batatsaya_signature_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1973,7 +2362,8 @@
               "price": 210,
               "id": "batatsaya_signature_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -1987,7 +2377,8 @@
               "price": 210,
               "id": "batatsaya_signature_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2011,7 +2402,8 @@
               "price": 250,
               "id": "batatsaya_crepes_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2025,7 +2417,8 @@
               "price": 200,
               "id": "batatsaya_crepes_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2039,7 +2432,8 @@
               "price": 140,
               "id": "batatsaya_crepes_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2059,7 +2453,12 @@
               "price": 195,
               "id": "batatsaya_waffles_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2070,7 +2469,12 @@
               "price": 195,
               "id": "batatsaya_waffles_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2080,7 +2484,12 @@
               "price": 195,
               "id": "batatsaya_waffles_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2090,7 +2499,12 @@
               "price": 195,
               "id": "batatsaya_waffles_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2100,7 +2514,12 @@
               "price": 195,
               "id": "batatsaya_waffles_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -2120,7 +2539,12 @@
               "price": 100,
               "id": "batatsaya_snacks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2130,7 +2554,12 @@
               "price": 85,
               "id": "batatsaya_snacks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2140,7 +2569,12 @@
               "price": 65,
               "id": "batatsaya_snacks_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2150,7 +2584,12 @@
               "price": 50,
               "id": "batatsaya_snacks_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -2170,7 +2609,12 @@
               "price": 35,
               "id": "batatsaya_drinks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2180,7 +2624,12 @@
               "price": 25,
               "id": "batatsaya_drinks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         },
@@ -2204,7 +2653,8 @@
               },
               "id": "batatsaya_extras_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2218,7 +2668,8 @@
               },
               "id": "batatsaya_extras_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2233,7 +2684,8 @@
               },
               "id": "batatsaya_extras_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         }
@@ -2270,7 +2722,8 @@
               "price": 220,
               "id": "mabhara_pasta_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2284,7 +2737,8 @@
               "price": 305,
               "id": "mabhara_pasta_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2299,7 +2753,8 @@
               "price": 250,
               "id": "mabhara_pasta_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2313,7 +2768,8 @@
               "price": 275,
               "id": "mabhara_pasta_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2327,7 +2783,8 @@
               "price": 275,
               "id": "mabhara_pasta_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2341,7 +2798,8 @@
               "price": 250,
               "id": "mabhara_pasta_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2355,7 +2813,8 @@
               "price": 235,
               "id": "mabhara_pasta_07",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2369,7 +2828,8 @@
               "price": 160,
               "id": "mabhara_pasta_08",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2393,7 +2853,8 @@
               "price": 185,
               "id": "mabhara_noodles_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2408,7 +2869,8 @@
               "price": 265,
               "id": "mabhara_noodles_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2422,7 +2884,8 @@
               "price": 240,
               "id": "mabhara_noodles_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2436,7 +2899,8 @@
               "price": 210,
               "id": "mabhara_noodles_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2450,7 +2914,8 @@
               "price": 175,
               "id": "mabhara_noodles_05",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2464,7 +2929,8 @@
               "price": 170,
               "id": "mabhara_noodles_06",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2488,7 +2954,8 @@
               "price": 410,
               "id": "mabhara_biryani_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2502,7 +2969,8 @@
               "price": 355,
               "id": "mabhara_biryani_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2516,7 +2984,8 @@
               "price": 350,
               "id": "mabhara_biryani_03",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             },
             {
               "name": {
@@ -2530,7 +2999,8 @@
               "price": 335,
               "id": "mabhara_biryani_04",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null
             }
           ]
         },
@@ -2550,7 +3020,12 @@
               "price": 35,
               "id": "mabhara_drinks_01",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             },
             {
               "name": {
@@ -2560,7 +3035,12 @@
               "price": 25,
               "id": "mabhara_drinks_02",
               "odoo_id": null,
-              "available": true
+              "available": true,
+              "image": null,
+              "desc": {
+                "ar": "",
+                "en": ""
+              }
             }
           ]
         }

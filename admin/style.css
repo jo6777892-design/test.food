@@ -189,3 +189,76 @@ body.show-odoo .odoo-input { display: inline-block; }
   z-index: 50;
 }
 .toast[hidden] { display: none; }
+
+/* Ingredients & Image Drawer */
+.edit-wrap { border-bottom: 1px solid var(--line); }
+.edit-wrap:last-child { border-bottom: 0; }
+.edit-wrap .edit-row { border-bottom: 0; }
+.edit-wrap.is-soldout { opacity: .62; }
+
+.admin-thumb {
+  width: 34px; height: 34px; border-radius: 8px; object-fit: cover;
+  border: 1px solid var(--line); flex: none;
+}
+
+.details-btn {
+  padding: 4px 10px; border-radius: 8px;
+  border: 1px solid rgba(27,25,23,.2); background: #fff;
+  color: var(--ink); font: inherit; font-size: .74rem; font-weight: 800;
+  cursor: pointer; transition: .15s;
+}
+.details-btn:hover, .details-btn.is-open {
+  background: #1b1917; color: #fff; border-color: #1b1917;
+}
+
+.edit-drawer {
+  background: #faf8f5;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 0 12px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.edit-drawer[hidden] { display: none; }
+
+.drawer-field {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: .76rem; font-weight: 800; color: var(--muted);
+}
+.drawer-field textarea, .drawer-field input[type="text"] {
+  width: 100%; padding: 8px 10px; border-radius: 10px;
+  border: 1.5px solid var(--line); background: #fff;
+  font: inherit; font-size: .84rem; font-weight: 600; color: var(--ink);
+  resize: vertical;
+}
+.drawer-field textarea:focus, .drawer-field input[type="text"]:focus {
+  outline: none; border-color: var(--red);
+}
+
+.drawer-img-box {
+  grid-column: 1 / -1;
+  display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap;
+}
+.drawer-preview {
+  width: 72px; height: 72px; border-radius: 12px; object-fit: cover;
+  border: 1.5px solid var(--line); background: #fff; flex: none;
+}
+.drawer-img-controls {
+  flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px;
+}
+.file-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.file-btn {
+  display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 8px;
+  background: #1b1917; color: #fff; font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.clear-img-btn {
+  padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(217,11,11,.28);
+  background: transparent; color: var(--red); font: inherit; font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.clear-img-btn:hover { background: rgba(217,11,11,.08); }
+
+@media (max-width: 640px) {
+  .edit-drawer { grid-template-columns: 1fr; }
+}

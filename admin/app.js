@@ -59,7 +59,9 @@
     brand.sections.forEach(function (sec) {
       const matched = sec.items.filter(function (it) {
         if (!q) return true;
-        return (it.name.ar || "").toLowerCase().includes(q) || (it.name.en || "").toLowerCase().includes(q);
+        return (it.name.ar || "").toLowerCase().includes(q) ||
+          (it.name.en || "").toLowerCase().includes(q) ||
+          ((it.desc && it.desc.ar) || "").toLowerCase().includes(q);
       });
       if (matched.length === 0) return;
 
@@ -72,8 +74,13 @@
       card.appendChild(head);
 
       matched.forEach(function (item) {
+        item.desc = item.desc || { ar: "", en: "" };
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "edit-wrap" + (item.available === false ? " is-soldout" : "");
+
         const row = document.createElement("div");
-        row.className = "edit-row" + (item.available === false ? " is-soldout" : "");
+        row.className = "edit-row";
 
         // Info column
         const info = document.createElement("div");
@@ -81,6 +88,13 @@
 
         const names = document.createElement("div");
         names.className = "edit-names";
+        if (item.image) {
+          const thumb = document.createElement("img");
+          thumb.src = item.image;
+          thumb.alt = "";
+          thumb.className = "admin-thumb";
+          names.appendChild(thumb);
+        }
         const strong = document.createElement("strong");
         strong.textContent = item.name.ar;
         const sub = document.createElement("span");
@@ -127,6 +141,13 @@
           markDirty();
         });
         meta.appendChild(sel);
+
+        // Collapsible Ingredients & Image button
+        const detailsBtn = document.createElement("button");
+        detailsBtn.type = "button";
+        detailsBtn.className = "details-btn";
+        detailsBtn.textContent = item.image ? "المكونات والصورة ✓" : "المكونات والصورة";
+        meta.appendChild(detailsBtn);
 
         // Odoo ID placeholder input
         const odooIn = document.createElement("input");
@@ -194,7 +215,135 @@
         }
 
         row.appendChild(pricesDiv);
-        card.appendChild(row);
+        wrapper.appendChild(row);
+
+        // Expandable Drawer: Ingredients (AR/EN) + Product Image
+        const drawer = document.createElement("div");
+        drawer.className = "edit-drawer";
+        drawer.hidden = true;
+
+        const descArLabel = document.createElement("label");
+        descArLabel.className = "drawer-field";
+        descArLabel.innerHTML = "<span>المكونات / الوصف (عربي)</span>";
+        const descAr = document.createElement("textarea");
+        descAr.rows = 2;
+        descAr.placeholder = "مثال: 4 ستربس، بيف بيكون، شيدر، صوص رانش...";
+        descAr.value = item.desc.ar || "";
+        descAr.addEventListener("input", function () {
+          item.desc.ar = descAr.value;
+          markDirty();
+        });
+        descArLabel.appendChild(descAr);
+
+        const descEnLabel = document.createElement("label");
+        descEnLabel.className = "drawer-field";
+        descEnLabel.innerHTML = "<span>المكونات / الوصف (إنجليزي)</span>";
+        const descEn = document.createElement("textarea");
+        descEn.rows = 2;
+        descEn.dir = "ltr";
+        descEn.placeholder = "e.g. 4 strips, beef bacon, cheddar, ranch...";
+        descEn.value = item.desc.en || "";
+        descEn.addEventListener("input", function () {
+          item.desc.en = descEn.value;
+          markDirty();
+        });
+        descEnLabel.appendChild(descEn);
+
+        const imgBox = document.createElement("div");
+        imgBox.className = "drawer-img-box";
+
+        const imgPreview = document.createElement("img");
+        imgPreview.className = "drawer-preview";
+        imgPreview.alt = "";
+        if (item.image) {
+          imgPreview.src = item.image;
+        } else {
+          imgPreview.hidden = true;
+        }
+
+        const imgControls = document.createElement("div");
+        imgControls.className = "drawer-img-controls";
+
+        const urlLabel = document.createElement("label");
+        urlLabel.className = "drawer-field";
+        urlLabel.innerHTML = "<span>رابط صورة المنتج (أو ارفع صورة للمعاينة)</span>";
+        const urlIn = document.createElement("input");
+        urlIn.type = "text";
+        urlIn.dir = "ltr";
+        urlIn.placeholder = "https://... أو مسار الصورة";
+        urlIn.value = item.image && !item.image.startsWith("data:") ? item.image : "";
+        urlIn.addEventListener("input", function () {
+          item.image = urlIn.value.trim() || null;
+          if (item.image) {
+            imgPreview.src = item.image;
+            imgPreview.hidden = false;
+          } else {
+            imgPreview.hidden = true;
+          }
+          markDirty();
+        });
+        urlLabel.appendChild(urlIn);
+
+        const fileRow = document.createElement("div");
+        fileRow.className = "file-row";
+
+        const fileLabel = document.createElement("label");
+        fileLabel.className = "file-btn";
+        fileLabel.textContent = "اختيار صورة من الجهاز";
+        const fileIn = document.createElement("input");
+        fileIn.type = "file";
+        fileIn.accept = "image/*";
+        fileIn.hidden = true;
+        fileIn.addEventListener("change", function () {
+          const f = fileIn.files && fileIn.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = function () {
+            item.image = reader.result;
+            imgPreview.src = item.image;
+            imgPreview.hidden = false;
+            urlIn.value = "";
+            detailsBtn.textContent = "المكونات والصورة ✓";
+            markDirty();
+            toast("تمت إضافة الصورة للمعاينة — اضغط «حفظ للمعاينة»");
+          };
+          reader.readAsDataURL(f);
+        });
+        fileLabel.appendChild(fileIn);
+
+        const clearImgBtn = document.createElement("button");
+        clearImgBtn.type = "button";
+        clearImgBtn.className = "clear-img-btn";
+        clearImgBtn.textContent = "مسح الصورة";
+        clearImgBtn.addEventListener("click", function () {
+          item.image = null;
+          imgPreview.hidden = true;
+          imgPreview.removeAttribute("src");
+          urlIn.value = "";
+          detailsBtn.textContent = "المكونات والصورة";
+          markDirty();
+        });
+
+        fileRow.appendChild(fileLabel);
+        fileRow.appendChild(clearImgBtn);
+
+        imgControls.appendChild(urlLabel);
+        imgControls.appendChild(fileRow);
+
+        imgBox.appendChild(imgPreview);
+        imgBox.appendChild(imgControls);
+
+        drawer.appendChild(descArLabel);
+        drawer.appendChild(descEnLabel);
+        drawer.appendChild(imgBox);
+
+        detailsBtn.addEventListener("click", function () {
+          drawer.hidden = !drawer.hidden;
+          detailsBtn.classList.toggle("is-open", !drawer.hidden);
+        });
+
+        wrapper.appendChild(drawer);
+        card.appendChild(wrapper);
       });
 
       editorRoot.appendChild(card);
@@ -215,10 +364,10 @@
     try {
       localStorage.setItem(OVERRIDE_KEY, JSON.stringify(state));
       dirty = false;
-      setStatus("تم الحفظ للمعاينة الفورية — افتح الموقع الرئيسي أو أي منيو لتجربة الأسعار الجديدة", "is-saved");
+      setStatus("تم الحفظ للمعاينة الفورية — افتح الموقع الرئيسي أو أي منيو لتجربة التعديلات", "is-saved");
       toast("تم الحفظ للمعاينة الفورية ✓");
     } catch (e) {
-      toast("تعذر الحفظ في المتصفح");
+      toast("حجم الصور كبير على ذاكرة المتصفح — جرّب صورة أصغر أو رابط صورة");
     }
   }
 

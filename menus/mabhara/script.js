@@ -1,6 +1,6 @@
 
 window.BRAND_ID = "mabhara";
-window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهرة", "en": "MABHARA"}, "tagline": {"ar": "نودلز وباستا بنكهات شرقية وآسيوية", "en": "Noodles and pasta with Eastern and Asian flavors"}, "sections": [{"id": "pasta", "title": {"ar": "الباستا", "en": "Pasta"}, "items": [{"name": {"ar": "بيني ألفريدو", "en": "Penne Alfredo"}, "badge": "bestseller", "desc": {"ar": "فراخ، مشروم، صوص أبيض، بارميزان", "en": "Chicken, mushroom, white sauce, parmesan"}, "price": 220, "id": "mabhara_pasta_01", "odoo_id": null, "available": true}, {"name": {"ar": "بيني سي فود", "en": "Penne Seafood"}, "desc": {"ar": "جمبري، كاليماري، صوص روزيه، بارميزان", "en": "Shrimp, calamari, pink sauce, parmesan"}, "price": 305, "id": "mabhara_pasta_02", "odoo_id": null, "available": true}, {"name": {"ar": "فيتوتشيني لحم مدخن", "en": "Smoked Beef Fettuccine"}, "badge": "chef", "desc": {"ar": "روز بيف، مشروم، صوص أبيض", "en": "Roast beef, mushroom, white sauce"}, "price": 250, "id": "mabhara_pasta_03", "odoo_id": null, "available": true}, {"name": {"ar": "بيني بيستو", "en": "Penne Pesto"}, "desc": {"ar": "فراخ، صوص بيستو، صوص أبيض", "en": "Chicken, pesto, white sauce"}, "price": 275, "id": "mabhara_pasta_04", "odoo_id": null, "available": true}, {"name": {"ar": "بيني تونة", "en": "Penne Tuna"}, "desc": {"ar": "تونة، فلفل ألوان، صوص روزيه", "en": "Tuna, bell peppers, pink sauce"}, "price": 275, "id": "mabhara_pasta_05", "odoo_id": null, "available": true}, {"name": {"ar": "سباجيتي كرات اللحم", "en": "Spaghetti Meatballs"}, "desc": {"ar": "كرات لحم، صوص أحمر، بارميزان", "en": "Meatballs, red sauce, parmesan"}, "price": 250, "id": "mabhara_pasta_06", "odoo_id": null, "available": true}, {"name": {"ar": "بيني أرابياتا", "en": "Penne Arrabbiata"}, "desc": {"ar": "صوص أحمر حار، فلفل ألوان، زيتون", "en": "Spicy red sauce, bell peppers, olives"}, "price": 235, "id": "mabhara_pasta_07", "odoo_id": null, "available": true}, {"name": {"ar": "بيني كربونارا", "en": "Penne Carbonara"}, "desc": {"ar": "بيض، ثوم، زيت زيتون، بارميزان", "en": "Egg, garlic, olive oil, parmesan"}, "price": 160, "id": "mabhara_pasta_08", "odoo_id": null, "available": true}]}, {"id": "noodles", "title": {"ar": "النودلز", "en": "Noodles"}, "items": [{"name": {"ar": "نودلز دجاج", "en": "Chicken Noodles"}, "badge": "bestseller", "desc": {"ar": "فراخ متبلة وصوص النودلز", "en": "Marinated chicken, noodle sauce"}, "price": 185, "id": "mabhara_noodles_01", "odoo_id": null, "available": true}, {"name": {"ar": "نودلز سي فود", "en": "Seafood Noodles"}, "badge": "chef", "desc": {"ar": "جمبري، كاليماري، صوص أبيض", "en": "Shrimp, calamari, white sauce"}, "price": 265, "id": "mabhara_noodles_02", "odoo_id": null, "available": true}, {"name": {"ar": "نودلز روبيان", "en": "Rubian Noodles"}, "desc": {"ar": "كابوريا، زبدة، صوص النودلز", "en": "Crab sticks, butter, noodle sauce"}, "price": 240, "id": "mabhara_noodles_03", "odoo_id": null, "available": true}, {"name": {"ar": "نودلز لحم وخضار", "en": "Beef & Vegetable Noodles"}, "desc": {"ar": "لحم مفروم، فلفل ألوان، طماطم، زيتون", "en": "Minced beef, peppers, tomato, olives"}, "price": 210, "id": "mabhara_noodles_04", "odoo_id": null, "available": true}, {"name": {"ar": "نودلز سجق", "en": "Sausage Noodles"}, "desc": {"ar": "سجق وصوص النودلز", "en": "Egyptian sausage, noodle sauce"}, "price": 175, "id": "mabhara_noodles_05", "odoo_id": null, "available": true}, {"name": {"ar": "نودلز كبدة", "en": "Liver Noodles"}, "desc": {"ar": "كبدة، فلفل ألوان، صوص أحمر", "en": "Liver, bell peppers, red sauce"}, "price": 170, "id": "mabhara_noodles_06", "odoo_id": null, "available": true}]}, {"id": "biryani", "title": {"ar": "البرياني والأرز", "en": "Biryani & Rice"}, "items": [{"name": {"ar": "أرز برياني روبيان", "en": "Shrimp Biryani"}, "badge": "chef", "desc": {"ar": "جمبري، أرز برياني، صوص برياني", "en": "Shrimp, biryani rice, biryani sauce"}, "price": 410, "id": "mabhara_biryani_01", "odoo_id": null, "available": true}, {"name": {"ar": "أرز خروف", "en": "Kharouf Rice"}, "desc": {"ar": "أرز بالخلطة وموزة لحم", "en": "Seasoned rice with meat shank"}, "price": 355, "id": "mabhara_biryani_02", "odoo_id": null, "available": true}, {"name": {"ar": "أرز برياني لحم", "en": "Meat Biryani"}, "desc": {"ar": "موزة لحم، أرز برياني، صوص برياني", "en": "Meat shank, biryani rice, biryani sauce"}, "price": 350, "id": "mabhara_biryani_03", "odoo_id": null, "available": true}, {"name": {"ar": "أرز برياني دجاج", "en": "Chicken Biryani"}, "desc": {"ar": "صدور فراخ، أرز برياني، صوص برياني", "en": "Chicken breast, biryani rice, biryani sauce"}, "price": 335, "id": "mabhara_biryani_04", "odoo_id": null, "available": true}]}, {"id": "drinks", "layout": "compact", "title": {"ar": "مشروبات", "en": "Drinks"}, "items": [{"name": {"ar": "بيبسي", "en": "Pepsi"}, "price": 35, "id": "mabhara_drinks_01", "odoo_id": null, "available": true}, {"name": {"ar": "مياه", "en": "Water"}, "price": 25, "id": "mabhara_drinks_02", "odoo_id": null, "available": true}]}]};
+window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهرة", "en": "MABHARA"}, "tagline": {"ar": "نودلز وباستا بنكهات شرقية وآسيوية", "en": "Noodles and pasta with Eastern and Asian flavors"}, "sections": [{"id": "pasta", "title": {"ar": "الباستا", "en": "Pasta"}, "items": [{"name": {"ar": "بيني ألفريدو", "en": "Penne Alfredo"}, "badge": "bestseller", "desc": {"ar": "فراخ، مشروم، صوص أبيض، بارميزان", "en": "Chicken, mushroom, white sauce, parmesan"}, "price": 220, "id": "mabhara_pasta_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بيني سي فود", "en": "Penne Seafood"}, "desc": {"ar": "جمبري، كاليماري، صوص روزيه، بارميزان", "en": "Shrimp, calamari, pink sauce, parmesan"}, "price": 305, "id": "mabhara_pasta_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "فيتوتشيني لحم مدخن", "en": "Smoked Beef Fettuccine"}, "badge": "chef", "desc": {"ar": "روز بيف، مشروم، صوص أبيض", "en": "Roast beef, mushroom, white sauce"}, "price": 250, "id": "mabhara_pasta_03", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بيني بيستو", "en": "Penne Pesto"}, "desc": {"ar": "فراخ، صوص بيستو، صوص أبيض", "en": "Chicken, pesto, white sauce"}, "price": 275, "id": "mabhara_pasta_04", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بيني تونة", "en": "Penne Tuna"}, "desc": {"ar": "تونة، فلفل ألوان، صوص روزيه", "en": "Tuna, bell peppers, pink sauce"}, "price": 275, "id": "mabhara_pasta_05", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "سباجيتي كرات اللحم", "en": "Spaghetti Meatballs"}, "desc": {"ar": "كرات لحم، صوص أحمر، بارميزان", "en": "Meatballs, red sauce, parmesan"}, "price": 250, "id": "mabhara_pasta_06", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بيني أرابياتا", "en": "Penne Arrabbiata"}, "desc": {"ar": "صوص أحمر حار، فلفل ألوان، زيتون", "en": "Spicy red sauce, bell peppers, olives"}, "price": 235, "id": "mabhara_pasta_07", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "بيني كربونارا", "en": "Penne Carbonara"}, "desc": {"ar": "بيض، ثوم، زيت زيتون، بارميزان", "en": "Egg, garlic, olive oil, parmesan"}, "price": 160, "id": "mabhara_pasta_08", "odoo_id": null, "available": true, "image": null}]}, {"id": "noodles", "title": {"ar": "النودلز", "en": "Noodles"}, "items": [{"name": {"ar": "نودلز دجاج", "en": "Chicken Noodles"}, "badge": "bestseller", "desc": {"ar": "فراخ متبلة وصوص النودلز", "en": "Marinated chicken, noodle sauce"}, "price": 185, "id": "mabhara_noodles_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "نودلز سي فود", "en": "Seafood Noodles"}, "badge": "chef", "desc": {"ar": "جمبري، كاليماري، صوص أبيض", "en": "Shrimp, calamari, white sauce"}, "price": 265, "id": "mabhara_noodles_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "نودلز روبيان", "en": "Rubian Noodles"}, "desc": {"ar": "كابوريا، زبدة، صوص النودلز", "en": "Crab sticks, butter, noodle sauce"}, "price": 240, "id": "mabhara_noodles_03", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "نودلز لحم وخضار", "en": "Beef & Vegetable Noodles"}, "desc": {"ar": "لحم مفروم، فلفل ألوان، طماطم، زيتون", "en": "Minced beef, peppers, tomato, olives"}, "price": 210, "id": "mabhara_noodles_04", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "نودلز سجق", "en": "Sausage Noodles"}, "desc": {"ar": "سجق وصوص النودلز", "en": "Egyptian sausage, noodle sauce"}, "price": 175, "id": "mabhara_noodles_05", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "نودلز كبدة", "en": "Liver Noodles"}, "desc": {"ar": "كبدة، فلفل ألوان، صوص أحمر", "en": "Liver, bell peppers, red sauce"}, "price": 170, "id": "mabhara_noodles_06", "odoo_id": null, "available": true, "image": null}]}, {"id": "biryani", "title": {"ar": "البرياني والأرز", "en": "Biryani & Rice"}, "items": [{"name": {"ar": "أرز برياني روبيان", "en": "Shrimp Biryani"}, "badge": "chef", "desc": {"ar": "جمبري، أرز برياني، صوص برياني", "en": "Shrimp, biryani rice, biryani sauce"}, "price": 410, "id": "mabhara_biryani_01", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "أرز خروف", "en": "Kharouf Rice"}, "desc": {"ar": "أرز بالخلطة وموزة لحم", "en": "Seasoned rice with meat shank"}, "price": 355, "id": "mabhara_biryani_02", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "أرز برياني لحم", "en": "Meat Biryani"}, "desc": {"ar": "موزة لحم، أرز برياني، صوص برياني", "en": "Meat shank, biryani rice, biryani sauce"}, "price": 350, "id": "mabhara_biryani_03", "odoo_id": null, "available": true, "image": null}, {"name": {"ar": "أرز برياني دجاج", "en": "Chicken Biryani"}, "desc": {"ar": "صدور فراخ، أرز برياني، صوص برياني", "en": "Chicken breast, biryani rice, biryani sauce"}, "price": 335, "id": "mabhara_biryani_04", "odoo_id": null, "available": true, "image": null}]}, {"id": "drinks", "layout": "compact", "title": {"ar": "مشروبات", "en": "Drinks"}, "items": [{"name": {"ar": "بيبسي", "en": "Pepsi"}, "price": 35, "id": "mabhara_drinks_01", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}, {"name": {"ar": "مياه", "en": "Water"}, "price": 25, "id": "mabhara_drinks_02", "odoo_id": null, "available": true, "image": null, "desc": {"ar": "", "en": ""}}]}]};
 
 (function () {
   const BRAND_ID = window.BRAND_ID;
@@ -43,6 +43,16 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
   function renderItemRow(item, cols) {
     const soldOut = item.available === false;
     const row = el("div", "item-row" + (cols && cols.length > 1 ? " item-row--multi" : "") + (soldOut ? " is-soldout" : ""));
+
+    // Optional product image thumbnail (ready for DB/storage later)
+    if (item.image) {
+      const img = el("img", "item-thumb");
+      img.src = item.image;
+      img.alt = item.name[lang] || "";
+      img.loading = "lazy";
+      row.appendChild(img);
+    }
+
     const info = el("div", "item-info");
     const head = el("div", "item-head");
     head.appendChild(el("h3", "item-name", item.name[lang]));
@@ -67,9 +77,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
 
     const pricesWrap = el("div", "item-prices");
     if (Array.isArray(item.prices)) {
-      item.prices.forEach(function (p) {
-        pricesWrap.appendChild(el("span", "price-val", String(p)));
-      });
+      item.prices.forEach(function (p) { pricesWrap.appendChild(el("span", "price-val", String(p))); });
     } else if (item.price != null) {
       pricesWrap.appendChild(el("span", "price-val", String(item.price)));
     }
@@ -105,11 +113,21 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
       sec.items.forEach(function (item) {
         const soldOut = item.available === false;
         const cell = el("div", "compact-item" + (soldOut ? " is-soldout" : ""));
+        if (item.image) {
+          const img = el("img", "item-thumb item-thumb--sm");
+          img.src = item.image;
+          img.alt = item.name[lang] || "";
+          img.loading = "lazy";
+          cell.appendChild(img);
+        }
         cell.appendChild(el("span", "compact-price", String(item.price)));
         const txt = el("div", "compact-txt");
         txt.appendChild(el("strong", "compact-name", item.name[lang] + (soldOut ? (lang === "ar" ? " (نفذت)" : " (Sold out)") : "")));
         if (item.name[otherLang] && item.name[otherLang] !== item.name[lang]) {
           txt.appendChild(el("small", "compact-sub", item.name[otherLang]));
+        }
+        if (item.desc && item.desc[lang]) {
+          txt.appendChild(el("small", "compact-desc", item.desc[lang]));
         }
         cell.appendChild(txt);
         grid.appendChild(cell);
@@ -121,6 +139,13 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
         const soldOut = item.available === false;
         const box = el("div", "extra-item" + (item.wide ? " extra-item--wide" : "") + (soldOut ? " is-soldout" : ""));
         const top = el("div", "extra-top");
+        if (item.image) {
+          const img = el("img", "item-thumb item-thumb--sm");
+          img.src = item.image;
+          img.alt = item.name[lang] || "";
+          img.loading = "lazy";
+          top.appendChild(img);
+        }
         top.appendChild(el("span", "extra-price", String(item.price)));
         const titles = el("div", "extra-titles");
         titles.appendChild(el("strong", "extra-name", item.name[lang]));
@@ -172,7 +197,6 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
   }
 
   function loadLatestData() {
-    // 1. Live browser preview override from Admin panel (same browser only)
     try {
       const ov = localStorage.getItem(OVERRIDE_KEY);
       if (ov) {
@@ -185,12 +209,10 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
       }
     } catch (e) {}
 
-    // 2. Single source of truth: ../../data/menus.json (ready for Odoo endpoint later!)
     fetch("../../data/menus.json", { cache: "no-store" })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (json) {
         if (!json) return;
-        // If Odoo live sync endpoint is configured & enabled, fetch from it
         if (json.odoo_sync && json.odoo_sync.enabled && json.odoo_sync.endpoint) {
           return fetch(json.odoo_sync.endpoint, { cache: "no-store" })
             .then(function (r) { return r.ok ? r.json() : json; })
@@ -204,7 +226,7 @@ window.FALLBACK_DATA = {"storageKey": "mabhara-lang", "brand": {"ar": "مبهر�
           render();
         }
       })
-      .catch(function () { /* keep fallback embedded data */ });
+      .catch(function () {});
   }
 
   function toggleLang() {
