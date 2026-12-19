@@ -1,15 +1,17 @@
 /* ==========================================================
-   FOOD COURT – Zamalek Promenade (Compact Bento Hub Edition)
-   All 5 restaurants visible above the fold on mobile & desktop
-   using each brand's official PDF color palette.
+   FOOD COURT – Zamalek Promenade (Minimal 3 + 2 Icon Hub)
+   Quiet warm cream canvas + small rounded-square brand icons
+   with name & short category underneath.
    ========================================================== */
 :root {
   --bg: #faf6ef;
-  --ink: #161616;
-  --muted: #5b564e;
+  --ink: #1b1917;
+  --muted: #6f675c;
   --red: #d90b0b;
-  --line: rgba(20, 20, 20, .10);
-  --radius: 22px;
+  --card: #ffffff;
+  --line: rgba(27, 25, 23, .08);
+  --shadow: 0 6px 18px rgba(27, 25, 23, .07);
+  --shadow-hover: 0 12px 26px rgba(27, 25, 23, .13);
   --font: "Cairo", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
@@ -27,63 +29,23 @@ body.viewer-open { overflow: hidden; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 
-/* ---------- Full-viewport Hub Container ---------- */
+/* ---------- Full-height Centered Hub ---------- */
 .hub {
   min-height: 100dvh;
-  max-width: 960px;
+  max-width: 720px;
   margin-inline: auto;
-  padding: calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom));
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: space-between;
 }
 
-/* ---------- Compact Top Bar ---------- */
+/* ---------- Minimal Top Bar ---------- */
 .topbar {
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 4px 2px;
 }
-.topbar__brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
-.topbar__logo {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-  flex: none;
-}
-.topbar__titles {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-}
-.topbar__name {
-  font-size: 1.15rem;
-  font-weight: 900;
-  letter-spacing: .03em;
-  color: var(--ink);
-}
-.topbar__sub {
-  font-size: .78rem;
-  font-weight: 800;
-  color: var(--red);
-}
-.topbar__actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
-}
-
 .icon-btn, .lang-btn {
   display: inline-flex;
   align-items: center;
@@ -91,8 +53,8 @@ a { color: inherit; }
   height: 38px;
   min-width: 38px;
   border-radius: 999px;
-  border: 1.5px solid rgba(20, 20, 20, .2);
-  background: #fff;
+  border: 1px solid rgba(27, 25, 23, .14);
+  background: rgba(255, 255, 255, .85);
   color: var(--ink);
   font: inherit;
   font-size: .82rem;
@@ -101,251 +63,159 @@ a { color: inherit; }
   text-decoration: none;
   transition: background .18s, color .18s, border-color .18s, transform .12s;
 }
-.lang-btn { padding: 0 13px; }
-.icon-btn:hover, .lang-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.lang-btn { padding: 0 14px; }
+.icon-btn:hover, .lang-btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
 .icon-btn:active, .lang-btn:active { transform: scale(.94); }
 
-/* ---------- Bento Section ---------- */
-.bento-wrap {
+/* ---------- Main Centered Stage ---------- */
+.stage {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0 24px;
+  gap: 30px;
 }
-.bento-label {
-  margin: 0;
+
+.brand-head {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.brand-head__logo {
+  width: 150px;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  object-fit: cover;
+  object-position: center 52%;
+  mix-blend-mode: multiply;
+  margin-bottom: 4px;
+}
+.brand-head__title {
+  margin: 0;
+  font-size: clamp(1.45rem, 5.2vw, 1.9rem);
+  font-weight: 900;
+  letter-spacing: .06em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.brand-head__sub {
+  margin: 2px 0 0;
+  font-size: .95rem;
+  font-weight: 800;
+  color: var(--red);
+}
+.brand-head__hint {
+  margin: 10px 0 0;
   font-size: .86rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
 }
 
-.bento {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  grid-template-rows: 1fr auto 1fr;
-  gap: 10px;
-  min-height: 460px;
+/* ---------- 3 + 2 Equal-Size Icon Grid (Mobile) ---------- */
+.icon-grid {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px 14px;
 }
 
-/* ---------- Individual Bento Tiles ---------- */
-.tile {
-  position: relative;
+.rest-item {
+  width: calc((100% - 28px) / 3);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   align-items: center;
   text-align: center;
-  padding: 14px 12px 12px;
-  border-radius: var(--radius);
   text-decoration: none;
-  overflow: hidden;
-  border: 1.5px solid var(--tile-border, rgba(0, 0, 0, .06));
-  background: var(--tile-bg, #fff);
-  color: var(--tile-ink, #161616);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .07);
-  transition: transform .2s ease, box-shadow .2s ease;
+  color: var(--ink);
   opacity: 0;
-  animation: tileIn .45s ease-out forwards;
+  animation: popIn .4s ease-out forwards;
   animation-delay: calc(var(--i, 0) * 55ms);
 }
-.tile:active { transform: scale(.97); }
+.rest-item:active .rest-item__icon { transform: scale(.93); }
 @media (hover: hover) {
-  .tile:hover {
+  .rest-item:hover .rest-item__icon {
     transform: translateY(-4px);
-    box-shadow: 0 14px 28px rgba(0, 0, 0, .14);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(217, 11, 11, .28);
   }
-  .tile:hover .tile__logo { transform: scale(1.06); }
 }
 
-/* Brand-specific PDF accents */
-.tile--go-crispy {
-  --tile-bg: linear-gradient(155deg, #FFD028 0%, #FFB000 100%);
-  --tile-ink: #5A1E0A;
-  --tile-sub: #7A2E14;
-  --tile-border: rgba(90, 30, 10, .12);
-  --tile-badge: rgba(90, 30, 10, .1);
-}
-.tile--e3genha {
-  --tile-bg: linear-gradient(155deg, #F8ECD4 0%, #EDD8B2 100%);
-  --tile-ink: #4A270C;
-  --tile-sub: #7A4B21;
-  --tile-border: rgba(90, 49, 17, .18);
-  --tile-badge: rgba(90, 49, 17, .1);
-}
-.tile--5-burger {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  justify-content: flex-start;
-  text-align: start;
-  padding: 12px 16px;
-  gap: 14px;
-  --tile-bg: linear-gradient(135deg, #1E1E1E 0%, #101010 100%);
-  --tile-ink: #FFFFFF;
-  --tile-sub: #FF7842;
-  --tile-border: #F2541B;
-  --tile-badge: rgba(242, 84, 27, .2);
-}
-.tile--batatsaya {
-  --tile-bg: linear-gradient(155deg, #FFDC3A 0%, #FFC212 100%);
-  --tile-ink: #2C1504;
-  --tile-sub: #B71C1C;
-  --tile-border: rgba(214, 40, 40, .28);
-  --tile-badge: rgba(214, 40, 40, .12);
-}
-.tile--mabhara {
-  --tile-bg: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
-  --tile-ink: #161616;
-  --tile-sub: #9E1B1B;
-  --tile-border: rgba(158, 27, 27, .2);
-  --tile-badge: rgba(158, 27, 27, .1);
-}
-.tile--mabhara::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, #D97706 0%, #9E1B1B 50%, #D97706 100%);
-}
-.tile--batatsaya::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 5px;
-  background: #D62828;
-}
-
-.tile__logo-wrap {
-  width: clamp(64px, 19vw, 90px);
-  height: clamp(64px, 19vw, 90px);
-  border-radius: 18px;
-  background: var(--logo-frame, #fff);
-  padding: 5px;
+.rest-item__icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 22px;
+  background: var(--icon-bg, #ffffff);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  padding: 6px;
   display: grid;
   place-items: center;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
-  flex: none;
-  margin-block: auto;
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
 }
-.tile--5-burger .tile__logo-wrap {
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  padding: 2px;
-  background: #111;
-  border: 2px solid #F2541B;
-  margin-block: 0;
-}
-.tile--e3genha .tile__logo-wrap {
-  background: #65350f;
-}
-.tile__logo {
+.rest-item__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 13px;
-  transition: transform .25s ease;
-}
-.tile--5-burger .tile__logo { border-radius: 50%; }
-
-.tile__meta {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  margin-top: 8px;
-  min-width: 0;
-}
-.tile--5-burger .tile__meta {
-  align-items: flex-start;
-  margin-top: 0;
-  flex: 1;
+  border-radius: 16px;
 }
 
-.tile__name {
-  margin: 0;
-  font-size: clamp(1.02rem, 3.8vw, 1.22rem);
-  font-weight: 900;
-  line-height: 1.18;
-  color: var(--tile-ink);
-}
-.tile--5-burger .tile__name {
-  font-size: clamp(1.18rem, 4.4vw, 1.45rem);
-}
-.tile__tag {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--tile-badge);
-  color: var(--tile-sub);
-  font-size: .74rem;
+.rest-item__name {
+  margin: 9px 0 0;
+  font-size: .92rem;
   font-weight: 800;
-  line-height: 1.35;
-  white-space: nowrap;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.rest-item__tag {
+  margin: 2px 0 0;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted);
 }
 
-.tile__arrow {
-  display: none;
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #F2541B;
-  color: #fff;
-  place-items: center;
+/* Desktop: clean single row of 5 equal icons */
+@media (min-width: 680px) {
+  .hub { max-width: 820px; }
+  .icon-grid {
+    max-width: 680px;
+    flex-wrap: nowrap;
+    gap: 24px;
+  }
+  .rest-item { width: 118px; }
+  .rest-item__icon { width: 92px; height: 92px; border-radius: 26px; }
+  .rest-item__img { border-radius: 20px; }
+  .rest-item__name { font-size: .98rem; }
+  .rest-item__tag { font-size: .78rem; }
 }
-.tile--5-burger .tile__arrow { display: grid; }
-[dir="rtl"] .tile__arrow svg { transform: scaleX(-1); }
 
-/* ---------- Desktop Bento Layout ---------- */
-@media (min-width: 760px) {
-  .hub { padding: 18px 20px 16px; gap: 14px; }
-  .bento {
-    grid-template-columns: repeat(6, 1fr);
-    grid-template-rows: 220px 210px;
-    gap: 16px;
-    min-height: 0;
-  }
-  .tile--go-crispy { grid-column: 1 / 3; }
-  .tile--e3genha { grid-column: 3 / 5; }
-  .tile--mabhara { grid-column: 5 / 7; }
-  .tile--5-burger {
-    grid-column: 1 / 4;
-    padding: 22px 26px;
-  }
-  .tile--5-burger .tile__logo-wrap { width: 96px; height: 96px; }
-  .tile--batatsaya {
-    grid-column: 4 / 7;
-    flex-direction: row;
-    justify-content: flex-start;
-    text-align: start;
-    padding: 22px 26px;
-    gap: 18px;
-  }
-  .tile--batatsaya .tile__logo-wrap { width: 96px; height: 96px; margin-block: 0; }
-  .tile--batatsaya .tile__meta { align-items: flex-start; margin-top: 0; flex: 1; }
-  .tile--batatsaya .tile__arrow { display: grid; background: #D62828; }
+/* Small phones (< 350px) */
+@media (max-width: 350px) {
+  .rest-item__icon { width: 68px; height: 68px; border-radius: 19px; }
+  .rest-item__img { border-radius: 14px; }
+  .rest-item__name { font-size: .84rem; }
+  .rest-item__tag { font-size: .68rem; }
 }
 
 /* ---------- Slim Footer ---------- */
 .footer {
-  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  padding: 6px 0 2px;
+  gap: 8px;
   font-size: .78rem;
   font-weight: 700;
   color: var(--muted);
+  padding-top: 8px;
 }
-.footer__ig {
-  color: var(--red);
-  font-weight: 800;
-  text-decoration: none;
-}
+.footer__dot { opacity: .5; }
+.footer__ig { color: var(--red); text-decoration: none; font-weight: 800; }
 
 /* ---------- Full-screen Menu Viewer ---------- */
 .viewer {
@@ -456,11 +326,11 @@ a { color: inherit; }
   animation: spin .75s linear infinite;
 }
 
-@keyframes tileIn { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes viewerIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; transition-duration: .01ms !important; }
-  .tile { opacity: 1; }
+  .rest-item { opacity: 1; }
 }

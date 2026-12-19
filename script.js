@@ -1,15 +1,14 @@
 /* ==========================================================
-   FOOD COURT – Zamalek Promenade (Compact Bento Hub Edition)
+   FOOD COURT – Zamalek Promenade (Minimal 3 + 2 Icon Hub)
    ==========================================================
    All 5 restaurants live inside ./menus/<id>/ in this SAME repo.
-   Clicking a tile opens its menu inside the same URL using hash
+   Clicking an icon opens its menu inside the same URL using hash
    routing (#go-crispy, #e3genha, #5-burger, #batatsaya, #mabhara).
    ========================================================== */
 const CONFIG = {
   logo: "food_court_logo.jpg",
   instagramUrl: "https://www.instagram.com/foodcourt.zamalek?exln=MXZrZWxxeTUwZHdmNA==",
 
-  // Ordered for balanced Bento Grid: [top-right, top-left, center wide, bottom-right, bottom-left]
   restaurants: [
     {
       id: "go-crispy",
@@ -17,6 +16,7 @@ const CONFIG = {
       tag: { ar: "فراخ كريسبي", en: "Crispy chicken" },
       url: "menus/go-crispy/index.html",
       image: "go_crispy_logo_.jpg",
+      iconBg: "#ffffff",
       storageKey: "gc-lang",
       langBtnSelector: "#langBtn"
     },
@@ -26,15 +26,17 @@ const CONFIG = {
       tag: { ar: "بيتزا وفطير", en: "Pizza & feteer" },
       url: "menus/e3genha/index.html",
       image: "e3genha_logo_.jpg",
+      iconBg: "#65350f",
       storageKey: "e3genha-lang",
       langBtnSelector: "#langBtn"
     },
     {
       id: "5-burger",
       name: { ar: "5 BURGER", en: "5 BURGER" },
-      tag: { ar: "برجر وساندوتشات", en: "Burgers & sides" },
+      tag: { ar: "برجر", en: "Burgers" },
       url: "menus/5-burger/index.html",
       image: "5-burger_logo.jpg",
+      iconBg: "#161616",
       storageKey: "5b-lang",
       langBtnSelector: "#langBtn"
     },
@@ -44,6 +46,7 @@ const CONFIG = {
       tag: { ar: "بطاطس ووافل", en: "Fries & waffles" },
       url: "menus/batatsaya/index.html",
       image: "batatsay_logo.jpg",
+      iconBg: "#fdf0dc",
       storageKey: "batatsaya-lang",
       langBtnSelector: "#langBtn"
     },
@@ -53,6 +56,7 @@ const CONFIG = {
       tag: { ar: "باستا ونودلز", en: "Pasta & noodles" },
       url: "menus/mabhara/index.html",
       image: "mubhara_logo.jpg",
+      iconBg: "#ffffff",
       storageKey: "mabhara-lang",
       langBtnSelector: "#langBtn"
     }
@@ -67,7 +71,7 @@ const I18N = {
     instagramAria: "حساب FOOD COURT الرسمي على إنستجرام",
     instagramText: "إنستجرام",
     logoAlt: "شعار FOOD COURT ممشى الزمالك",
-    pickLabel: "اختر مطعمك واستكشف المنيو",
+    pickLabel: "اختر مطعمك",
     opensHere: "يفتح داخل نفس الصفحة",
     backBtn: "المطاعم",
     backAria: "الرجوع إلى قائمة المطاعم",
@@ -82,7 +86,7 @@ const I18N = {
     instagramAria: "FOOD COURT official Instagram",
     instagramText: "Instagram",
     logoAlt: "FOOD COURT Zamalek Promenade logo",
-    pickLabel: "Choose your restaurant & explore the menu",
+    pickLabel: "Choose your restaurant",
     opensHere: "opens inside this page",
     backBtn: "Restaurants",
     backAria: "Back to restaurants list",
@@ -144,11 +148,11 @@ function syncIframeLang(r) {
   } catch (e) {}
 }
 
-function buildTiles() {
+function buildIcons() {
   const wrap = document.getElementById("cards");
   CONFIG.restaurants.forEach(function (r, i) {
     const a = document.createElement("a");
-    a.className = "tile tile--" + r.id;
+    a.className = "rest-item";
     a.href = "#" + r.id;
     a.style.setProperty("--i", i);
     a.dataset.id = r.id;
@@ -159,33 +163,27 @@ function buildTiles() {
       navigateToRestaurant(r.id);
     });
 
-    const logoWrap = document.createElement("div");
-    logoWrap.className = "tile__logo-wrap";
+    const icon = document.createElement("div");
+    icon.className = "rest-item__icon";
+    icon.style.setProperty("--icon-bg", r.iconBg || "#ffffff");
     const img = document.createElement("img");
-    img.className = "tile__logo";
+    img.className = "rest-item__img";
     img.src = r.image;
-    img.width = 180;
-    img.height = 180;
+    img.width = 160;
+    img.height = 160;
     img.decoding = "async";
     img.loading = "eager";
     attachFallback(img, r.image);
-    logoWrap.appendChild(img);
+    icon.appendChild(img);
 
-    const meta = document.createElement("div");
-    meta.className = "tile__meta";
-    meta.innerHTML =
-      '<h2 class="tile__name"></h2>' +
-      '<span class="tile__tag"></span>';
+    const name = document.createElement("p");
+    name.className = "rest-item__name";
+    const tag = document.createElement("p");
+    tag.className = "rest-item__tag";
 
-    const arrow = document.createElement("span");
-    arrow.className = "tile__arrow";
-    arrow.setAttribute("aria-hidden", "true");
-    arrow.innerHTML =
-      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-
-    a.appendChild(logoWrap);
-    a.appendChild(meta);
-    a.appendChild(arrow);
+    a.appendChild(icon);
+    a.appendChild(name);
+    a.appendChild(tag);
     wrap.appendChild(a);
   });
 }
@@ -299,12 +297,12 @@ function applyLang(next) {
   });
 
   CONFIG.restaurants.forEach(function (r) {
-    const tile = document.querySelector('.tile[data-id="' + r.id + '"]');
-    if (tile) {
-      tile.querySelector(".tile__name").textContent = r.name[lang];
-      tile.querySelector(".tile__tag").textContent = r.tag[lang];
-      tile.querySelector("img").alt = r.name[lang] + " – " + (lang === "ar" ? "شعار المطعم" : "restaurant logo");
-      tile.setAttribute("aria-label", r.name[lang] + " – " + r.tag[lang] + " (" + t.opensHere + ")");
+    const item = document.querySelector('.rest-item[data-id="' + r.id + '"]');
+    if (item) {
+      item.querySelector(".rest-item__name").textContent = r.name[lang];
+      item.querySelector(".rest-item__tag").textContent = r.tag[lang];
+      item.querySelector("img").alt = r.name[lang] + " – " + (lang === "ar" ? "شعار المطعم" : "restaurant logo");
+      item.setAttribute("aria-label", r.name[lang] + " – " + r.tag[lang] + " (" + t.opensHere + ")");
     }
     const tab = document.querySelector('.viewer__tab[data-id="' + r.id + '"]');
     if (tab) tab.textContent = r.name[lang];
@@ -330,7 +328,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("instagram-link").href = CONFIG.instagramUrl;
   document.getElementById("instagram-footer").href = CONFIG.instagramUrl;
 
-  buildTiles();
+  buildIcons();
   buildViewerTabs();
   applyLang(readLang());
 
