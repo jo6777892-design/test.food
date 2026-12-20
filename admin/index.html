@@ -37,6 +37,52 @@
       </div>
     </section>
 
+    <!-- Send Offer Notification Box -->
+    <details class="offer-sender" open>
+      <summary>🔔 إرسال إشعار عرض للعملاء</summary>
+      <div class="offer-sender__body">
+        <div class="offer-sender__grid">
+          <label class="field">
+            <span>المطعم</span>
+            <select id="offerBrandSelect" class="offer-select">
+              <option value="go-crispy">GO CRISPY</option>
+              <option value="e3genha">أعجنها (E3GENHA)</option>
+              <option value="5-burger">5 BURGER</option>
+              <option value="batatsaya">بطاطساية (BATATSAYA)</option>
+              <option value="mabhara">مبهرة (MABHARA)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>عنوان العرض</span>
+            <input id="offerTitleInput" type="text" placeholder="مثال: خصم 20% على جميع الساندوتشات اليوم">
+          </label>
+        </div>
+        <label class="field">
+          <span>تفاصيل العرض</span>
+          <textarea id="offerDescInput" rows="2" placeholder="مثال: ساري اليوم حتى الساعة 12 منتصف الليل داخل ممشى الزمالك"></textarea>
+        </label>
+
+        <div class="offer-img-row">
+          <img id="offerImgPreview" class="offer-img-preview" alt="" hidden>
+          <label class="file-btn">
+            <span>إرفاق صورة للعرض (اختياري)</span>
+            <input id="offerImgInput" type="file" accept="image/*" hidden>
+          </label>
+          <button id="offerImgClearBtn" type="button" class="clear-img-btn" hidden>مسح الصورة</button>
+        </div>
+
+        <div class="offer-sender__actions">
+          <button id="sendOfferBtn" type="button" class="btn btn--primary">إرسال الإشعار للعملاء 🔔</button>
+          <span class="offer-sender__note">يصل فوراً لكل العملاء المفعّلين للإشعارات (في الوضع التجريبي يظهر مباشرة على نفس المتصفح — وعند ربط الداتا بيز يصل لكل الموبايلات حتى لو الموقع مقفول).</span>
+        </div>
+
+        <div id="sentOffersWrap" class="sent-offers" hidden>
+          <h4>الإشعارات المرسلة مؤخراً</h4>
+          <div id="sentOffersList" class="sent-offers__list"></div>
+        </div>
+      </div>
+    </details>
+
     <!-- Restaurant Tabs -->
     <nav id="brandTabs" class="brand-tabs" aria-label="اختر المطعم"></nav>
 

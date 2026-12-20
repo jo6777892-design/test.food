@@ -659,5 +659,170 @@
   document.getElementById("saveBtn").addEventListener("click", savePreview);
   document.getElementById("resetBtn").addEventListener("click", resetToServer);
 
+
+  /* ========================================================
+     Send Offer Notification to Customers (Demo + DB-Ready Hook)
+     Saves into localStorage["foodcourt-offers"] so hub receives
+     it live and fires native Notification if permitted.
+     ======================================================== */
+  const OFFERS_KEY = "foodcourt-offers";
+  const BRAND_NAMES = {
+    "go-crispy": { ar: "GO CRISPY", en: "GO CRISPY" },
+    "e3genha": { ar: "أعجنها", en: "E3GENHA" },
+    "5-burger": { ar: "5 BURGER", en: "5 BURGER" },
+    "batatsaya": { ar: "بطاطساية", en: "BATATSAYA" },
+    "mabhara": { ar: "مبهرة", en: "MABHARA" }
+  };
+  let pendingOfferImage = null;
+
+  function readAdminOffers() {
+    try {
+      const raw = localStorage.getItem(OFFERS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeAdminOffers(arr) {
+    try {
+      localStorage.setItem(OFFERS_KEY, JSON.stringify(arr));
+    } catch (e) {
+      toast("حجم صورة العرض كبير — جرّب صورة أصغر");
+      return false;
+    }
+    return true;
+  }
+
+  function renderSentOffers() {
+    const wrap = document.getElementById("sentOffersWrap");
+    const list = document.getElementById("sentOffersList");
+    if (!wrap || !list) return;
+    const offers = readAdminOffers();
+    if (offers.length === 0) {
+      wrap.hidden = true;
+      return;
+    }
+    wrap.hidden = false;
+    list.innerHTML = "";
+    offers.forEach(function (o, idx) {
+      const row = document.createElement("div");
+      row.className = "sent-offer-item";
+      if (o.image) {
+        const img = document.createElement("img");
+        img.src = o.image;
+        img.alt = "";
+        row.appendChild(img);
+      }
+      const info = document.createElement("div");
+      info.className = "sent-offer-item__info";
+      const st = document.createElement("strong");
+      st.textContent = (o.brand ? o.brand.ar + " — " : "") + (o.title ? o.title.ar : "");
+      const sm = document.createElement("small");
+      sm.textContent = (o.desc ? o.desc.ar : "") + (o.time ? " · " + o.time.ar : "");
+      info.appendChild(st);
+      info.appendChild(sm);
+      row.appendChild(info);
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "clear-img-btn";
+      delBtn.textContent = "حذف";
+      delBtn.addEventListener("click", function () {
+        const next = readAdminOffers();
+        next.splice(idx, 1);
+        writeAdminOffers(next);
+        renderSentOffers();
+        toast("تم حذف الإشعار");
+      });
+      row.appendChild(delBtn);
+      list.appendChild(row);
+    });
+  }
+
+  const offerImgInput = document.getElementById("offerImgInput");
+  const offerImgPreview = document.getElementById("offerImgPreview");
+  const offerImgClearBtn = document.getElementById("offerImgClearBtn");
+  if (offerImgInput) {
+    offerImgInput.addEventListener("change", function () {
+      const f = offerImgInput.files && offerImgInput.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        openCropper(reader.result, function (croppedDataUrl) {
+          pendingOfferImage = croppedDataUrl;
+          offerImgPreview.src = croppedDataUrl;
+          offerImgPreview.hidden = false;
+          offerImgClearBtn.hidden = false;
+          toast("تم تجهيز صورة العرض ✓");
+        });
+      };
+      reader.readAsDataURL(f);
+      offerImgInput.value = "";
+    });
+  }
+  if (offerImgClearBtn) {
+    offerImgClearBtn.addEventListener("click", function () {
+      pendingOfferImage = null;
+      offerImgPreview.hidden = true;
+      offerImgPreview.removeAttribute("src");
+      offerImgClearBtn.hidden = true;
+    });
+  }
+
+  const sendOfferBtn = document.getElementById("sendOfferBtn");
+  if (sendOfferBtn) {
+    sendOfferBtn.addEventListener("click", function () {
+      const brandId = document.getElementById("offerBrandSelect").value;
+      const titleVal = (document.getElementById("offerTitleInput").value || "").trim();
+      const descVal = (document.getElementById("offerDescInput").value || "").trim();
+      if (!titleVal) {
+        toast("اكتب عنوان العرض الأول");
+        return;
+      }
+
+      const brandObj = BRAND_NAMES[brandId] || { ar: "FOOD COURT", en: "FOOD COURT" };
+      const newOffer = {
+        id: "admin-" + Date.now(),
+        brandId: brandId,
+        brand: brandObj,
+        time: { ar: "الآن", en: "Just now" },
+        title: { ar: titleVal, en: titleVal },
+        desc: { ar: descVal, en: descVal },
+        image: pendingOfferImage || null
+      };
+
+      const offers = readAdminOffers();
+      offers.unshift(newOffer);
+      if (!writeAdminOffers(offers)) return;
+
+      // Also fire a local OS notification preview if browser permission is already granted
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(brandObj.ar + " — " + titleVal, {
+            body: descVal,
+            icon: "../food_court_logo.jpg",
+            image: pendingOfferImage || undefined,
+            dir: "rtl",
+            lang: "ar"
+          });
+        } catch (e) {}
+      }
+
+      document.getElementById("offerTitleInput").value = "";
+      document.getElementById("offerDescInput").value = "";
+      pendingOfferImage = null;
+      offerImgPreview.hidden = true;
+      offerImgPreview.removeAttribute("src");
+      offerImgClearBtn.hidden = true;
+
+      renderSentOffers();
+      toast("تم إرسال الإشعار للعملاء 🔔");
+    });
+  }
+
+  renderSentOffers();
+
   loadData(false);
 })();

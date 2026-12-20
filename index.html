@@ -21,34 +21,19 @@
 </head>
 <body>
   <div class="hub">
-    <!-- Top bar -->
+    <!-- Minimal 2-item Top Bar (Option 2: calm & uncluttered on mobile) -->
     <header class="topbar">
-      <div class="topbar__left">
-        <a id="instagram-link" class="icon-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n-aria="instagramAria">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
-          </svg>
-        </a>
-        <button id="profile-btn" class="profile-btn" type="button" data-i18n-aria="profileAria">
-          <span class="profile-btn__avatar" id="profile-btn-avatar">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
-            </svg>
-          </span>
-          <span class="notif-dot" id="notif-dot" hidden></span>
-        </button>
-      </div>
-      <div class="topbar__right">
-        <button id="cart-btn" class="cart-btn" type="button" data-i18n-aria="cartAria">
+      <button id="profile-btn" class="profile-btn" type="button" data-i18n-aria="profileAria">
+        <span class="profile-btn__avatar" id="profile-btn-avatar">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
           </svg>
-          <span class="cart-btn__badge" id="cart-badge" hidden>0</span>
-        </button>
-        <button id="lang-toggle" class="lang-btn" type="button" data-i18n-aria="langAria">
-          <span data-i18n="langBtn">EN</span>
-        </button>
-      </div>
+        </span>
+        <span class="notif-dot" id="notif-dot" hidden></span>
+      </button>
+      <button id="lang-toggle" class="lang-btn" type="button" data-i18n-aria="langAria">
+        <span data-i18n="langBtn">EN</span>
+      </button>
     </header>
 
     <!-- Centered quiet brand hero + 3 + 2 icon grid -->
@@ -70,6 +55,40 @@
       <a id="instagram-footer" class="footer__ig" href="#" target="_blank" rel="noopener noreferrer" data-i18n="instagramText">إنستجرام</a>
     </footer>
   </div>
+
+  <!-- Fixed Delivery-App Style Bottom Navigation Bar (Option 2) -->
+  <nav class="bottom-nav" aria-label="التنقل السريع">
+    <button type="button" class="bnav-item is-active" id="bnav-home">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1V9.5z"/>
+      </svg>
+      <span data-i18n="navHome">المطاعم</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-offers">
+      <span class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+        <span class="bnav-badge" id="bnav-offers-badge" hidden>0</span>
+      </span>
+      <span data-i18n="navOffers">العروض</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-cart">
+      <span class="bnav-icon-wrap">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="bnav-badge" id="cart-badge" hidden>0</span>
+      </span>
+      <span data-i18n="navCart">السلة</span>
+    </button>
+    <button type="button" class="bnav-item" id="bnav-profile">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span data-i18n="navProfile">حسابي</span>
+    </button>
+  </nav>
 
   <!-- Full-screen in-page menu viewer (single URL for all 5 restaurants) -->
   <div id="menu-viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>
@@ -153,14 +172,14 @@
     </div>
   </div>
 
-  <!-- Customer Profile & Offers Drawer (Demo Prototype — ready for DB + Google OAuth) -->
+  <!-- Customer Profile & Offers Drawer -->
   <div id="profile-drawer" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title" hidden>
     <div class="cart-modal__backdrop" id="profile-backdrop"></div>
     <div class="cart-sheet profile-sheet">
       <div class="cart-sheet__head">
         <div>
           <h2 id="profile-title" data-i18n="profileTitle">حسابي والعروض</h2>
-          <p class="demo-tag" data-i18n="demoTag">نسخة تجريبية — تُحفظ في المتصفح مؤقتاً</p>
+          <p class="demo-tag" data-i18n="demoTag">نسخة تجريبية — جاهزة لربط الداتا بيز</p>
         </div>
         <button id="profile-close-btn" class="cart-close-btn" type="button" data-i18n-aria="closeProfileAria">&times;</button>
       </div>
@@ -186,11 +205,11 @@
             <span data-i18n="googleLoginBtn">المتابعة باستخدام Google (تجريبي)</span>
           </button>
 
-          <button id="guest-offers-btn" class="guest-link-btn" type="button" data-i18n="previewOffersBtn">مشاهدة العروض التجريبية بدون تسجيل</button>
+          <button id="guest-offers-btn" class="guest-link-btn" type="button" data-i18n="previewOffersBtn">مشاهدة العروض بدون تسجيل</button>
         </div>
       </div>
 
-      <!-- Signed-in View -->
+      <!-- Signed-in / Offers View -->
       <div id="profile-member" class="profile-member" hidden>
         <div class="profile-tabs" role="tablist">
           <button type="button" class="profile-tab is-active" data-ptab="account" data-i18n="tabAccount">حسابي</button>
@@ -227,7 +246,7 @@
           </label>
 
           <label class="pref-row">
-            <span data-i18n="notifPrefLabel">استقبال إشعارات العروض الجديدة</span>
+            <span data-i18n="notifPrefLabel">استقبال إشعارات العروض على الموبايل</span>
             <input id="profile-notif-toggle" type="checkbox" checked>
           </label>
 
@@ -239,8 +258,16 @@
 
         <!-- Offers / Notifications Tab -->
         <div id="ptab-offers" class="profile-body" hidden>
+          <div class="push-perm-card" id="push-perm-card">
+            <span id="push-perm-status" data-i18n="pushEnableHint">فعّل إشعارات الموبايل عشان توصلك العروض فوراً</span>
+            <div class="push-perm-actions">
+              <button id="enable-push-btn" class="push-enable-btn" type="button" data-i18n="enablePushBtn">تفعيل الإشعارات</button>
+              <button id="test-push-btn" class="push-test-btn" type="button" data-i18n="testPushBtn" hidden>تجربة إشعار</button>
+            </div>
+          </div>
+
           <div class="offers-head">
-            <span data-i18n="offersSub">أحدث العروض التجريبية من المطاعم</span>
+            <span data-i18n="offersSub">أحدث العروض من المطاعم</span>
             <button id="offers-read-all" class="offers-read-btn" type="button" data-i18n="markAllRead">تحديد الكل كمقروء</button>
           </div>
           <div id="offers-list" class="offers-list"></div>
