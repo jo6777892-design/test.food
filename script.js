@@ -352,14 +352,49 @@ function fireNativeNotification(offer) {
 }
 
 /* ---------- Offers (admin-sent + default demo fallback) ---------- */
+let liveOffersCache = [];
+let seenOfferIds = new Set();
+
+function formatRelativeTime(iso) {
+  if (!iso) return { ar: "الآن", en: "Now" };
+  const diffMin = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (diffMin < 2) return { ar: "الآن", en: "Just now" };
+  if (diffMin < 60) return { ar: "منذ " + diffMin + " د", en: diffMin + "m ago" };
+  const diffH = Math.floor(diffMin / 60);
+  if (diffH < 24) return { ar: "منذ " + diffH + " س", en: diffH + "h ago" };
+  const diffD = Math.floor(diffH / 24);
+  return { ar: "منذ " + diffD + " يوم", en: diffD + "d ago" };
+}
+
 function getOffers() {
-  let adminOffers = [];
-  try {
-    const raw = localStorage.getItem(OFFERS_KEY);
-    const parsed = raw ? JSON.parse(raw) : [];
-    if (Array.isArray(parsed)) adminOffers = parsed;
-  } catch (e) {}
-  return adminOffers.concat(DEFAULT_OFFERS);
+  if (liveOffersCache.length > 0) return liveOffersCache;
+  return DEFAULT_OFFERS;
+}
+
+function syncOffersFromSupabase(isInitial) {
+  if (!window.FC_SUPABASE || !window.FC_SUPABASE.fetchOffers) return;
+  window.FC_SUPABASE.fetchOffers().then(function (rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return;
+    const mapped = rows.map(function (r) {
+      return {
+        id: r.id,
+        brandId: r.brand_id,
+        brand: { ar: r.brand_ar || r.brand_id, en: r.brand_en || r.brand_id },
+        time: formatRelativeTime(r.created_at),
+        title: { ar: r.title || "", en: r.title || "" },
+        desc: { ar: r.description || "", en: r.description || "" },
+        image: r.image_url || null
+      };
+    });
+    const newest = mapped[0];
+    if (!isInitial && newest && !seenOfferIds.has(newest.id)) {
+      fireNativeNotification(newest);
+      showHubToast(lang === "ar" ? "🔔 وصل عرض جديد!" : "🔔 New offer received!");
+    }
+    mapped.forEach(function (m) { seenOfferIds.add(m.id); });
+    liveOffersCache = mapped;
+    updateProfileUi();
+  }).catch(function () {});
 }
 
 function readReadOffers() {
@@ -1198,5 +1233,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (activeRestaurantId) closeViewer(true);
   });
 
+  syncOffersFromSupabase(true);
+  setInterval(function () { syncOffersFromSupabase(false); }, 60000);
   syncFromHash();
 });

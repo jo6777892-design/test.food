@@ -391,36 +391,30 @@ window.FALLBACK_DATA = {"storageKey": "batatsaya-lang", "brand": {"ar": "بطا�
   }
 
   function loadLatestData() {
-    try {
-      const ov = localStorage.getItem(OVERRIDE_KEY);
-      if (ov) {
-        const parsed = JSON.parse(ov);
-        if (parsed && parsed.brands && parsed.brands[BRAND_ID]) {
-          DATA = parsed.brands[BRAND_ID];
-          render();
-          return;
-        }
+    function applyLiveSupabase() {
+      if (window.FC_SUPABASE && window.FC_SUPABASE.fetchMenuItems) {
+        return window.FC_SUPABASE.fetchMenuItems(BRAND_ID).then(function (rows) {
+          if (rows && rows.length > 0) {
+            window.FC_SUPABASE.applyMenuRowsToBrand(DATA, rows);
+            render();
+          }
+        }).catch(function () {});
       }
-    } catch (e) {}
+      return Promise.resolve();
+    }
 
     fetch("../../data/menus.json", { cache: "no-store" })
       .then(function (res) { return res.ok ? res.json() : null; })
-      .then(function (json) {
-        if (!json) return;
-        if (json.odoo_sync && json.odoo_sync.enabled && json.odoo_sync.endpoint) {
-          return fetch(json.odoo_sync.endpoint, { cache: "no-store" })
-            .then(function (r) { return r.ok ? r.json() : json; })
-            .catch(function () { return json; });
-        }
-        return json;
-      })
       .then(function (json) {
         if (json && json.brands && json.brands[BRAND_ID]) {
           DATA = json.brands[BRAND_ID];
           render();
         }
+        return applyLiveSupabase();
       })
-      .catch(function () {});
+      .catch(function () {
+        return applyLiveSupabase();
+      });
   }
 
   function toggleLang() {

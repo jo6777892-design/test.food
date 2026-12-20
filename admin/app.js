@@ -588,14 +588,82 @@
   }
 
   function savePreview() {
-    try {
-      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(state));
-      dirty = false;
-      setStatus("تم الحفظ بنجاح (معاينة مؤقتة لحين ربط الداتا بيز)", "is-saved");
-      toast("تم الحفظ بنجاح ✓");
-    } catch (e) {
-      toast("حجم الصور كبير على ذاكرة المتصفح — جرّب صورة أصغر أو رابط صورة");
+    if (!state || !state.brands) return;
+    const sb = window.FC_SUPABASE;
+    if (!sb) {
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(state)); } catch (e) {}
+      setStatus("تم الحفظ محلياً فقط (تحقق من الاتصال بقاعدة البيانات)", "is-dirty");
+      toast("تم الحفظ محلياً");
+      return;
     }
+
+    const saveBtn = document.getElementById("saveBtn");
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = "جاري الحفظ..."; }
+    setStatus("جاري رفع الصور وحفظ التعديلات في قاعدة البيانات...", "is-dirty");
+
+    const uploadTasks = [];
+    const rows = [];
+
+    BRAND_ORDER.forEach(function (bid) {
+      const b = state.brands[bid];
+      if (!b || !b.sections) return;
+      b.sections.forEach(function (sec) {
+        (sec.items || []).forEach(function (it, idx) {
+          if (it.image && typeof it.image === "string" && it.image.startsWith("data:")) {
+            const path = "items/" + it.id + ".jpg";
+            uploadTasks.push(
+              sb.uploadImage(it.image, path).then(function (pubUrl) {
+                it.image = pubUrl;
+              })
+            );
+          }
+          rows.push({
+            id: it.id,
+            brand_id: bid,
+            section_id: sec.id,
+            name_ar: (it.name && it.name.ar) || "",
+            name_en: (it.name && it.name.en) || "",
+            desc_ar: (it.desc && it.desc.ar) || "",
+            desc_en: (it.desc && it.desc.en) || "",
+            price: Array.isArray(it.prices) ? null : Number(it.price || 0),
+            prices: Array.isArray(it.prices) ? it.prices.map(Number) : null,
+            badge: it.badge || null,
+            image_url: it.image || null,
+            available: it.available !== false,
+            odoo_id: it.odoo_id || null,
+            sort_order: idx,
+            updated_at: new Date().toISOString()
+          });
+        });
+      });
+    });
+
+    Promise.all(uploadTasks).then(function () {
+      const byId = {};
+      BRAND_ORDER.forEach(function (bid) {
+        const b = state.brands[bid];
+        if (!b || !b.sections) return;
+        b.sections.forEach(function (sec) {
+          (sec.items || []).forEach(function (it) { byId[it.id] = it; });
+        });
+      });
+      rows.forEach(function (r) {
+        if (byId[r.id]) r.image_url = byId[r.id].image || null;
+      });
+      return sb.upsertMenuItems(rows);
+    }).then(function () {
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(state)); } catch (e) {}
+      dirty = false;
+      setStatus("تم الحفظ في Supabase مباشرة ✓ — التحديث ظاهر الآن لكل العملاء على كل الموبايلات", "is-saved");
+      toast("تم الحفظ على كل الموبايلات ✓");
+      renderEditor();
+    }).catch(function (err) {
+      console.error(err);
+      setStatus("فشل الحفظ في قاعدة البيانات — تأكد من الإنترنت وتشغيل كود SQL", "is-dirty");
+      toast("حصل خطأ أثناء الحفظ: " + (err.message || ""));
+    }).finally(function () {
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = "حفظ التعديلات"; }
+    });
   }
 
   function resetToServer() {
@@ -605,25 +673,28 @@
   }
 
   function loadData(skipOverride) {
-    if (!skipOverride) {
-      try {
-        const ov = localStorage.getItem(OVERRIDE_KEY);
-        if (ov) {
-          state = JSON.parse(ov);
-          setStatus("تعرض الآن نسخة معاينة محفوظة في هذا المتصفح", "is-dirty");
-          syncOdooInputs();
-          renderTabs();
-          renderEditor();
-          return;
-        }
-      } catch (e) {}
-    }
     fetch("../data/menus.json", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         state = json;
-        dirty = false;
+        if (window.FC_SUPABASE && window.FC_SUPABASE.fetchMenuItems) {
+          return window.FC_SUPABASE.fetchMenuItems().then(function (rows) {
+            if (rows && rows.length > 0) {
+              BRAND_ORDER.forEach(function (bid) {
+                if (state.brands[bid]) {
+                  window.FC_SUPABASE.applyMenuRowsToBrand(state.brands[bid], rows.filter(function (x) { return x.brand_id === bid; }));
+                }
+              });
+              setStatus("متصل بـ Supabase مباشرة ✓ (" + rows.length + " صنف)", "is-saved");
+            } else {
+              setStatus("متصل بـ Supabase — اضغط «حفظ التعديلات» مرة واحدة لرفع المنيو الكامل لأول مرة", "is-dirty");
+            }
+          });
+        }
         setStatus("البيانات متزامنة مع data/menus.json", "is-saved");
+      })
+      .then(function () {
+        dirty = false;
         syncOdooInputs();
         renderTabs();
         renderEditor();
@@ -699,45 +770,49 @@
     const wrap = document.getElementById("sentOffersWrap");
     const list = document.getElementById("sentOffersList");
     if (!wrap || !list) return;
-    const offers = readAdminOffers();
-    if (offers.length === 0) {
-      wrap.hidden = true;
-      return;
-    }
-    wrap.hidden = false;
-    list.innerHTML = "";
-    offers.forEach(function (o, idx) {
-      const row = document.createElement("div");
-      row.className = "sent-offer-item";
-      if (o.image) {
-        const img = document.createElement("img");
-        img.src = o.image;
-        img.alt = "";
-        row.appendChild(img);
+    const sb = window.FC_SUPABASE;
+    if (!sb) return;
+    sb.fetchOffers().then(function (offers) {
+      if (!offers || offers.length === 0) {
+        wrap.hidden = true;
+        return;
       }
-      const info = document.createElement("div");
-      info.className = "sent-offer-item__info";
-      const st = document.createElement("strong");
-      st.textContent = (o.brand ? o.brand.ar + " — " : "") + (o.title ? o.title.ar : "");
-      const sm = document.createElement("small");
-      sm.textContent = (o.desc ? o.desc.ar : "") + (o.time ? " · " + o.time.ar : "");
-      info.appendChild(st);
-      info.appendChild(sm);
-      row.appendChild(info);
+      wrap.hidden = false;
+      list.innerHTML = "";
+      offers.forEach(function (o) {
+        const row = document.createElement("div");
+        row.className = "sent-offer-item";
+        if (o.image_url) {
+          const img = document.createElement("img");
+          img.src = o.image_url;
+          img.alt = "";
+          row.appendChild(img);
+        }
+        const info = document.createElement("div");
+        info.className = "sent-offer-item__info";
+        const st = document.createElement("strong");
+        st.textContent = (o.brand_ar ? o.brand_ar + " — " : "") + (o.title || "");
+        const sm = document.createElement("small");
+        sm.textContent = o.description || "";
+        info.appendChild(st);
+        info.appendChild(sm);
+        row.appendChild(info);
 
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "clear-img-btn";
-      delBtn.textContent = "حذف";
-      delBtn.addEventListener("click", function () {
-        const next = readAdminOffers();
-        next.splice(idx, 1);
-        writeAdminOffers(next);
-        renderSentOffers();
-        toast("تم حذف الإشعار");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "clear-img-btn";
+        delBtn.textContent = "حذف";
+        delBtn.addEventListener("click", function () {
+          sb.deleteOffer(o.id).then(function () {
+            renderSentOffers();
+            toast("تم حذف الإشعار من قاعدة البيانات");
+          }).catch(function () {
+            toast("تعذر حذف الإشعار");
+          });
+        });
+        row.appendChild(delBtn);
+        list.appendChild(row);
       });
-      row.appendChild(delBtn);
-      list.appendChild(row);
     });
   }
 
@@ -781,44 +856,54 @@
         toast("اكتب عنوان العرض الأول");
         return;
       }
+      const sb = window.FC_SUPABASE;
+      if (!sb) { toast("تحقق من اتصال Supabase"); return; }
 
+      sendOfferBtn.disabled = true;
+      sendOfferBtn.textContent = "جاري الإرسال...";
       const brandObj = BRAND_NAMES[brandId] || { ar: "FOOD COURT", en: "FOOD COURT" };
-      const newOffer = {
-        id: "admin-" + Date.now(),
-        brandId: brandId,
-        brand: brandObj,
-        time: { ar: "الآن", en: "Just now" },
-        title: { ar: titleVal, en: titleVal },
-        desc: { ar: descVal, en: descVal },
-        image: pendingOfferImage || null
-      };
 
-      const offers = readAdminOffers();
-      offers.unshift(newOffer);
-      if (!writeAdminOffers(offers)) return;
+      const imgTask = pendingOfferImage
+        ? sb.uploadImage(pendingOfferImage, "offers/offer_" + Date.now() + ".jpg")
+        : Promise.resolve(null);
 
-      // Also fire a local OS notification preview if browser permission is already granted
-      if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification(brandObj.ar + " — " + titleVal, {
-            body: descVal,
-            icon: "../food_court_logo.jpg",
-            image: pendingOfferImage || undefined,
-            dir: "rtl",
-            lang: "ar"
-          });
-        } catch (e) {}
-      }
-
-      document.getElementById("offerTitleInput").value = "";
-      document.getElementById("offerDescInput").value = "";
-      pendingOfferImage = null;
-      offerImgPreview.hidden = true;
-      offerImgPreview.removeAttribute("src");
-      offerImgClearBtn.hidden = true;
-
-      renderSentOffers();
-      toast("تم إرسال الإشعار للعملاء 🔔");
+      imgTask.then(function (imgUrl) {
+        return sb.createOffer({
+          brand_id: brandId,
+          brand_ar: brandObj.ar,
+          brand_en: brandObj.en,
+          title: titleVal,
+          description: descVal,
+          image_url: imgUrl
+        }).then(function () {
+          if ("Notification" in window && Notification.permission === "granted") {
+            try {
+              new Notification(brandObj.ar + " — " + titleVal, {
+                body: descVal,
+                icon: "../food_court_logo.jpg",
+                image: imgUrl || undefined,
+                dir: "rtl",
+                lang: "ar"
+              });
+            } catch (e) {}
+          }
+        });
+      }).then(function () {
+        document.getElementById("offerTitleInput").value = "";
+        document.getElementById("offerDescInput").value = "";
+        pendingOfferImage = null;
+        offerImgPreview.hidden = true;
+        offerImgPreview.removeAttribute("src");
+        offerImgClearBtn.hidden = true;
+        renderSentOffers();
+        toast("تم إرسال العرض لقاعدة البيانات ✓ — ظاهر الآن عند كل العملاء 🔔");
+      }).catch(function (err) {
+        console.error(err);
+        toast("تعذر إرسال العرض — تأكد من الإنترنت وكود SQL");
+      }).finally(function () {
+        sendOfferBtn.disabled = false;
+        sendOfferBtn.textContent = "إرسال الإشعار للعملاء 🔔";
+      });
     });
   }
 
