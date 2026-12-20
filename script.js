@@ -1,3 +1,67 @@
+
+/* ---------- Real Supabase Auth (Google OAuth) ---------- */
+let sbAuth = null;
+try {
+  if (window.supabase && window.supabase.createClient && window.FC_SUPABASE) {
+    sbAuth = window.supabase.createClient(window.FC_SUPABASE.url, window.FC_SUPABASE.key);
+  }
+} catch (e) {}
+
+function syncAuthSession() {
+  if (!sbAuth) return;
+  sbAuth.auth.getSession().then(function (res) {
+    const session = res && res.data && res.data.session;
+    if (!session || !session.user) return;
+    const u = session.user;
+    const meta = u.user_metadata || {};
+    const existing = readCustomer() || {};
+    const profileObj = {
+      id: u.id,
+      provider: "google",
+      name: existing.id === u.id && existing.name ? existing.name : (meta.full_name || meta.name || u.email.split("@")[0]),
+      email: u.email || "",
+      photo: existing.id === u.id && existing.photo ? existing.photo : (meta.avatar_url || meta.picture || null),
+      notifications: existing.notifications !== false
+    };
+    writeCustomer(profileObj);
+    // Load latest profile row from Supabase DB if present
+    sbAuth.from("profiles").select("*").eq("id", u.id).maybeSingle().then(function (pr) {
+      if (pr && pr.data) {
+        if (pr.data.display_name) profileObj.name = pr.data.display_name;
+        if (pr.data.avatar_url) profileObj.photo = pr.data.avatar_url;
+        if (typeof pr.data.notifications_enabled === "boolean") profileObj.notifications = pr.data.notifications_enabled;
+        writeCustomer(profileObj);
+      } else {
+        sbAuth.from("profiles").upsert({
+          id: u.id,
+          display_name: profileObj.name,
+          email: profileObj.email,
+          avatar_url: profileObj.photo,
+          notifications_enabled: profileObj.notifications,
+          updated_at: new Date().toISOString()
+        }).then(function () {}).catch(function () {});
+      }
+    }).catch(function () {});
+  }).catch(function () {});
+
+  sbAuth.auth.onAuthStateChange(function (event, session) {
+    if (event === "SIGNED_OUT") {
+      writeCustomer(null);
+    } else if (event === "SIGNED_IN" && session && session.user) {
+      const u = session.user;
+      const meta = u.user_metadata || {};
+      writeCustomer({
+        id: u.id,
+        provider: "google",
+        name: meta.full_name || meta.name || u.email.split("@")[0],
+        email: u.email || "",
+        photo: meta.avatar_url || meta.picture || null,
+        notifications: true
+      });
+    }
+  });
+}
+
 /* ==========================================================
    FOOD COURT – Zamalek Promenade (Option 2: Quiet Top Bar + Bottom Nav)
    ==========================================================
@@ -147,11 +211,11 @@ const I18N = {
     clearedToast: "تم تفريغ السلة",
     profileAria: "حسابي والعروض",
     profileTitle: "حسابي والعروض",
-    demoTag: "نسخة تجريبية — جاهزة لربط الداتا بيز",
+    demoTag: "حسابك محفوظ بأمان على Supabase",
     closeProfileAria: "إغلاق الحساب",
     guestTitle: "خلي العروض توصلك أول بأول",
     guestDesc: "التسجيل اختياري بالكامل — تقدر تتصفح وتطلب كضيف عادي. سجّل دخول عشان تحط صورتك وتستقبل إشعارات العروض والخصومات من الـ 5 مطاعم.",
-    googleLoginBtn: "المتابعة باستخدام Google (تجريبي)",
+    googleLoginBtn: "المتابعة باستخدام Google",
     previewOffersBtn: "مشاهدة العروض بدون تسجيل",
     tabAccount: "حسابي",
     tabOffers: "العروض والإشعارات",
@@ -165,7 +229,7 @@ const I18N = {
     offersSub: "أحدث العروض من المطاعم",
     markAllRead: "تحديد الكل كمقروء",
     savedProfileToast: "تم حفظ بيانات البروفايل ✓",
-    loginToast: "تم تسجيل الدخول التجريبي ✓",
+    loginToast: "تم تسجيل الدخول بنجاح ✓",
     logoutToast: "تم تسجيل الخروج",
     pushEnableHint: "فعّل إشعارات الموبايل عشان توصلك العروض فوراً",
     pushEnabledText: "إشعارات الموبايل مفعّلة ✓",
@@ -208,11 +272,11 @@ const I18N = {
     clearedToast: "Cart cleared",
     profileAria: "My profile & offers",
     profileTitle: "Profile & Offers",
-    demoTag: "Demo mode — ready for database",
+    demoTag: "Synced securely with Supabase",
     closeProfileAria: "Close profile",
     guestTitle: "Get offers delivered first",
     guestDesc: "Sign-in is completely optional — browse and order as a guest anytime. Sign in to add your photo and receive promo notifications from all 5 restaurants.",
-    googleLoginBtn: "Continue with Google (Demo)",
+    googleLoginBtn: "Continue with Google",
     previewOffersBtn: "Preview offers without signing in",
     tabAccount: "Account",
     tabOffers: "Offers & Alerts",
@@ -226,7 +290,7 @@ const I18N = {
     offersSub: "Latest offers from our restaurants",
     markAllRead: "Mark all read",
     savedProfileToast: "Profile saved ✓",
-    loginToast: "Signed in (demo mode) ✓",
+    loginToast: "Signed in successfully ✓",
     logoutToast: "Signed out",
     pushEnableHint: "Enable phone notifications to get offers instantly",
     pushEnabledText: "Phone notifications enabled ✓",
@@ -1113,6 +1177,17 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   document.getElementById("google-login-btn").addEventListener("click", function () {
+    if (sbAuth) {
+      const redirectTo = window.location.origin + window.location.pathname;
+      sbAuth.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: redirectTo }
+      }).catch(function (err) {
+        console.error(err);
+        showHubToast(lang === "ar" ? "تعذر فتح تسجيل الدخول بـ Google" : "Google sign-in failed");
+      });
+      return;
+    }
     writeCustomer({
       id: "demo-google-user",
       provider: "google",
@@ -1167,16 +1242,38 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("profile-save-btn").addEventListener("click", function () {
     const user = readCustomer();
     if (!user) return;
-    user.name = (document.getElementById("profile-name-input").value || "").trim() || (lang === "ar" ? "عميل تجريبي" : "Demo Guest");
+    user.name = (document.getElementById("profile-name-input").value || "").trim() || user.name;
     user.notifications = document.getElementById("profile-notif-toggle").checked;
-    writeCustomer(user);
-    if (user.notifications && "Notification" in window && Notification.permission === "default") {
-      requestPushPermission();
+
+    function persistProfile() {
+      writeCustomer(user);
+      if (sbAuth && user.id && user.id !== "demo-google-user") {
+        sbAuth.from("profiles").upsert({
+          id: user.id,
+          display_name: user.name,
+          email: user.email,
+          avatar_url: user.photo,
+          notifications_enabled: user.notifications,
+          updated_at: new Date().toISOString()
+        }).then(function () {}).catch(function () {});
+      }
+      if (user.notifications && "Notification" in window && Notification.permission === "default") {
+        requestPushPermission();
+      }
+      showHubToast(I18N[lang].savedProfileToast);
     }
-    showHubToast(I18N[lang].savedProfileToast);
+
+    if (user.photo && typeof user.photo === "string" && user.photo.startsWith("data:") && window.FC_SUPABASE && user.id && user.id !== "demo-google-user") {
+      window.FC_SUPABASE.uploadImage(user.photo, "avatars/" + user.id + ".jpg")
+        .then(function (pubUrl) { user.photo = pubUrl; persistProfile(); })
+        .catch(function () { persistProfile(); });
+    } else {
+      persistProfile();
+    }
   });
 
   document.getElementById("profile-logout-btn").addEventListener("click", function () {
+    if (sbAuth) { sbAuth.auth.signOut().catch(function () {}); }
     writeCustomer(null);
     showHubToast(I18N[lang].logoutToast);
   });
@@ -1233,6 +1330,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (activeRestaurantId) closeViewer(true);
   });
 
+  syncAuthSession();
   syncOffersFromSupabase(true);
   setInterval(function () { syncOffersFromSupabase(false); }, 60000);
   syncFromHash();
